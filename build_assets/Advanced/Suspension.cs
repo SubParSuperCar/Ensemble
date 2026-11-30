@@ -6,9 +6,10 @@ using Godot;
 namespace EnsembleRoot.BuildAssets.Advanced;
 
 /// <summary>
-///     A spring between two plates, the top a piece of its own, whose stiffness, damping, rest length, and longest
-///     length come from the instance's properties, clamped so the plates stay apart and within reach. Lengths are
-///     end to end, in grid units, and a longest length of 0 leaves only the reach. While live, the coil between the
+///     A spring between two plates, the top a piece of its own, whose stiffness, damping, rest length, and shortest and
+///     longest lengths come from the instance's properties, clamped so the plates stay apart and within reach. Lengths
+///     are end to end, in grid units; a shortest length of 0 leaves only the plates' gap, and a longest of 0 only the
+///     reach. While live, the coil between the
 ///     plates stretches with them.
 /// </summary>
 public partial class Suspension : AssetHandle
@@ -16,6 +17,7 @@ public partial class Suspension : AssetHandle
 	private const string StiffnessKey = "stiffness";
 	private const string DampingKey = "damping";
 	private const string TargetLengthKey = "targetLength";
+	private const string MinLengthKey = "minLength";
 	private const string MaxLengthKey = "maxLength";
 
 	private const float MaxStiffness = 100_000f;
@@ -24,6 +26,7 @@ public partial class Suspension : AssetHandle
 	// The plates' closest approach, so they never strike each other, and the longest the suspension may get, end to end
 	private const float MinGap = 0.1f;
 	private const float MaxReach = 8 * GridToWorldScale;
+	private const float MaxMinLength = 2 * GridToWorldScale;
 
 	// How far the helix shader sinks the coil's ends past the plates' faces
 	private const float CoilSink = 1 / 20f;
@@ -83,7 +86,7 @@ public partial class Suspension : AssetHandle
 		var builtGap = MeasureCoil(Coil.GlobalTransform, CoilEnd.GlobalTransform);
 		var builtLength = BoundaryAabb.Size.Y;
 		var plates = builtLength - builtGap;
-		var minLength = plates + MinGap;
+		var minLength = GetLengthProperty(MinLengthKey, plates + MinGap, MaxMinLength);
 
 		var maxLength = GetNumberProperty(MaxLengthKey, float.MinValue, float.MaxValue) is 0
 			? MaxReach

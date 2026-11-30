@@ -193,9 +193,10 @@ Baja Builders did it (a model, two parts, and a constraint):
 - `Spring`, a `Generic6DOFJoint3D` between them: its Y axis is a spring with travel limits, and every other axis is
   locked (a 6DOF axis's limits default to 0 to 0).
 - `Suspension.cs` sets the spring from the instance's properties when live, clamped: `stiffness` (0 to 100,000 N/m),
-  `damping` (0 to 10,000 N s/m), `targetLength` (its rest length), and `maxLength` (0 for uncapped). Lengths are end to
-  end in grid units, up to 8 (4 m), read through `AssetHandle.GetLengthProperty`; the plates never come closer than 0.1
-  m, so its `Spring` lets its assemblies collide.
+  `damping` (0 to 10,000 N s/m), `targetLength` (its rest length), `minLength` (how short it may squash, up to 2; 0
+  for as close as the plates may come), and `maxLength` (0 for uncapped). Lengths are end to end in grid units, up to 8
+  (4 m), read through `AssetHandle.GetLengthProperty`; the plates never come closer than 0.1 m, so its `Spring` lets its
+  assemblies collide.
 - `Coil`, a cylinder bent into a helix by `shaders/helix.gdshader`, stands on the bottom plate and reaches `Coil End`, a
   marker on the top plate. Its color, turns, helix radius, and tube thickness are material parameters, and its length is
   its node's scale along Y, which the shader divides back out so the tube stays round, so each coil stretches on its own

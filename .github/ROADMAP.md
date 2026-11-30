@@ -162,6 +162,8 @@ Spawned plots become live creations: welded assemblies simulated by one peer and
     - [x] Target length (`targetLength`) - valid from the current minimum length to 8 (4 m), end to end
     - [x] Maximum length (`maxLength`) - valid from the current minimum length to 8, end to end, with `0` meaning
       uncapped
+    - [x] Minimum length (`minLength`) - how short it may squash, up to 2, end to end, with `0` meaning as close as the
+      plates may come
 - [x] (S) Jointed assemblies collide - Godot's `exclude_nodes_from_collision` (on by default) excludes whole bodies, and
   an assembly is one body, so a Suspension's wheel side passed through its chassis side. Its plates never touch, so
   its `Spring` turns the flag off

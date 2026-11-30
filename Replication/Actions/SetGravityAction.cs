@@ -37,7 +37,7 @@ public readonly record struct SetGravityAction(float Gravity) : INetworkAction<S
 
 		GChatManager.Add(new ChatMessage
 		{
-			Text = string.Create(CultureInfo.InvariantCulture, $"The host set the gravity to {Gravity:0.##} m/s².")
+			Text = string.Create(CultureInfo.InvariantCulture, $"The host set the gravity to {Gravity:0.##} m/s\u00b2.")
 		});
 	}
 

@@ -12,7 +12,7 @@ public partial class WorldHandle : Node3D
 {
 	public static readonly float DefaultGravity = ProjectSettings.GetSetting("physics/3d/default_gravity").AsSingle();
 
-	/// <summary>The world's downward pull, in m/s². Kept here too, so reading it costs no interop.</summary>
+	/// <summary>The world's downward pull, in m/s^2. Kept here too, so reading it costs no interop.</summary>
 	public float Gravity
 	{
 		get;

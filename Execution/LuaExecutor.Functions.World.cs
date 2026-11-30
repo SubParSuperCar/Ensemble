@@ -178,7 +178,7 @@ public static partial class LuaExecutor
 
 		if (gravity is not (>= 0 and <= SetGravityAction.MaxGravity))
 		{
-			Log.Error("Invalid gravity: {Gravity} m/s² (takes 0 to {Max})", gravity, SetGravityAction.MaxGravity);
+			Log.Error("Invalid gravity: {Gravity} m/s\u00b2 (takes 0 to {Max})", gravity, SetGravityAction.MaxGravity);
 			return context.ReturnNothing();
 		}
 

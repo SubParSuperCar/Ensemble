@@ -10,6 +10,8 @@ namespace EnsembleRoot.Scripts.World;
 [GlobalClass]
 public partial class WorldHandle : Node3D
 {
+	private const string TerrainMouseViewportPath = "Terrain/MouseViewport";
+
 	public static readonly float DefaultGravity = ProjectSettings.GetSetting("physics/3d/default_gravity").AsSingle();
 
 	/// <summary>The world's downward pull, in m/s^2. Kept here too, so reading it costs no interop.</summary>
@@ -25,6 +27,11 @@ public partial class WorldHandle : Node3D
 
 	public override void _Ready()
 	{
+		// Terrain3D picks the mouse through a 2x2 viewport, whose renders fail an engine bounds check at that size (an
+		// error each session), and nothing here asks it to pick
+		if (GetNodeOrNull<SubViewport>(TerrainMouseViewportPath) is { } mouseViewport)
+			mouseViewport.Disable3D = true;
+
 #if DEBUG
 		if (GSessionManager.Mode is SessionMode.SinglePlayer)
 			AddTestData();

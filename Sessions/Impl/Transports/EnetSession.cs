@@ -26,6 +26,13 @@ public sealed class EnetSession(SceneMultiplayer multiplayer, ISessionConfig con
 	private const int CloseTimeoutMs = 500;
 	private const int CloseServiceTimeoutMs = 10;
 
+	// ENet's own, the unacknowledged resends it allows before its minimum timeout may drop a peer
+	private const int TimeoutLimit = 32;
+
+	// ENet's longest, pinned as both bounds, so a peer is dropped after exactly this long without an answer (a stall up
+	// to it, such as a slow machine loading, never drops one)
+	private static readonly TimeSpan DefaultDisconnectTimeout = TimeSpan.FromSeconds(30);
+
 	private readonly HandshakeAuthenticator _authenticator = new(multiplayer, version, config.Password);
 	private readonly CancellationTokenSource _resolveCts = new();
 
@@ -63,6 +70,7 @@ public sealed class EnetSession(SceneMultiplayer multiplayer, ISessionConfig con
 		if (_peer is not { } peer)
 			return Task.CompletedTask;
 
+		multiplayer.PeerConnected -= OnPeerConnected;
 		multiplayer.ConnectedToServer -= OnConnectedToServer;
 		multiplayer.ConnectionFailed -= OnConnectionFailed;
 		multiplayer.ServerDisconnected -= OnServerDisconnected;
@@ -81,6 +89,11 @@ public sealed class EnetSession(SceneMultiplayer multiplayer, ISessionConfig con
 
 	public int GetPing(int peerId) =>
 		(int)(GetRemote(peerId)?.GetStatistic(ENetPacketPeer.PeerStatistic.RoundTripTime) ?? 0);
+
+	public int GetPacketLoss(int peerId) =>
+		(int)Math.Round(
+			100 * (GetRemote(peerId)?.GetStatistic(ENetPacketPeer.PeerStatistic.PacketLoss) ?? 0) /
+			ENetPacketPeer.PacketLossScale, MidpointRounding.AwayFromZero);
 
 	public (long Received, long Sent) PopTraffic() =>
 		_peer?.Host is { } host
@@ -150,6 +163,7 @@ public sealed class EnetSession(SceneMultiplayer multiplayer, ISessionConfig con
 		_authenticator.Failed += OnFailed;
 		_authenticator.StartAuth(IsServer);
 
+		multiplayer.PeerConnected += OnPeerConnected;
 		multiplayer.ConnectedToServer += OnConnectedToServer;
 		multiplayer.ConnectionFailed += OnConnectionFailed;
 		multiplayer.ServerDisconnected += OnServerDisconnected;
@@ -227,6 +241,13 @@ public sealed class EnetSession(SceneMultiplayer multiplayer, ISessionConfig con
 		(IsServer ? peerId != MultiplayerPeer.TargetPeerServer : peerId == MultiplayerPeer.TargetPeerServer)
 			? peer.GetPeer(peerId)
 			: null;
+
+	// A client keeps the default, as only the host chooses its own
+	private void OnPeerConnected(long id)
+	{
+		var timeout = (int)((config as HostConfig)?.DisconnectTimeout ?? DefaultDisconnectTimeout).TotalMilliseconds;
+		GetRemote((int)id)?.SetTimeout(TimeoutLimit, timeout, timeout);
+	}
 
 	private void OnConnectedToServer()
 	{

@@ -199,12 +199,13 @@ password only controls who can join, so don't use one that matters elsewhere.
 - **Join:** *Play &rarr; Multi-Player (Online) &rarr; Join (Client)*, then enter the host's address (or host name) and
   port, or a single `<address>:<port>` code.
 - **Dedicated server:** run the executable headless with user arguments, e.g.,
-  `Ensemble.x86_64 --headless -- --port=7777 --password=abc --max-clients=8` (add `--upnp` to forward the port, or
-  `--profanity-filter=false` to turn off the profanity filter). Every argument has a short form, e.g.,
-  `--p=7777 --pw=abc` (`j`, `mc`, `n`, `p`, `pf`, `pw`, `sp`, and `u`). The same arguments work without `--headless`:
-  a regular window then hosts as a player (`--port`, with `--name`), joins (`--join`), or starts single-player
-  (`--single-player`) instead of opening the menu; `restart()` in the console uses them to come back to your session.
-  A `-server` download is always headless, so it can leave `--headless` out.
+  `Ensemble.x86_64 --headless -- --port=7777 --password=abc --max-clients=8` (add `--upnp` to forward the port,
+  `--profanity-filter=false` to turn off the profanity filter, `--disconnect-timeout=SECONDS` to drop a silent player
+  sooner or later, or `--idle-timeout=SECONDS` to kick players without input that long). Every argument has a short
+  form, e.g., `--p=7777 --pw=abc` (`dt`, `it`, `j`, `mc`, `n`, `p`, `pf`, `pw`, `sp`, and `u`). The same arguments work
+  without `--headless`: a regular window then hosts as a player (`--port`, with `--name`), joins (`--join`), or starts
+  single-player (`--single-player`) instead of opening the menu; `restart()` in the console uses them to come back to
+  your session. A `-server` download is always headless, so it can leave `--headless` out.
 
 Players who join late receive the current state of every plot. Plot changes, placements, and deletions are synchronized,
 and characters are replicated. A spawned creation is simulated by its plot's owner and streamed to everyone else; when
@@ -212,7 +213,8 @@ the owner leaves, the next one takes over, and the host steps in if a simulator 
 plots that come close share one simulator until they part. To try a poor connection without outside players, run
 `set_net_sim(120, 40, 0.05)` (latency and jitter in milliseconds, and a loss rate) on a client. To try multiplayer from
 one window, run `host_server() join_mp("127.0.0.1")`: it starts a headless server on your machine and joins it
-(`stop_servers()` or quitting stops it). Hosts can list peers (with their ping) using `dmp_peers()`, remove one using
+(`stop_servers()` or quitting stops it). The player list shows each player's ping and packet loss, and dims players who
+have been away for a few minutes. Hosts can list peers (with their link stats) using `dmp_peers()`, remove one using
 `kick_peer(player, "reason")`, and ban one's IP address for the rest of the session using `ban_peer(player, "reason")`
 (both also in the player list's right-click menu), where a player is a peer ID, a player ID, or a display name.
 `ban_addr("address", "reason")` bans an address directly, kicking anyone connected from it, `dmp_bans()` lists the bans,

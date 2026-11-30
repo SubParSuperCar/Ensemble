@@ -11,7 +11,8 @@ namespace EnsembleRoot.Scripts.Sessions;
 
 /// <summary>
 ///     Hosts a session, or joins one, from user args, e.g.:
-///     <c lang="shell">--headless -- --port=7777 --password=abc --max-clients=8 --upnp --profanity-filter=false</c> or
+///     <c lang="shell">--headless -- --port=7777 --password=abc --max-clients=8 --upnp --profanity-filter=false</c>
+///     (plus <c>--disconnect-timeout</c> and <c>--idle-timeout</c> in seconds) or
 ///     <c lang="shell">--headless -- --join=127.0.0.1:7777 --password=abc --name=Bot</c>. Each arg also has a short
 ///     form (see <see cref="ArgAliases" />), e.g., <c lang="shell">--p=7777 --pw=abc</c>.
 /// </summary>
@@ -24,6 +25,8 @@ namespace EnsembleRoot.Scripts.Sessions;
 [Autoload(Order = AutoloadOrder.Late + 2, FailurePolicy = AutoloadFailurePolicy.FailFast)]
 public partial class CommandLineSession : Node, IAutoload
 {
+	public const string DisconnectTimeoutArg = "disconnect-timeout";
+	public const string IdleTimeoutArg = "idle-timeout";
 	public const string MaxClientsArg = "max-clients";
 	public const string PasswordArg = "password";
 	public const string PortArg = "port";
@@ -36,6 +39,8 @@ public partial class CommandLineSession : Node, IAutoload
 
 	private static readonly Dictionary<string, string> ArgAliases = new(StringComparer.OrdinalIgnoreCase)
 	{
+		["dt"] = DisconnectTimeoutArg,
+		["it"] = IdleTimeoutArg,
 		["j"] = JoinArg,
 		["mc"] = MaxClientsArg,
 		["n"] = NameArg,
@@ -84,7 +89,10 @@ public partial class CommandLineSession : Node, IAutoload
 			var maxClientCount = GetInt(args, MaxClientsArg) is { } count and not Unlimited ? count : (int?)null;
 			var config = new HostConfig(
 				GetInt(args, PortArg) ?? DefaultPort, password, maxClientCount, Main.IsHeadlessServer,
-				GetFlag(args, UpnpArg));
+				GetFlag(args, UpnpArg),
+				GetSeconds(args, DisconnectTimeoutArg, HostConfig.MinDisconnectTimeout,
+					HostConfig.MaxDisconnectTimeout),
+				GetSeconds(args, IdleTimeoutArg, HostConfig.MinIdleTimeout, HostConfig.MaxIdleTimeout));
 
 			// A dedicated host has no player, so no name
 			GSessionManager.HostMultiPlayer(config, Main.IsHeadlessServer ? null : displayName);
@@ -94,6 +102,10 @@ public partial class CommandLineSession : Node, IAutoload
 	/// <summary>Formats a user arg as this class reads it, e.g., to start another instance.</summary>
 	public static string FormatArg(string name, string? value = null) =>
 		value is null ? $"--{name}" : $"--{name}={value}";
+
+	/// <summary>Formats a duration in whole seconds, as the timeout args take it.</summary>
+	public static string FormatSeconds(TimeSpan duration) =>
+		((long)duration.TotalSeconds).ToString(CultureInfo.InvariantCulture);
 
 	/// <summary>
 	///     Formats the user args that start a session like the current one: the same kind, port or address, password,
@@ -113,6 +125,12 @@ public partial class CommandLineSession : Node, IAutoload
 
 				if (host.IsUpnpEnabled)
 					args.Add(FormatArg(UpnpArg));
+
+				if (host.DisconnectTimeout is { } disconnectTimeout)
+					args.Add(FormatArg(DisconnectTimeoutArg, FormatSeconds(disconnectTimeout)));
+
+				if (host.IdleTimeout is { } idleTimeout)
+					args.Add(FormatArg(IdleTimeoutArg, FormatSeconds(idleTimeout)));
 
 				break;
 
@@ -148,6 +166,23 @@ public partial class CommandLineSession : Node, IAutoload
 			return value;
 
 		Log.Warning("Ignored {Arg}, which isn't a whole number", FormatArg(key, text));
+		return null;
+	}
+
+	private static TimeSpan? GetSeconds(Dictionary<string, string> args, string key, TimeSpan min, TimeSpan max)
+	{
+		if (GetInt(args, key) is not { } seconds)
+			return null;
+
+		var timeout = TimeSpan.FromSeconds(seconds);
+
+		if (timeout >= min && timeout <= max)
+			return timeout;
+
+		Log.Warning(
+			"Ignored {Arg}, which takes {Min} to {Max} seconds", FormatArg(key, args[key]), min.TotalSeconds,
+			max.TotalSeconds);
+
 		return null;
 	}
 

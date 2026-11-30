@@ -13,6 +13,7 @@ namespace EnsembleRoot.Ui.ViewModels;
 public sealed partial class PlayerListViewModel : ViewModelBase
 {
 	private const int MaxPingMs = 999;
+	private const int MaxPacketLossPercent = 99;
 
 	private readonly Dictionary<string, (PlayerItem Item, Action? Unsubscribe)> _playersById =
 		new(StringComparer.Ordinal);
@@ -108,19 +109,21 @@ public sealed partial class PlayerListViewModel : ViewModelBase
 		if (peer is null)
 			return;
 
-		OnPingUpdated(peer.PingMs);
-		peer.PingUpdated += OnPingUpdated;
+		OnStatsUpdated();
+		peer.StatsUpdated += OnStatsUpdated;
 
 		return;
 
-		void OnPingUpdated(int pingMs)
+		void OnStatsUpdated()
 		{
-			player.PingMs = Math.Clamp(pingMs, 0, MaxPingMs);
+			player.PingMs = Math.Clamp(peer.PingMs, 0, MaxPingMs);
+			player.PacketLossPercent = Math.Clamp(peer.PacketLossPercent, 0, MaxPacketLossPercent);
+			player.IsIdle = peer.IsIdle;
 		}
 
 		void Unsubscribe()
 		{
-			peer.PingUpdated -= OnPingUpdated;
+			peer.StatsUpdated -= OnStatsUpdated;
 		}
 	}
 
@@ -154,6 +157,8 @@ public sealed partial class PlayerItem : ObservableObject
 	public bool CanModerate { get; init; }
 
 	[ObservableProperty] public partial int PingMs { get; internal set; }
+	[ObservableProperty] public partial int PacketLossPercent { get; internal set; }
+	[ObservableProperty] public partial bool IsIdle { get; internal set; }
 
 	// TODO: Let the host give a reason
 	[RelayCommand]

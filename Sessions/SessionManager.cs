@@ -112,6 +112,8 @@ public partial class SessionManager : Node
 		_stopping.Wait(StopTimeout);
 	}
 
+	public override void _Input(InputEvent @event) => OnInput(@event);
+
 	public override void _UnhandledKeyInput(InputEvent @event)
 	{
 		if (
@@ -128,8 +130,9 @@ public partial class SessionManager : Node
 		if (_pendingRpcsByPeerId.Count > 0)
 			RunPendingRpcs();
 
-		UpdatePings(delta);
+		UpdateStats(delta);
 		UpdateTraffic(delta);
+		ReportActivity(delta);
 	}
 
 	public void StartSinglePlayer(string? displayName = null)
@@ -224,6 +227,7 @@ public partial class SessionManager : Node
 		ClearPeers();
 		ClearRpcState();
 		ClearModeration();
+		ClearActivity();
 
 		UtcStartedAt = default;
 		LocalPeerId = 0;

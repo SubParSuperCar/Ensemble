@@ -596,6 +596,9 @@ device (Vulkan, or native Metal on macOS) and forwards input, focus, clipboard, 
   "4" for "a"), while avoiding false positives inside ordinary words. It reads text folded first (accents dropped,
   fullwidth and look-alike Cyrillic or Greek letters as Latin) and catches words spelled out a letter at a time.
   Fully masked messages become `<Redacted>`, and only the sender is told when the filter changed theirs.
+- The host samples each peer's ping and packet loss, and how long it has gone without input (clients report input now
+  and then, and the host times their silence), and broadcasts them. ENet's peer timeout is pinned rather than left to
+  its adaptive range, and both it and an optional idle kick are host options (`HostConfig`).
 - The host can kick peers and ban IP addresses (from the player list or the console). A ban lasts until the session
   ends, kicks every peer connected from the address, and turns it away on reconnect; IPv6 bans cover the whole /64,
   since devices pick addresses within it freely. Banning a peer bans its address, so both ways behave the same.

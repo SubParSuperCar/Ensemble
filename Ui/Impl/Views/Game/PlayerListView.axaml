@@ -19,11 +19,12 @@
                     ToolTip.Tip="Everyone in this session, sorted by name. (Bound to Tab)"
                     HorizontalAlignment="Center" />
 
-                <!-- Ping uses a margin instead of spacing so the gap hides with it in single-player -->
+                <!-- Ping and loss use margins instead of spacing so the gaps hide with them in single-player -->
                 <Grid Grid.Column="2">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" SharedSizeGroup="PeerId" />
                         <ColumnDefinition Width="Auto" SharedSizeGroup="Ping" />
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="Loss" />
                     </Grid.ColumnDefinitions>
 
                     <TextBlock
@@ -35,6 +36,14 @@
                         Grid.Column="1"
                         Text="Ping&#x0a;&#x2193; "
                         ToolTip.Tip="The player's EWMA-smoothed round-trip time to the host,&#x0a;in milliseconds (capped at 999)."
+                        Margin="16,0,0,0"
+                        TextAlignment="Right"
+                        IsVisible="{Binding IsMultiPlayer}" />
+
+                    <TextBlock
+                        Grid.Column="2"
+                        Text="Loss&#x0a;&#x2193; "
+                        ToolTip.Tip="The share of packets lost lately between the player and the host,&#x0a;in percent (capped at 99)."
                         Margin="16,0,0,0"
                         TextAlignment="Right"
                         IsVisible="{Binding IsMultiPlayer}" />
@@ -66,6 +75,10 @@
 
                             <Style Selector="Border.player.local:pointerover">
                                 <Setter Property="Background" Value="{DynamicResource ThemeAccentBrush3}" />
+                            </Style>
+
+                            <Style Selector="Border.player.idle">
+                                <Setter Property="Opacity" Value="0.5" />
                             </Style>
 
                             <Style Selector="Border.moderatable">
@@ -103,6 +116,7 @@
                                     Classes="player"
                                     Classes.local="{Binding IsLocal}"
                                     Classes.moderatable="{Binding CanModerate}"
+                                    Classes.idle="{Binding IsIdle}"
                                     ToolTip.Tip="{Binding Id, StringFormat='Player ID: {0}'}"
                                     Padding="2,1">
 
@@ -113,6 +127,7 @@
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" SharedSizeGroup="PeerId" />
                                                 <ColumnDefinition Width="Auto" SharedSizeGroup="Ping" />
+                                                <ColumnDefinition Width="Auto" SharedSizeGroup="Loss" />
                                             </Grid.ColumnDefinitions>
 
                                             <TextBlock Text="{Binding PeerId}" TextAlignment="Right" />
@@ -120,6 +135,13 @@
                                             <TextBlock
                                                 Grid.Column="1"
                                                 Text="{Binding PingMs, StringFormat='{}{0:000}'}"
+                                                Margin="16,0,0,0"
+                                                TextAlignment="Right"
+                                                IsVisible="{Binding $parent[ItemsControl].((vm:PlayerListViewModel)DataContext).IsMultiPlayer, FallbackValue=False}" />
+
+                                            <TextBlock
+                                                Grid.Column="2"
+                                                Text="{Binding PacketLossPercent, StringFormat='{}{0:00}'}"
                                                 Margin="16,0,0,0"
                                                 TextAlignment="Right"
                                                 IsVisible="{Binding $parent[ItemsControl].((vm:PlayerListViewModel)DataContext).IsMultiPlayer, FallbackValue=False}" />

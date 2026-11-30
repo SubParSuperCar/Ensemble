@@ -22,14 +22,22 @@ public static partial class LuaExecutor
 	private const string MaxClientsKey = "max_clients";
 	private const string UpnpKey = "upnp";
 	private const string ProfanityFilterKey = "profanity_filter";
+	private const string DisconnectTimeoutKey = "disconnect_timeout";
+	private const string IdleTimeoutKey = "idle_timeout";
 
 	// The headless server needs a few seconds to load the world
 	private static readonly TimeSpan ServerStartTimeout = TimeSpan.FromSeconds(30);
 	private static readonly TimeSpan ServerPollInterval = TimeSpan.FromSeconds(1 / 4d);
 
-	private static readonly string[] HostKeys = [NameKey, PortKey, PasswordKey, MaxClientsKey, UpnpKey];
+	private static readonly string[] HostKeys =
+		[NameKey, PortKey, PasswordKey, MaxClientsKey, UpnpKey, DisconnectTimeoutKey, IdleTimeoutKey];
+
 	private static readonly string[] JoinKeys = [NameKey, PasswordKey];
-	private static readonly string[] ServerKeys = [PortKey, PasswordKey, MaxClientsKey, UpnpKey, ProfanityFilterKey];
+
+	private static readonly string[] ServerKeys =
+	[
+		PortKey, PasswordKey, MaxClientsKey, UpnpKey, ProfanityFilterKey, DisconnectTimeoutKey, IdleTimeoutKey
+	];
 
 	private static readonly List<Process> Servers = [];
 
@@ -44,7 +52,8 @@ public static partial class LuaExecutor
 
 		var config = new HostConfig(
 			options.Port ?? SessionPreferences.HostPort ?? DefaultPort, options.Password, options.MaxClients,
-			IsUpnpEnabled: options.IsUpnpEnabled ?? SessionPreferences.IsUpnpEnabled);
+			IsUpnpEnabled: options.IsUpnpEnabled ?? SessionPreferences.IsUpnpEnabled,
+			DisconnectTimeout: options.DisconnectTimeout, IdleTimeout: options.IdleTimeout);
 
 		GSessionManager.HostMultiPlayer(config, name);
 
@@ -186,6 +195,12 @@ public static partial class LuaExecutor
 		if (options.IsProfanityFilterEnabled is { } isEnabled)
 			info.ArgumentList.Add(FormatArg(ProfanityFilterArg, isEnabled ? "true" : "false"));
 
+		if (options.DisconnectTimeout is { } disconnectTimeout)
+			info.ArgumentList.Add(FormatArg(DisconnectTimeoutArg, FormatSeconds(disconnectTimeout)));
+
+		if (options.IdleTimeout is { } idleTimeout)
+			info.ArgumentList.Add(FormatArg(IdleTimeoutArg, FormatSeconds(idleTimeout)));
+
 		var process = Process.Start(info) ?? throw new InvalidOperationException("Failed to start the server.");
 
 		// Drained and dropped, since the server writes the usual log files; a full pipe would stall it
@@ -276,6 +291,7 @@ public static partial class LuaExecutor
 			var name = key.Type is LuaValueType.String ? key.Read<string>() : null;
 			var text = value.Type is LuaValueType.String ? value.Read<string>() : null;
 			var number = ToInt(value);
+			TimeSpan? seconds = number is { } count ? TimeSpan.FromSeconds(count) : null;
 			bool? flag = value.Type is LuaValueType.Boolean ? value.Read<bool>() : null;
 
 			SessionOptions? updated = name is not null && keys.Contains(name)
@@ -287,6 +303,10 @@ public static partial class LuaExecutor
 					MaxClientsKey when number is > 0 => options with { MaxClients = number },
 					UpnpKey when flag is not null => options with { IsUpnpEnabled = flag },
 					ProfanityFilterKey when flag is not null => options with { IsProfanityFilterEnabled = flag },
+					DisconnectTimeoutKey when IsWithin(seconds, HostConfig.MinDisconnectTimeout,
+						HostConfig.MaxDisconnectTimeout) => options with { DisconnectTimeout = seconds },
+					IdleTimeoutKey when IsWithin(seconds, HostConfig.MinIdleTimeout, HostConfig.MaxIdleTimeout) =>
+						options with { IdleTimeout = seconds },
 					_ => null
 				}
 				: null;
@@ -303,11 +323,15 @@ public static partial class LuaExecutor
 		return true;
 	}
 
+	private static bool IsWithin(TimeSpan? value, TimeSpan min, TimeSpan max) => value >= min && value <= max;
+
 	private readonly record struct SessionOptions(
 		string? Name,
 		int? Port,
 		string? Password,
 		int? MaxClients,
 		bool? IsUpnpEnabled,
-		bool? IsProfanityFilterEnabled);
+		bool? IsProfanityFilterEnabled,
+		TimeSpan? DisconnectTimeout,
+		TimeSpan? IdleTimeout);
 }

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using EnsembleCoreRoot.Globals;
 using EnsembleRoot.Common.Text;
 using Godot;
@@ -12,12 +13,12 @@ public partial class SessionManager
 {
 	public const int MaxDisplayNameLength = 24;
 
-	private const double PingInterval = 1d;
+	private const double StatsInterval = 1d;
 
 	private readonly System.Collections.Generic.Dictionary<int, Peer> _peersById = [];
 	private readonly System.Collections.Generic.Dictionary<string, Peer> _peersByPlayerId = new(StringComparer.Ordinal);
 
-	private double _sincePingUpdate;
+	private double _sinceStatsUpdate;
 
 	/// <summary>
 	///     Host-side check of joining players' display names (e.g., a profanity filter). Rejected names are replaced
@@ -66,13 +67,15 @@ public partial class SessionManager
 	private void RpcRemovePeer(int peerId) => RemovePeer(peerId);
 
 	[Rpc(TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
-	private void RpcUpdatePings(int[] peerIds, int[] pings)
+	private void RpcUpdateStats(int[] peerIds, int[] pings, int[] packetLosses, int[] idleSeconds)
 	{
-		if (peerIds.Length != pings.Length)
+		if (
+			peerIds.Length != pings.Length || peerIds.Length != packetLosses.Length ||
+			peerIds.Length != idleSeconds.Length)
 			return;
 
 		for (var i = 0; i < peerIds.Length; i++)
-			GetPeer(peerIds[i])?.SetPing(pings[i]);
+			GetPeer(peerIds[i])?.SetStats(pings[i], packetLosses[i], idleSeconds[i]);
 	}
 
 	private bool IsPeerConnected(int peerId) => Multiplayer.GetPeers().Contains(peerId);
@@ -164,27 +167,39 @@ public partial class SessionManager
 		foreach (var peerId in _peersById.Keys.ToArray())
 			RemovePeer(peerId);
 
-		_sincePingUpdate = 0d;
+		_sinceStatsUpdate = 0d;
 	}
 
-	private void UpdatePings(double delta)
+	private void UpdateStats(double delta)
 	{
 		if (!IsServer || _session is not { } session)
 			return;
 
-		_sincePingUpdate += delta;
-		if (_sincePingUpdate < PingInterval)
+		_sinceStatsUpdate += delta;
+
+		if (_sinceStatsUpdate < StatsInterval)
 			return;
 
-		_sincePingUpdate = 0d;
+		_sinceStatsUpdate = 0d;
 
-		foreach (var peer in _peersById.Values.Where(static peer => !peer.IsHost))
-			peer.SetPing(session.GetPing(peer.Id));
+		foreach (var peer in _peersById.Values)
+		{
+			var idleSeconds = (int)Stopwatch.GetElapsedTime(peer.LastActiveTimestamp).TotalSeconds;
+
+			if (peer.IsHost)
+				peer.SetStats(0, 0, idleSeconds);
+			else
+				peer.SetStats(session.GetPing(peer.Id), session.GetPacketLoss(peer.Id), idleSeconds);
+		}
 
 		RpcRegistered(
-			MethodName.RpcUpdatePings,
+			MethodName.RpcUpdateStats,
 			_peersById.Keys.ToArray(),
-			_peersById.Values.Select(static peer => peer.PingMs).ToArray());
+			_peersById.Values.Select(static peer => peer.PingMs).ToArray(),
+			_peersById.Values.Select(static peer => peer.PacketLossPercent).ToArray(),
+			_peersById.Values.Select(static peer => peer.IdleSeconds).ToArray());
+
+		KickIdlePeers();
 	}
 
 	private void OnPeerConnected(long id)

@@ -131,8 +131,10 @@ snapshots live in `Replication/`, and actions are submitted with `new SetPlotAct
 - [ ] (M) Chat bubbles over players
 - [ ] (S) Quota options - a host or single-player choice to raise (say, double) or lift the asset and plot instance
   limits for bigger creations, off by default, as big ones can slow everyone down
-- [ ] (S) Idle and disconnect timeouts - a host option to kick players idle for a while, and a configurable timeout
-  for dropped connections (ENet's peer timeout limits), so a stuttering client isn't dropped too soon or too late
+- [x] (S) Idle and disconnect timeouts - a host option to kick players idle for a while, and a configurable timeout
+  for dropped connections (ENet's peer timeout, pinned by default), so a stuttering client isn't dropped too soon or
+  too late; the player list shows packet loss and dims idle players. The host menu's fields for them wait on its
+  layout
 - [ ] (M) Plot join consent - joining a plot that has an owner asks them "Let <name> join your plot?" (Accept / Deny);
   no answer within 10 s denies it, and the host joins any plot without asking. A host-validated request / answer
   pair (one pending request per player, dropped when either leaves or the plot's owner changes), plus the prompt's

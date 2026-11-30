@@ -346,6 +346,7 @@ public partial class Main : Node
 
 			stage = AutoloadLoadStage.AddChild;
 			AddChild(instance);
+			instance.TreeExited += () => Log.Debug("Unloaded {Type}", fullName);
 
 			stage = AutoloadLoadStage.Initialize;
 			if (instance is IAutoload autoload)

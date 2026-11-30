@@ -44,6 +44,8 @@ public sealed partial class LogOutputViewModel : ViewModelBase, IWidget
 	public TextSegmentCollection<StyleSegment> Styles { get; }
 
 	[ObservableProperty] public partial LogEventLevel MinimumLevel { get; set; } = LogEventLevel.Debug;
+	[ObservableProperty] public partial bool AreColorsShown { get; set; } = true;
+	[ObservableProperty] public partial bool AreActionsShown { get; set; }
 
 	public static WidgetDescriptor Descriptor { get; } = new(WidgetDescriptor.Cells(6, 6, 12, 18))
 	{

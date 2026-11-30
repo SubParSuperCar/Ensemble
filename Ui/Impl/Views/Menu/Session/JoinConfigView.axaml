@@ -5,6 +5,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="using:EnsembleRoot.Ui.ViewModels"
     xmlns:s="using:EnsembleRoot.Sessions"
+    xmlns:li="using:LoadingIndicators.Avalonia"
     mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
     x:Class="EnsembleRoot.Ui.Views.JoinConfigView"
     x:DataType="vm:JoinConfigViewModel"
@@ -100,11 +101,20 @@
                 MaxLength="{x:Static s:SessionManager.MaxDisplayNameLength}" />
         </StackPanel>
 
-        <TextBlock
-            Text="{Binding Status}"
-            FontSize="16"
-            TextWrapping="Wrap"
-            IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <DockPanel
+            HorizontalSpacing="8"
+            IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+
+            <li:LoadingIndicator
+                DockPanel.Dock="Left"
+                Mode="ArcsRing"
+                Foreground="{DynamicResource ThemeAccentBrush}"
+                VerticalAlignment="Center"
+                Width="24" Height="24"
+                IsVisible="{Binding IsJoining}" />
+
+            <TextBlock Text="{Binding Status}" VerticalAlignment="Center" FontSize="16" TextWrapping="Wrap" />
+        </DockPanel>
 
         <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
             <Button

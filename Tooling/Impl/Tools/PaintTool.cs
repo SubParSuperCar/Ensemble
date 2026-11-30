@@ -19,6 +19,11 @@ public partial class PaintTool : ToolBase
 	public static readonly StringName ToggleAction = "tool_paint_toggle";
 	public static readonly Color Theme = new("#E050E0");
 
+	private static readonly Texture2D EyedropperCursor = GD.Load<Texture2D>(EyedropperCursorPath);
+
+	// The eyedropper's tip, in the cursor's 32 px
+	private static readonly Vector2 EyedropperHotspot = new(4, 27);
+
 	private readonly SelectionHighlights _highlights = new() { Name = "Highlights" };
 
 	private readonly MultiSelector _stroke = new();
@@ -153,9 +158,15 @@ public partial class PaintTool : ToolBase
 
 		field = value;
 		UpdateTint();
+		UpdateCursor();
 
 		BrushChanged?.Invoke();
 	}
+
+	// The arrow is what the world and the UI's plain parts show, so the eyedropper shows wherever it can sample
+	private void UpdateCursor() =>
+		Input.SetCustomMouseCursor(
+			IsEyedropping ? EyedropperCursor : null, Input.CursorShape.Arrow, EyedropperHotspot);
 
 	// The highlights preview the paint's color, opaque, as their fill has its own opacity
 	private void UpdateTint() => _highlights.Tint = IsColorApplied && !IsEyedropping ? Color with { A = 1 } : Theme;

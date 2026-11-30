@@ -41,6 +41,7 @@ public sealed partial class JoinConfigViewModel : ViewModelBase
 	public partial string? DisplayName { get; set; } = SessionPreferences.DisplayName;
 
 	[ObservableProperty] public partial string? Status { get; private set; }
+	[ObservableProperty] public partial bool IsJoining { get; private set; }
 
 	protected override void OnDispose()
 	{
@@ -63,6 +64,7 @@ public sealed partial class JoinConfigViewModel : ViewModelBase
 		}
 
 		Status = "Joining\u2026";
+		IsJoining = true;
 
 		SessionPreferences.DisplayName = DisplayName ?? string.Empty;
 		SessionPreferences.JoinEndPoint = new HostEndPoint(address, port);
@@ -85,6 +87,9 @@ public sealed partial class JoinConfigViewModel : ViewModelBase
 		return HostEndPoint.TryParse(text, out var endPoint) ? (endPoint.Host, endPoint.Port) : null;
 	}
 
-	private void OnSessionFailed(string reason) =>
+	private void OnSessionFailed(string reason)
+	{
 		Status = TextElements.Truncate(reason, MenuHomeViewModel.MaxReasonLength);
+		IsJoining = false;
+	}
 }

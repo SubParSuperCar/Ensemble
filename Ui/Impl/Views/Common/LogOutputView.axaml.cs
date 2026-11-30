@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
 using AvaloniaEdit.Document;
@@ -34,6 +35,8 @@ public sealed partial class LogOutputView : UserControl, IViewFor<LogOutputViewM
 		ScrollBarInset.Apply(scrollViewer, SourceLabel, Actions);
 	}
 
+	private void OnColorsIsCheckedChanged(object? sender, RoutedEventArgs e) => Output.TextArea.TextView.Redraw();
+
 	private void OnSelectionChanged(object? sender, EventArgs e) =>
 		Output.TextArea.Classes.Set(SelectionClass, !Output.TextArea.Selection.IsEmpty);
 
@@ -51,7 +54,7 @@ public sealed partial class LogOutputView : UserControl, IViewFor<LogOutputViewM
 
 		protected override void ColorizeLine(DocumentLine line)
 		{
-			if (view.DataContext is not LogOutputViewModel { Styles: var styles })
+			if (view.DataContext is not LogOutputViewModel { AreColorsShown: true, Styles: var styles })
 				return;
 
 			foreach (var segment in styles.FindOverlappingSegments(line.Offset, line.Length))

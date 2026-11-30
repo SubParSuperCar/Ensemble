@@ -79,6 +79,8 @@ public static partial class LuaExecutor
 		(new LuaFunction(nameof(redo), redo), "", "Redoes the last undone tool edit"),
 		(new LuaFunction(nameof(restart), restart), "",
 			"Restarts the game with the same arguments, or into a session like this one if it was given none"),
+		(new LuaFunction(nameof(restart_ui), restart_ui), "",
+			"Builds the UI anew, e.g., should it get stuck, closing its widgets and the console"),
 		(new LuaFunction(nameof(rm_creation), rm_creation), "name, permanently?",
 			"Moves a saved creation to the OS trash, or deletes it for good after a dialog"),
 		(new LuaFunction(nameof(rm_insts), rm_insts), "instance_id, ...", "Removes instances from your plot by ID"),

@@ -622,7 +622,7 @@ yields, and `print` and returned values show what tables hold.
 |             | `set_profanity_filter_on`                                                                          |
 | Diagnostics | `clr_log`, `dmp_asm_info`, `dmp_env`, `dmp_inp_map`, `gc`, `help`, `print`, `set_watchdog_on`,     |
 |             | `trace_frames`                                                                                     |
-| Display     | `cap_fps`, `dmp_draw_modes`, `dmp_vsync_modes`, `dmp_window_modes`, `set_cam_fov`,                 |
+| Display     | `cap_fps`, `dmp_draw_modes`, `dmp_vsync_modes`, `dmp_window_modes`, `restart_ui`, `set_cam_fov`,   |
 |             | `set_draw_mode`, `set_mouse_sens`, `set_stats_on`, `set_ui_accent`, `set_ui_anims_on`,             |
 |             | `set_ui_dark_theme_on`, `set_ui_scale`, `set_vsync_mode`, `set_widget`, `set_window_mode`          |
 | Moderation  | `ban_addr`, `ban_peer`, `dmp_bans`, `kick_peer`, `unban_addr`, `unban_all`                         |

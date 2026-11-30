@@ -128,6 +128,12 @@ public static partial class LuaExecutor
 		return context.ReturnNothing();
 	}
 
+	private static ValueTask<int> restart_ui(LuaFunctionExecutionContext context, CancellationToken cancellationToken)
+	{
+		WeakReferenceMessenger.Default.Send<RestartUiMessage>();
+		return context.ReturnNothing();
+	}
+
 	private static ValueTask<int> set_widget(LuaFunctionExecutionContext context, CancellationToken cancellationToken)
 	{
 		var title = context.GetArgument<string>(0);

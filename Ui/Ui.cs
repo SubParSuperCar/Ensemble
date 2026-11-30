@@ -55,6 +55,7 @@ public partial class Ui : Control
 	private ulong _processStartTicks;
 	private ServiceProvider? _services;
 	private MainViewModel? _viewModel;
+	private ViewLocatorService? _locator;
 
 	public override void _Ready()
 	{
@@ -96,11 +97,7 @@ public partial class Ui : Control
 			Console.WriteLine(string.Create(
 				CultureInfo.InvariantCulture, $"Started {nameof(Ui)} in {stopwatch.Elapsed.TotalMilliseconds:F3} ms"));
 
-			WeakReferenceMessenger.Default.Register<Ui, SetUiRenderScaleMessage>(
-				this, static (ui, message) => ui.SetRenderScale(message.Value));
-
-			WeakReferenceMessenger.Default.Register<Ui, DisableUiAntialiasingMessage>(
-				this, static (ui, _) => ui.DisableAntialiasing());
+			RegisterMessages();
 
 			if (Main.AreAutoloadsLoaded)
 				SwapToRealUi();
@@ -128,6 +125,7 @@ public partial class Ui : Control
 
 		WeakReferenceMessenger.Default.Unregister<SetUiRenderScaleMessage>(this);
 		WeakReferenceMessenger.Default.Unregister<DisableUiAntialiasingMessage>(this);
+		WeakReferenceMessenger.Default.Unregister<RestartUiMessage>(this);
 		Dispatcher.UIThread.UnhandledException -= OnAvaloniaUnhandledException;
 	}
 
@@ -137,16 +135,8 @@ public partial class Ui : Control
 
 		// Unsubscribes the view models and services from static and autoload events. Not in _ExitTree, since quitting
 		// frees the autoloads first.
-		if (what != NotificationQuitting)
-			return;
-
-		_viewModel?.PropertyChanged -= OnViewModelPropertyChanged;
-		_viewModel?.Dispose();
-		_services?.Dispose();
-
-		_viewModel = null;
-		_services = null;
-		_dispatcher = null;
+		if (what == NotificationQuitting)
+			DisposeRealUi();
 	}
 
 	public override void _Input(InputEvent @event)
@@ -246,6 +236,48 @@ public partial class Ui : Control
 		SwapToRealUi();
 	}
 
+	private void RegisterMessages()
+	{
+		WeakReferenceMessenger.Default.Register<Ui, SetUiRenderScaleMessage>(
+			this, static (ui, message) => ui.SetRenderScale(message.Value));
+
+		WeakReferenceMessenger.Default.Register<Ui, DisableUiAntialiasingMessage>(
+			this, static (ui, _) => ui.DisableAntialiasing());
+
+		// Deferred, as the request may come from the UI being torn down (e.g., the console)
+		WeakReferenceMessenger.Default.Register<Ui, RestartUiMessage>(
+			this, static (ui, _) => Callable.From(ui.RestartUi).CallDeferred());
+	}
+
+	private void RestartUi()
+	{
+		if (_viewModel is null)
+			return;
+
+		Log.Information("Restarting {Class}...", nameof(Ui));
+
+		DisposeRealUi();
+		SwapToRealUi();
+	}
+
+	private void DisposeRealUi()
+	{
+		_viewModel?.PropertyChanged -= OnViewModelPropertyChanged;
+		_viewModel?.Dispose();
+		_services?.Dispose();
+
+		if (_locator is not null)
+			Application.Current!.DataTemplates.Remove(_locator);
+
+		if (Performance.HasCustomMonitor(ProcessTimeMonitor))
+			Performance.RemoveCustomMonitor(ProcessTimeMonitor);
+
+		_viewModel = null;
+		_locator = null;
+		_services = null;
+		_dispatcher = null;
+	}
+
 	private void SwapToRealUi()
 	{
 		Log.Debug("Swapping loading UI to real UI...");
@@ -259,7 +291,7 @@ public partial class Ui : Control
 			var services = _services = collection.BuildServiceProvider();
 			_dispatcher = services.GetRequiredService<DispatcherService>();
 
-			var locator = services.GetRequiredService<ViewLocatorService>();
+			var locator = _locator = services.GetRequiredService<ViewLocatorService>();
 			Application.Current!.DataTemplates.Add(locator);
 
 			Performance.AddCustomMonitor(

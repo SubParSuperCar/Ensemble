@@ -15,6 +15,7 @@ public sealed class RpcChannelTests
 		"PlotHandle.RpcReceiveAssetStates",
 		"PlotHandle.RpcReceiveCreation",
 		"PlotHandle.RpcReceiveInput",
+		"SessionManager.RpcReportActivity",
 		"SessionManager.RpcRequestAction",
 		"SessionManager.RpcRequestRegister",
 		"SessionManager.RpcRequestSnapshots"

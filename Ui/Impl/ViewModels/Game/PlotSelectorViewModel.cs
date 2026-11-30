@@ -1,13 +1,17 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
 using Avalonia;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using EnsembleRoot.Common.Interop;
 using EnsembleRoot.GdCore.Plots;
 using EnsembleRoot.Replication.Actions;
 using EnsembleRoot.Scripts.Plots.Outlines;
 using EnsembleRoot.Sessions.Actions;
 using EnsembleRoot.Ui.Abstractions;
 using EnsembleRoot.Ui.ViewModels.Utils;
+using Serilog;
+using TinyDialogsNet;
 
 namespace EnsembleRoot.Ui.ViewModels;
 
@@ -60,7 +64,37 @@ public sealed partial class PlotSelectorViewModel : ViewModelBase, IWidget
 	partial void OnSelectedPlotChanged(PlotItem? value)
 	{
 		if (value?.Id != LocalPlot?.Id)
-			new SetPlotAction(value?.Id).Submit();
+			_ = SetPlotAsync(value?.Id);
+	}
+
+	private static async Task SetPlotAsync(int? plotId)
+	{
+		var keepsCreation =
+			LocalPlot is { Occupants.Count: 1, Instances.Count: > 0 } plot &&
+			await ShouldKeepCreationAsync(plot).ConfigureAwait(true);
+
+		new SetPlotAction(plotId, keepsCreation).Submit();
+	}
+
+	// The last one off a plot would clear it, so they're asked; a box that can't open keeps it, as nothing is lost
+	private static async Task<bool> ShouldKeepCreationAsync(GdPlot plot)
+	{
+		var message = string.Create(
+			CultureInfo.InvariantCulture,
+			$"You're the last one on plot {plot.Id}, with {plot.Instances.Count} asset(s).\n\nKeep them? No clears it.");
+
+		try
+		{
+			if (await Task.Run(static () => YesNoDialog.IsAvailable).ConfigureAwait(true))
+				return await YesNoDialog.AskAsync("Keep Your Creation?", message, MessageBoxIconType.Question, true)
+					.ConfigureAwait(true);
+		}
+		catch (Exception exception)
+		{
+			Log.Error(exception, "Failed to show dialog; keeping the creation");
+		}
+
+		return true;
 	}
 
 	[RelayCommand(CanExecute = nameof(CanLeave))]

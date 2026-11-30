@@ -58,7 +58,7 @@ public partial class GdPlots : RefCounted
 		string playerId,
 		int plotId,
 		bool shouldResolveOwnerIfNullOrRelinquishing,
-		bool shouldDespawnAndClearInstancesIfLastToLeave)
+		bool shouldClearInstancesIfLastToLeave)
 	{
 		if (
 			!Guid.TryParse(playerId, out var guid) ||
@@ -66,16 +66,21 @@ public partial class GdPlots : RefCounted
 			!TryGetOccupant(guid, out var occupant))
 			return;
 
-		if (shouldDespawnAndClearInstancesIfLastToLeave && occupant.Plot is { Occupants.Count: < 2 } current)
+		// An empty plot despawns, as no one is left to simulate it
+		if (occupant.Plot is { Occupants.Count: < 2 } current)
 		{
 			if (current.Id == plotId)
 				return;
 
-			Log.Debug(
-				"Clearing plot {PlotId}, as its last occupant leaves (InstanceCount={InstanceCount})",
-				current.Id, current.Instances.Count);
+			if (shouldClearInstancesIfLastToLeave)
+			{
+				Log.Debug(
+					"Clearing plot {PlotId}, as its last occupant leaves (InstanceCount={InstanceCount})",
+					current.Id, current.Instances.Count);
 
-			current.Instances.Clear();
+				current.Instances.Clear();
+			}
+
 			current.Despawn();
 		}
 

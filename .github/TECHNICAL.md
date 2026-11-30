@@ -366,7 +366,8 @@ sequenceDiagram
 
 | Action                     | Effect                                           |
 |----------------------------|--------------------------------------------------|
-| `SetPlotAction`            | Claims or releases a plot for the sender         |
+| `SetPlotAction`            | Claims or releases a plot; the last to leave may |
+|                            | keep its creation there                          |
 | `SetPlotSpawnedAction`     | Spawns or despawns a plot (owner or host)        |
 | `SetSeatAction`            | Sits a player in a seat, or stands them up       |
 | `AddInstancesAction`       | Places up to 256 instances with their properties |

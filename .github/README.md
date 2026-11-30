@@ -60,7 +60,7 @@ are the same, without Roblox's limits.
   another; thin plates also snap to the middle of a cell. Number boxes take arithmetic, like `1/3`.
 - **Bring it to life** by spawning your plot: touching pieces weld together, each piece weighs what its material does,
   and the whole creation tips, falls, and rolls for real, in multiplayer too, with moving parts like springy
-  suspensions. Despawn it to keep building.
+  suspensions. Despawn it to keep building. Leaving a plot you're last on asks whether to keep your creation there.
 - **Play together** over the internet or your local network. Hosting can forward its port automatically, so friends can
   join with a single code. Sessions can have passwords and player limits, and run on dedicated servers.
 - **Chat** with Roblox-style colored nametags, an optional profanity filter (hosts choose), and an optional "read aloud"

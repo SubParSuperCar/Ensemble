@@ -63,7 +63,7 @@ public static partial class LuaExecutor
 		if (plotId is { } id && GPlots.GetPlot(id) is null)
 			Log.Error("Plot with ID {PlotId} not found", id);
 		else
-			new SetPlotAction(plotId).Submit();
+			new SetPlotAction(plotId, context.GetArgumentOrDefault(1, false)).Submit();
 
 		return context.ReturnNothing();
 	}

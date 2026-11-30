@@ -128,6 +128,37 @@ public static partial class LuaExecutor
 		return context.ReturnNothing();
 	}
 
+	private static ValueTask<int> set_widget(LuaFunctionExecutionContext context, CancellationToken cancellationToken)
+	{
+		var title = context.GetArgument<string>(0);
+		var message = WeakReferenceMessenger.Default.Send(new SetWidgetStateMessage(
+			title, context.GetArgumentOrNull<bool>(1), context.GetArgumentOrNull<bool>(2)));
+
+		if (!message.HasReceivedResponse)
+			Log.Error("No widgets to set outside a session");
+		else if (!message.Response)
+			Log.Error("No widget titled {Title} (see the widget drawer for their titles)", title);
+
+		return context.ReturnNothing();
+	}
+
+	private static ValueTask<int> set_ui_accent(
+		LuaFunctionExecutionContext context, CancellationToken cancellationToken)
+	{
+		var text = context.GetArgumentOrDefault<string?>(0);
+
+		if (text is not null && !Color.HtmlIsValid(text))
+		{
+			Log.Error("Invalid color: {Color} (takes a hex color, e.g., \"#3080FF\")", text);
+			return context.ReturnNothing();
+		}
+
+		WeakReferenceMessenger.Default.Send(new SetUiAccentColorMessage(text is null ? null : Color.FromHtml(text)));
+		Log.Information("Set UI accent color to {Color}", text ?? "the system's");
+
+		return context.ReturnNothing();
+	}
+
 	private static ValueTask<int> set_ui_dark_theme_on(
 		LuaFunctionExecutionContext context, CancellationToken cancellationToken)
 	{

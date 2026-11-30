@@ -11,6 +11,7 @@ namespace EnsembleRoot.Scripts.World;
 [Autoload(Order = AutoloadOrder.Late, FailurePolicy = AutoloadFailurePolicy.AskUser)]
 public partial class WorldManager : Node, IAutoload
 {
+	private const string WorldFailureTitle = "World Failed to Load";
 	private const string WorldFailureReason = "The world failed to load.";
 
 	public static WorldManager? Instance { get; private set; }
@@ -54,9 +55,18 @@ public partial class WorldManager : Node, IAutoload
 		catch (Exception exception)
 		{
 			Log.Error(exception, "Failed to load {Class}", nameof(WorldHandle));
-			GSessionManager.FailSession(WorldFailureReason);
 
-			return;
+			var message = Main.FormatFailureMessage(
+				"Part of the world failed to load", exception, "Some of it may be missing or broken.");
+
+			// A world that made it into the tree may still be playable in part, so the player decides
+			if (World?.IsInsideTree() is not true || !Main.AskUser(WorldFailureTitle, message))
+			{
+				GSessionManager.FailSession(WorldFailureReason);
+				return;
+			}
+
+			Log.Warning("Continuing with a partly loaded {Class}", nameof(WorldHandle));
 		}
 
 		stopwatch.Stop();

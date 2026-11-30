@@ -8,6 +8,7 @@ using EnsembleRoot.Scripts.Assets.Materials;
 using EnsembleRoot.Scripts.Creations.Packets;
 using EnsembleRoot.Scripts.Plots;
 using EnsembleRoot.Scripts.Plots.Placement;
+using Godot;
 using Serilog;
 
 namespace EnsembleRoot.Scripts.Creations;
@@ -65,12 +66,40 @@ public partial class LiveCreation
 		}
 
 		_relayGate = new TokenGate(GetRelayRate(), GTimeProvider);
+		LogSummary(handles.Values.Sum(static handle => handle.Joints.Count));
 
 		// Streamed states carry 16-bit IDs, which only creations far beyond any plot's quota exceed
 		if (PlotHandle.IsStreaming && _assemblies.Count > AssemblyState.MaxId + 1)
 			Log.Warning(
 				"Plot {PlotId} has {Count} assemblies, and other peers won't see those past the first {MaxCount} move",
 				Plot.Id, _assemblies.Count, AssemblyState.MaxId + 1);
+	}
+
+	// In the plot's space, so the balance reads the same wherever the plot is
+	private void LogSummary(int jointCount)
+	{
+		var toPlot = Origin.AffineInverse();
+		var massive = _assemblies.Where(static assembly => assembly.HasMass).ToArray();
+
+		if (massive is [])
+			return;
+
+		var mass = massive.Sum(static assembly => assembly.Mass);
+		var centerOfMass = massive.Aggregate(
+			Vector3.Zero, (sum, assembly) => sum + assembly.Mass * (toPlot * assembly.Position)) / mass;
+
+		var bounds = massive
+			.Select(assembly => toPlot * assembly.Transform * assembly.Bounds)
+			.Aggregate(static (merged, aabb) => merged.Merge(aabb));
+
+		var (size, offset) = (bounds.Size, centerOfMass - bounds.GetCenter());
+
+		Log.Information(
+			"Plot {PlotId}'s creation: {Mass:F1} kg in {AssemblyCount} assemblies with {JointCount} joint(s), " +
+			"{Size} m, center of mass {Offset} m from its middle",
+			Plot.Id, mass, _assemblies.Count, jointCount,
+			string.Create(CultureInfo.InvariantCulture, $"{size.X:F2} x {size.Y:F2} x {size.Z:F2}"),
+			string.Create(CultureInfo.InvariantCulture, $"({offset.X:F2}, {offset.Y:F2}, {offset.Z:F2})"));
 	}
 
 	// Jolt can't hold a body far lighter than one it's jointed to in place, so its joints bend (e.g., a suspension's

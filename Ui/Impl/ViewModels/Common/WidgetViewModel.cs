@@ -73,6 +73,12 @@ public sealed partial class WidgetViewModel : ViewModelBase
 			.WithHeight(Math.Clamp(origin.Height + delta.Y / area.Height, minHeight, 1 - origin.Y));
 	}
 
+	internal void SetMaximized(bool isMaximized)
+	{
+		if (IsMaximized != isMaximized)
+			ToggleMaximized();
+	}
+
 	protected override void OnDispose() => Content.Dispose();
 
 	[RelayCommand]

@@ -17,6 +17,7 @@ using EnsembleRoot.Common.Messages;
 using EnsembleRoot.Sessions;
 using EnsembleRoot.Ui.Controls;
 using EnsembleRoot.Ui.Extensions;
+using Estragonia;
 using Iciclecreek.Terminal;
 using LiveMarkdown.Avalonia;
 using Serilog;
@@ -32,6 +33,8 @@ public sealed class App : Application
 
 	private static readonly FuncDataTemplate<string> ToolTipTextTemplate =
 		new(static (text, _) => new WholeTextBlock { Text = text, TextWrapping = TextWrapping.Wrap });
+
+	private Color? _accentOverride;
 
 	private static bool IsInSession => SessionManager.Instance?.IsActive is true;
 
@@ -78,6 +81,9 @@ public sealed class App : Application
 			Log.Error(exception, "Failed to attach Avalonia developer tools");
 		}
 #endif
+
+		WeakReferenceMessenger.Default.Register<App, SetUiAccentColorMessage>(this,
+			static (app, message) => app.SetAccentColor(message.Value));
 
 		ApplyAccentColor();
 		PlatformSettings?.ColorValuesChanged += OnColorValuesChanged;
@@ -131,12 +137,23 @@ public sealed class App : Application
 		key is Key.Up or Key.Down or Key.Left or Key.Right or Key.PageUp or Key.PageDown or Key.Home or Key.End
 			or Key.Enter;
 
-	// Applied once at startup, since Estragonia doesn't poll for changes. The accent is made more vibrant in OKLCH so
-	// washed-out system colors (e.g., brown) still stand out.
+	private void SetAccentColor(Godot.Color? color)
+	{
+		_accentOverride = color?.ToAvaloniaColor();
+		ApplyAccentColor();
+	}
+
+	// The accent is made more vibrant in OKLCH so washed-out colors (e.g., brown) still stand out. Without one, the
+	// theme's own shows.
 	private void ApplyAccentColor()
 	{
-		if (PlatformSettings?.GetColorValues().AccentColor1 is not { A: > 0 } accent)
+		if ((_accentOverride ?? PlatformSettings?.GetColorValues().AccentColor1) is not { A: > 0 } accent)
+		{
+			Resources.ThemeDictionaries.Remove(ThemeVariant.Default);
+			Resources.ThemeDictionaries.Remove(ThemeVariant.Dark);
+
 			return;
+		}
 
 		Resources.ThemeDictionaries[ThemeVariant.Default] = CreateAccentResources(accent.ToReadable(false));
 		Resources.ThemeDictionaries[ThemeVariant.Dark] = CreateAccentResources(accent.ToReadable(true));

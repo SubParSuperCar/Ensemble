@@ -102,8 +102,7 @@ public sealed partial class StatViewModel : ViewModelBase
 			("Used VRAM", ByteFormat.Humanize((ulong)Performance.GetMonitor(Performance.Monitor.RenderVideoMemUsed))),
 			("C# Heap Size", ByteFormat.Humanize((ulong)GC.GetTotalMemory(false))),
 			("Objects", Performance.GetMonitor(Performance.Monitor.ObjectCount)),
-			("Nodes", Performance.GetMonitor(Performance.Monitor.ObjectNodeCount)),
-			("Orphan Nodes", Performance.GetMonitor(Performance.Monitor.ObjectOrphanNodeCount)),
+			("Nodes", FormatNodes()),
 			("Draw Calls", Performance.GetMonitor(Performance.Monitor.RenderTotalDrawCallsInFrame)),
 			("Render Prims.", Performance.GetMonitor(Performance.Monitor.RenderTotalPrimitivesInFrame)),
 			("Input Sinking", InputSink.IsSunk)
@@ -136,6 +135,15 @@ public sealed partial class StatViewModel : ViewModelBase
 		stats.Add(("Char. Speed",
 			string.Create(CultureInfo.InvariantCulture,
 				$"{speed:F2} m/s, {speed * MpsToMph:F1} mi/h, {speed * MpsToKph:F1} km/h")));
+	}
+
+	// Orphans only while there are any, as nothing should leave them
+	private static string FormatNodes()
+	{
+		var nodes = Performance.GetMonitor(Performance.Monitor.ObjectNodeCount).ToString(CultureInfo.InvariantCulture);
+		var orphans = Performance.GetMonitor(Performance.Monitor.ObjectOrphanNodeCount);
+
+		return orphans > 0 ? string.Create(CultureInfo.InvariantCulture, $"{nodes} ({orphans} orphaned)") : nodes;
 	}
 
 	// A frame rate pinned near the refresh rate, with a GPU and CPU to spare, points at the pacing

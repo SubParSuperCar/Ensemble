@@ -578,8 +578,8 @@ device (Vulkan, or native Metal on macOS) and forwards input, focus, clipboard, 
   Panel spacing snaps to whole pixels at the UI's scale, since Avalonia rounds children but not the gaps between them.
   Text that keeps growing (the log output, the chat) lives in AvaloniaEdit documents, which lay out only the lines in
   view; a text block lays out all of its text again on any change.
-- **Theming** follows the OS's light or dark mode and accent color, adjusting colors in the Oklab color space to keep
-  text readable.
+- **Theming** follows the OS's light or dark mode and accent color (unless `set_ui_accent` overrides it), adjusting
+  colors in the Oklab color space to keep text readable.
 - **Rich tools:** a Markdown document viewer (with Mermaid diagrams) for these docs, a Lua editor with syntax
   highlighting, a native web view, and a pseudo-terminal.
 - **Messages.** Code outside `Ui` reaches it only through messages (`Common/Messages/`), such as the Lua console
@@ -622,8 +622,8 @@ yields, and `print` and returned values show what tables hold.
 | Diagnostics | `clr_log`, `dmp_asm_info`, `dmp_env`, `dmp_inp_map`, `gc`, `help`, `print`, `set_watchdog_on`,     |
 |             | `trace_frames`                                                                                     |
 | Display     | `cap_fps`, `dmp_draw_modes`, `dmp_vsync_modes`, `dmp_window_modes`, `set_cam_fov`,                 |
-|             | `set_draw_mode`, `set_mouse_sens`, `set_stats_on`, `set_ui_anims_on`, `set_ui_dark_theme_on`,      |
-|             | `set_ui_scale`, `set_vsync_mode`, `set_window_mode`                                                |
+|             | `set_draw_mode`, `set_mouse_sens`, `set_stats_on`, `set_ui_accent`, `set_ui_anims_on`,             |
+|             | `set_ui_dark_theme_on`, `set_ui_scale`, `set_vsync_mode`, `set_widget`, `set_window_mode`          |
 | Moderation  | `ban_addr`, `ban_peer`, `dmp_bans`, `kick_peer`, `unban_addr`, `unban_all`                         |
 | Network     | `dmp_peers`, `log_lan_ip4_addr`, `log_wan_ip4_addr`, `set_net_sim`                                 |
 | Plots       | `dmp_creation`, `dmp_plots`, `kick_occupant`, `set_plot`, `set_plot_simulator`, `set_plot_spawned` |
@@ -678,7 +678,11 @@ yields, and `print` and returned values show what tables hold.
   silently. The game's own blocking dialogs hold it off, and `set_watchdog_on(false, token)` does too (e.g., on hardware
   slow enough to stall that long while loading), until `set_watchdog_on(true, token)` with the same token.
 - **Startup report:** the OS, hardware, build, and commit are logged at startup, so bug reports carry their context,
-  with the GPU the game actually renders on beside the ones installed.
+  with the GPU the game actually renders on beside the ones installed. Each spawned creation logs its mass, assemblies,
+  joints, size, and how far its center of mass sits from its middle, and each autoload logs its unloading as well as
+  its loading.
+- **Partial failures:** a world that fails to load in part asks whether to carry on with what loaded, and a second
+  close request while quitting (e.g., behind a dialog that never showed) quits without waiting.
 - **Stats overlay:** frame, process, physics, render, and GPU times, VSync and the refresh rate, memory, draw calls, and
   network traffic, in the top-left corner (`F3` or `set_stats_on` hides it, remembered across launches; hidden, it
   costs nothing). `trace_frames(seconds)` measures every frame for a while and says whether frames spend their time

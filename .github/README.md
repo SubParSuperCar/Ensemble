@@ -74,7 +74,7 @@ are the same, without Roblox's limits.
   up its color and material.
 - **Explore** a world with terrain and a full day-night cycle that can follow your real clock.
 - **Arrange your screen** with movable, resizable windows (called widgets), in light or dark themes that follow your
-  system's accent color.
+  system's accent color (or one you pick with `set_ui_accent("#3080FF")`).
 - **Tinker** with a built-in Lua console (which also saves and loads creations for now, traces frame times, and sets
   things like your mouse sensitivity and number format), and even a web browser and system terminal inside the game.
 

@@ -36,7 +36,7 @@ public partial class Assembly : RigidBody3D
 	internal float InertiaScale { get; set; } = 1f;
 
 	// A massless body stays frozen
-	private bool HasMass => _mass > 0;
+	internal bool HasMass => _mass > 0;
 
 	// Frozen bodies never count as asleep, and killed ones never move again
 	internal bool IsAtRest => IsKilled || Sleeping || Freeze;

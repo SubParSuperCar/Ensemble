@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
 using Avalonia.Threading;
+using CommunityToolkit.Mvvm.Messaging;
+using EnsembleRoot.Common.Messages;
 using EnsembleRoot.Ui.Abstractions;
 using EnsembleRoot.Ui.Extensions;
 using EnsembleRoot.Ui.ViewModels;
@@ -33,6 +35,9 @@ public sealed class WidgetManagerService : DisposableObject, IScopedObject
 		_dispatcher = dispatcher;
 
 		dispatcher.PressedOutside += Deactivate;
+
+		WeakReferenceMessenger.Default.Register<WidgetManagerService, SetWidgetStateMessage>(
+			this, static (manager, message) => message.Reply(manager.SetState(message)));
 	}
 
 	public ObservableCollection<WidgetEntry> Entries { get; } = [];
@@ -148,8 +153,27 @@ public sealed class WidgetManagerService : DisposableObject, IScopedObject
 	{
 		_dispatcher.PressedOutside -= Deactivate;
 
+		WeakReferenceMessenger.Default.Unregister<SetWidgetStateMessage>(this);
+
 		foreach (var (type, _) in _widgetsByType)
 			Close(type, true);
+	}
+
+	private bool SetState(SetWidgetStateMessage message)
+	{
+		if (Entries.FirstOrDefault(other => other.Title.Equals(message.Title, StringComparison.OrdinalIgnoreCase))
+			is not { } entry)
+			return false;
+
+		if (message.IsOpen is false)
+			Close(entry.Type);
+		else if (message.IsOpen is true || message.IsMaximized is true)
+			Open(entry);
+
+		if (message.IsMaximized is { } isMaximized && _widgetsByType.TryGetValue(entry.Type, out var widget))
+			widget.SetMaximized(isMaximized);
+
+		return true;
 	}
 
 	private void Remove(WidgetViewModel widget)

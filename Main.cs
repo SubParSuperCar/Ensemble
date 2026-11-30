@@ -213,10 +213,24 @@ public partial class Main : Node
 		}
 	}
 
+	// Asking again means the first request is stuck, e.g., on a dialog that never showed or a teardown that hangs
 	private async Task OnCloseRequestedAsync()
 	{
-		if (_isConfirmingQuit)
+		if (_isQuitting)
+		{
+			Log.Warning("Close requested again while quitting, so quitting at once");
+			GetTree().Quit();
+
 			return;
+		}
+
+		if (_isConfirmingQuit)
+		{
+			Log.Warning("Close requested again while confirming, so quitting without an answer");
+			Quit();
+
+			return;
+		}
 
 		_isConfirmingQuit = true;
 

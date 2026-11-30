@@ -75,6 +75,9 @@ The tool suite, in rough intended order of implementation.
 - [x] (S) Plot outlines - the local plot's boundary rises from its grid in the active tool's color (white, with marching
   ants, while hovered in the Plot Selector), fading in and out as it rises and sinks
 - [ ] (S) Fade the delete tool's selection highlight boxes in and out, as the plot outlines do
+- [ ] (M) Selection widget - sets, adds to, or narrows the shared selection by criteria (asset ID or name, material,
+  color, a property's value, inside a box), for every tool that selects; `MultiSelector` already holds the state, so
+  it's queries over the plot's instances plus a layout the owner designs
 - [x] (S) Scripted building - Lua `add_inst`, `rm_insts`, `set_inst_prop`, and `dmp_insts` work on the local plot
   through the same actions (and validation) as the tools, so they also work in multiplayer
 - [x] (S) Console saves - `save_creation` / `load_creation` (through AddInstancesAction batches, paced under the rate
@@ -135,6 +138,13 @@ snapshots live in `Replication/`, and actions are submitted with `new SetPlotAct
   for dropped connections (ENet's peer timeout, pinned by default), so a stuttering client isn't dropped too soon or
   too late; the player list shows packet loss and dims idle players. The host menu's fields for them wait on its
   layout
+- [ ] (L) Survive a lost host - when the connection drops, offer to keep playing locally: the session becomes a
+  single-player one with the local copy of the world (every plot's instances are already mirrored), instead of
+  returning to the menu and losing unsaved creations. `SessionManager` would need to swap transports without tearing
+  down the world, which today ends with the session; autosaving the local plot on disconnect is the smaller first step
+- [ ] (S) Shared time of day - the host's sky time, broadcast now and then (a day of about 30 minutes, like
+  Minecraft's), so everyone sees the same sky; a player can still override their own with `set_sky_time`, as it's
+  only rendering
 - [ ] (M) Plot join consent - joining a plot that has an owner asks them "Let <name> join your plot?" (Accept / Deny);
   no answer within 10 s denies it, and the host joins any plot without asking. A host-validated request / answer
   pair (one pending request per player, dropped when either leaves or the plot's owner changes), plus the prompt's
@@ -208,9 +218,22 @@ Spawned plots become live creations: welded assemblies simulated by one peer and
 - [ ] (S) Hover Thruster glow - its nozzles tint with its power (blue, white, yellow, orange, red), which is already
   an asset state, so every peer sees it
 - [ ] (S) Wide detection - a Hover Thruster option to sense with a shape cast as wide as its face instead of one ray
-- [ ] (M) More assets - an Offsetter (holds a positional and / or rotational offset between its sides; Plane Crazy's
-  Motor Lock by default), rope, conveyors, control surfaces, ballast and helium, a magnet (poles that attract and
-  repel, maybe metal materials), lights, a gyro, text blocks, and later a camera
+- [ ] (M) More assets - rope, conveyors, control surfaces, ballast and helium, a magnet (poles that attract and repel,
+  maybe metal materials), lights, a gyro, text blocks, and later a camera
+- [ ] (M) Offsetter - two sides held at a fixed offset, by default retracted half a cube like Plane Crazy's Motor Lock
+  (so what's built flush stops touching), with properties for any linear and angular offset. Design:
+    - It's a jointed asset like the Suspension: each side is a piece that welds to its own neighbors, so welding
+      (unchanged, no special stage) leaves the two sides in different assemblies
+    - Once the assemblies exist and before anything simulates (`OnInitialized`), the child side's assembly, with all
+      that welds to it, is moved by the offset relative to the base side, then a joint with every axis locked holds
+      them there; it never breaks, so it acts as a weld that moved its side first
+    - Moving before the first tick avoids the snap a joint pulling to its target would give; each peer applies the
+      same offset to the same assemblies, so nothing extra replicates
+    - A loop (the sides also weld through other pieces) leaves one assembly to move against itself: the offset is
+      skipped with a warning, as a rigid loop can't be offset
+- [ ] (S) Center of mass indicator - an option that marks the local plot's creation's center of mass (and maybe each
+  assembly's), for balancing planes; the spawn log already reports it, and while built it's the sum of the instances'
+  masses at their positions, so it can update as pieces are placed
 - [x] (M) Anchors - an asset that freezes its assembly while it holds it, switched by a key
 - [ ] (M) Flip button - lets a seated simulator right the assembly their seat is on, beside the Spawn / Despawn button
 
@@ -231,6 +254,10 @@ Known hard parts:
 - [ ] (S) Ratcheting camera - the camera doesn't pop in past an obstruction behind it (a pole, a pillar): it stays
   behind it until zoomed in, and zooming back out stops at it, so players place the camera instead of the camera
   jumping
+- [ ] (M) Plots of other sizes and shapes - Core's plots have no geometry, so a size is the scene's: a plot's boundary
+  and grid come from its node, and placement checks a box. Rectangles of any size fit as they are (a `Size` per plot
+  node, used by the grid shader, the outlines, and `PlotPlacement`); irregular shapes would need the boundary as a
+  set of boxes and the same SAT checks the instances use
 - [ ] (L) A real map, built with Unibuilder
 - [ ] (L) Speaker asset (and/or a music player widget) - plays audio to nearby players. Open problems: moderating
   inappropriate audio, replicating playback, and storing / fetching the audio in the first place
@@ -245,13 +272,31 @@ Avalonia + Estragonia. MVVM, NavigatorService, ViewLocatorService in place.
   maximizable frames with fades, a collapsible widget drawer with badges; Plot Selector, Asset Selector, Property
   Editor, Paint Palette, Web Browser, Lua Editor, Log Output, and Text Chat are widgets. Next: settings, docs, and
   persisted layouts (an option in the widget drawer to keep widgets' places and sizes across sessions and launches)
+- [ ] (M) System terminal and docs as widgets - in place of their own window and menu page, which needs a widget
+  desktop outside sessions too (widgets only live in the game view today) and a slimmer docs tab bar. Avalonia
+  windows already fall back to being drawn inside the main one where native windows aren't possible (Wayland, the
+  editor's game view)
+- [ ] (S) Recent assets - an Asset Selector tab of the assets placed or selected lately, kept for the session only
+- [ ] (S) Clear before loading - when the Saves UI loads a creation, an option to clear the plot first (and maybe
+  save what was there), as loading today adds to whatever is placed
+- [ ] (S) Plot-wide buttons without the shift - Clear All and Paint All stand in a row above the ToolBar, so showing
+  one grows its row and pushes the widget desktop up. Drawing them over the desktop instead (a zero-height canvas,
+  an unclipped host) didn't render the overflow in the game (2026-11-30); a separate overlay in the game view,
+  sharing the ToolBar's column widths, is the next thing to try
+- [ ] (S) Frosted widgets - a translucent, blurred backdrop for widgets, if it reads better over the world. Avalonia's
+  acrylic needs a transparent native window, which Estragonia's isn't, so the blur would be Godot's: a backdrop
+  shader sampling the 3D frame under each widget, at a GPU cost to measure first
+- [ ] (M) Data between widgets - a widget opened by another with a payload (e.g., a Creation Info widget for the plot
+  picked in the Plot Selector): `WidgetManagerService.Open` taking an argument the new view model receives, keyed by
+  its type, rather than a shared service every widget polls
 - [ ] (S) Tray icon menu - Avalonia's `TrayIcon`, which supports KDE and other Linux desktops where Godot's doesn't,
   with actions such as quitting, and a shorter tooltip
 - [x] (M) Developer console - Lua functions for sessions (`start_sp`, `host_mp`, `join_mp`, and `host_server` for a
   local headless server to join), the tools and their history, creations, plots, and moderation; `help()` with
   descriptions, readable tables in `print` and results, and `user://scripts/` for `run_script` and `require`
 - [ ] (M) Lua Editor completion - AvaloniaEdit's `CompletionWindow` fed by the console's `Functions` (names and help
-  text as signatures), Lua keywords, and globals; layout waits for the owner
+  text as signatures), Lua keywords, and globals; layout waits for the owner. C# completion would come with the Code
+  Editor (below), from Roslyn's own completion service
 - [ ] (M) Settings menu (hosted in a window)
 - [ ] (M) In-game HUD pass
     - [ ] (M) Instruments - while the local player controls a creation, a cluster of gauges: speed (in the units the
@@ -286,6 +331,9 @@ Avalonia + Estragonia. MVVM, NavigatorService, ViewLocatorService in place.
   over instead of being dropped or misplaced. The layer works on `CreationSaveData`, which is apart from Core and the
   same whatever the file's format. Breaking changes are fine while saves are few and the game is an alpha; this comes
   before that stops
+- [ ] (S) Feature flags - a `user://` JSON file (e.g., `{ "features": { "widgetCaching": true, "discordRpc": false } }`)
+  read once at startup, for switches that need a restart: optional autoloads (an `AutoloadAttribute` flag name the
+  loader checks), experiments, and workarounds, like Roblox's FFlags. Unknown names are logged, not fatal
 - [ ] (S) I/O resilience audit - corrupt or failing files and network I/O never take the game down
 - [ ] (S) Audit global using static (Globals / Constants / GContext / Sentinels) - keep only what must be global
 - [x] (S) Fold bin.yml's repeated steps (checkout, Godot version, build ID, .NET and Godot setup, smoke tests) into YAML

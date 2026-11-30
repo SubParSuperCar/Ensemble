@@ -157,10 +157,16 @@ internal sealed class GodotWindowImpl : IWindowImpl
 		var sceneTree = (SceneTree)Engine.GetMainLoop();
 
 		// Only set GuiEmbedSubwindows once: it's a global property on the root viewport
-		// that affects every Godot sub-window, not just this one
+		// that affects every Godot sub-window, not just this one. Windows are native where the
+		// platform has them, and drawn inside the main window where it doesn't, when the game
+		// runs inside the editor's game view, which shows only the main window, or on Wayland,
+		// whose windows have no positions to read (Godot crashes asking) or place
 		if (!_guiEmbedSubwindowsSet)
 		{
-			sceneTree.Root.GuiEmbedSubwindows = false;
+			sceneTree.Root.GuiEmbedSubwindows =
+				!DisplayServer.HasFeature(DisplayServer.Feature.Subwindows) || Engine.IsEmbeddedInEditor() ||
+				DisplayServer.GetName() is "Wayland";
+
 			_guiEmbedSubwindowsSet = true;
 		}
 
@@ -189,17 +195,8 @@ internal sealed class GodotWindowImpl : IWindowImpl
 		// DisplayServer before OnSizeChanged fires
 		_gdWindow.Size = _pendingSize;
 
-		// Defer the initial positioning (Godot bug #89372) and center the window relative to the main
-		// window's actual screen position rather than the screen origin
-		var mainWinId = sceneTree.Root.GetWindowId();
-		var mainWinPos = DisplayServer.WindowGetPosition(mainWinId);
-		var mainWinSize = sceneTree.Root.Size;
-		var subWinSize = _gdWindow.Size;
-		var centerPos = new Vector2I(
-			mainWinPos.X + Math.Max((mainWinSize.X - subWinSize.X) / 2, 0),
-			mainWinPos.Y + Math.Max((mainWinSize.Y - subWinSize.Y) / 2, 0)
-		);
-		_gdWindow.CallDeferred(GdWindow.MethodName.SetPosition, centerPos);
+		// Defer the initial positioning (Godot bug #89372) and center the window on the main window
+		_gdWindow.CallDeferred(GdWindow.MethodName.SetPosition, GetCenteredPosition(_gdWindow.Size));
 
 		var size = _gdWindow.Size;
 		_lastProcessRenderSize = new PixelSize(Math.Max(size.X, 1), Math.Max(size.Y, 1));
@@ -285,7 +282,12 @@ internal sealed class GodotWindowImpl : IWindowImpl
 	public void Move(PixelPoint point)
 	{
 		if (_isVisible && _gdWindow.IsInsideTree())
-			DisplayServer.WindowSetPosition(new Vector2I(point.X, point.Y), _gdWindow.GetWindowId());
+		{
+			if (IsEmbedded)
+				_gdWindow.Position = new Vector2I(point.X, point.Y);
+			else
+				DisplayServer.WindowSetPosition(new Vector2I(point.X, point.Y), _gdWindow.GetWindowId());
+		}
 
 		Position = point;
 	}
@@ -405,6 +407,21 @@ internal sealed class GodotWindowImpl : IWindowImpl
 		_popupLayerEnabled = true;
 	}
 
+	// Embedded windows have no DisplayServer window of their own, and are placed within the main window
+	private static bool IsEmbedded => ((SceneTree)Engine.GetMainLoop()).Root.IsEmbeddingSubwindows();
+
+	// On the main window's actual screen position rather than the screen origin, unless drawn inside it
+	private static Vector2I GetCenteredPosition(Vector2I size)
+	{
+		var root = ((SceneTree)Engine.GetMainLoop()).Root;
+		var origin = IsEmbedded ? Vector2I.Zero : DisplayServer.WindowGetPosition(root.GetWindowId());
+
+		return new Vector2I(
+			origin.X + Math.Max((root.Size.X - size.X) / 2, 0),
+			origin.Y + Math.Max((root.Size.Y - size.Y) / 2, 0)
+		);
+	}
+
 	private static T? FindVisualChild<T>(Visual parent) where T : Visual
 	{
 		if (CachedReflection.VisualChildrenProperty?.GetValue(parent) is not IEnumerable<Visual> children)
@@ -452,8 +469,7 @@ internal sealed class GodotWindowImpl : IWindowImpl
 		// Size is set before AddChild, or when it has already been removed during Dispose
 		if (_isVisible && _gdWindow.IsInsideTree())
 		{
-			var windowId = _gdWindow.GetWindowId();
-			var actualPos = DisplayServer.WindowGetPosition(windowId);
+			var actualPos = IsEmbedded ? _gdWindow.Position : DisplayServer.WindowGetPosition(_gdWindow.GetWindowId());
 			Position = new PixelPoint(actualPos.X, actualPos.Y);
 			PositionChanged?.Invoke(Position);
 		}
@@ -640,16 +656,7 @@ internal sealed class GodotWindowImpl : IWindowImpl
 			if (_owner._needsRecenter)
 			{
 				_owner._needsRecenter = false;
-				var sceneTree = (SceneTree)Engine.GetMainLoop();
-				var mainWinId = sceneTree.Root.GetWindowId();
-				var mainWinPos = DisplayServer.WindowGetPosition(mainWinId);
-				var mainWinSize = sceneTree.Root.Size;
-				var subWinSize = window.Size;
-				var centerPos = new Vector2I(
-					mainWinPos.X + Math.Max((mainWinSize.X - subWinSize.X) / 2, 0),
-					mainWinPos.Y + Math.Max((mainWinSize.Y - subWinSize.Y) / 2, 0)
-				);
-				window.CallDeferred(GdWindow.MethodName.SetPosition, centerPos);
+				window.CallDeferred(GdWindow.MethodName.SetPosition, GetCenteredPosition(window.Size));
 			}
 
 			QueueRedraw();

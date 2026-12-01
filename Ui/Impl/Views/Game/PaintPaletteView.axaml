@@ -29,7 +29,6 @@
             <Setter Property="Foreground" Value="{DynamicResource ThemeForegroundBrush}" />
             <Setter Property="MinHeight" Value="0" />
             <Setter Property="Padding" Value="6,1" />
-            <Setter Property="HorizontalContentAlignment" Value="Center" />
         </Style>
 
         <!-- Rounded like the number boxes (in HSV only). Setting it also places the thumb, which a slider otherwise skips
@@ -44,7 +43,8 @@
             <Setter Property="Increment" Value="1" />
             <Setter Property="FormatString" Value="0" />
             <Setter Property="ParsingNumberStyle" Value="Integer" />
-            <Setter Property="Width" Value="68" />
+            <Setter Property="ShowButtonSpinner" Value="False" />
+            <Setter Property="Width" Value="52" />
         </Style>
 
         <!-- About as tall as the text, leaving the swatches more room -->

@@ -14,6 +14,8 @@ namespace EnsembleRoot.Ui.ViewModels;
 
 public sealed partial class LogOutputViewModel : ViewModelBase, IWidget
 {
+	private static bool _areActionsShown = true;
+
 	private readonly DispatcherService _dispatcher;
 	private readonly List<LogEntry> _history = [];
 
@@ -45,7 +47,19 @@ public sealed partial class LogOutputViewModel : ViewModelBase, IWidget
 
 	[ObservableProperty] public partial LogEventLevel MinimumLevel { get; set; } = LogEventLevel.Debug;
 	[ObservableProperty] public partial bool AreColorsShown { get; set; } = true;
-	[ObservableProperty] public partial bool AreActionsShown { get; set; } = true;
+
+	public bool AreActionsShown
+	{
+		get => _areActionsShown;
+		set
+		{
+			if (_areActionsShown == value)
+				return;
+
+			_areActionsShown = value;
+			OnPropertyChanged();
+		}
+	}
 
 	public static WidgetDescriptor Descriptor { get; } = new(WidgetDescriptor.Cells(6, 6, 12, 18))
 	{

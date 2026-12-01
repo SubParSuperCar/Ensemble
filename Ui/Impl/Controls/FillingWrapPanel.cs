@@ -11,16 +11,17 @@ public sealed partial class FillingWrapPanel : WrapPanel
 {
 	[GeneratedStyledProperty] public partial double MinItemWidth { get; set; }
 
-	protected override Size MeasureOverride(Size availableSize)
+	protected override Size MeasureOverride(Size constraint)
 	{
-		if (MinItemWidth > 0 && double.IsFinite(availableSize.Width))
+		// ReSharper disable once InvertIf
+		if (MinItemWidth > 0 && double.IsFinite(constraint.Width))
 		{
-			var columns = Math.Max(1d, Math.Floor(availableSize.Width / MinItemWidth));
+			var columns = Math.Max(1d, Math.Floor(constraint.Width / MinItemWidth));
 
 			// Floored, as rounded-up widths could add up past the row and wrap its last item
-			ItemWidth = Math.Floor(availableSize.Width / columns);
+			ItemWidth = Math.Floor(constraint.Width / columns);
 		}
 
-		return base.MeasureOverride(availableSize);
+		return base.MeasureOverride(constraint);
 	}
 }

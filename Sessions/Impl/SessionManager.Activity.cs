@@ -59,6 +59,7 @@ public partial class SessionManager
 		if (Config is not HostConfig { IdleTimeout: { } timeout })
 			return;
 
+		// ReSharper disable once ForeachCanBePartlyConvertedToQueryUsingAnotherGetEnumerator
 		foreach (var peer in _peersById.Values)
 			if (!peer.IsLocal && !_kickedPeerIds.Contains(peer.Id) && peer.IdleSeconds >= timeout.TotalSeconds)
 			{

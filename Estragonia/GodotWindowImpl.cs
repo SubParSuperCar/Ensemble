@@ -92,6 +92,9 @@ internal sealed class GodotWindowImpl : IWindowImpl
 		_gdWindow.FilesDropped += OnFilesDropped;
 	}
 
+	// Embedded windows have no DisplayServer window of their own, and are placed within the main window
+	private static bool IsEmbedded => ((SceneTree)Engine.GetMainLoop()).Root.IsEmbeddingSubwindows();
+
 	public Action<ITopLevelImpl.PaintOptions?>? Paint { get; set; }
 	public Action<Size, WindowResizeReason>? Resized { get; set; }
 	public Action? Closed { get; set; }
@@ -406,9 +409,6 @@ internal sealed class GodotWindowImpl : IWindowImpl
 
 		_popupLayerEnabled = true;
 	}
-
-	// Embedded windows have no DisplayServer window of their own, and are placed within the main window
-	private static bool IsEmbedded => ((SceneTree)Engine.GetMainLoop()).Root.IsEmbeddingSubwindows();
 
 	// On the main window's actual screen position rather than the screen origin, unless drawn inside it
 	private static Vector2I GetCenteredPosition(Vector2I size)

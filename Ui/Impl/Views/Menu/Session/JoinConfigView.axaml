@@ -105,12 +105,14 @@
             HorizontalSpacing="8"
             IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
 
+            <!-- Its ring is under half its size: a 21 px ring, trimmed to the 4 px around it -->
             <li:LoadingIndicator
                 DockPanel.Dock="Left"
                 Mode="ArcsRing"
                 Foreground="{DynamicResource ThemeAccentBrush}"
                 VerticalAlignment="Center"
-                Width="24" Height="24"
+                Width="48" Height="48"
+                Margin="-10"
                 IsVisible="{Binding IsJoining}" />
 
             <TextBlock Text="{Binding Status}" VerticalAlignment="Center" FontSize="16" TextWrapping="Wrap" />

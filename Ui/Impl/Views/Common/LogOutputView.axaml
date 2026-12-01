@@ -86,7 +86,7 @@
             Margin="0,2,2,0"
             FontSize="10" FontWeight="ExtraLight" FontStyle="Italic" />
 
-        <!-- Collapsed to its handle at first; expanded, wraps upward when the output is too narrow for one row -->
+        <!-- Folds to its handle; expanded, wraps upward when the output is too narrow for one row -->
         <DockPanel
             Name="Actions"
             HorizontalSpacing="4"
@@ -99,24 +99,27 @@
                 IsChecked="{Binding AreActionsShown}"
                 ToolTip.Tip="Shows or hides the output's options."
                 Background="{DynamicResource TranslucentBackgroundBrush}"
-                VerticalAlignment="Bottom" />
+                VerticalAlignment="Stretch" />
 
             <WrapPanel
                 ItemSpacing="4" LineSpacing="4"
                 ItemsAlignment="End"
                 IsVisible="{Binding AreActionsShown}">
 
+                <!-- A check box's background covers only its box, so its label gets one of its own -->
+                <Border Background="{DynamicResource TranslucentBackgroundBrush}" Padding="4,0">
+                    <CheckBox
+                        Content="ANSI Colors"
+                        IsChecked="{Binding AreColorsShown}"
+                        IsCheckedChanged="OnColorsIsCheckedChanged"
+                        ToolTip.Tip="Colors the output as a terminal shows the log's escape codes."
+                        VerticalAlignment="Center" />
+                </Border>
+
                 <ComboBox
                     ItemsSource="{x:Static vm:LogOutputViewModel.Levels}"
                     SelectedItem="{Binding MinimumLevel}"
                     ToolTip.Tip="Hides log entries below the selected severity level."
-                    Background="{DynamicResource TranslucentBackgroundBrush}" />
-
-                <CheckBox
-                    Content="Colors"
-                    IsChecked="{Binding AreColorsShown}"
-                    IsCheckedChanged="OnColorsIsCheckedChanged"
-                    ToolTip.Tip="Colors the output as a terminal shows the log's escape codes."
                     Background="{DynamicResource TranslucentBackgroundBrush}" />
 
                 <Button

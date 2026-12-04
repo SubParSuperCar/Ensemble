@@ -10,12 +10,17 @@ public partial class SessionManager
 	// How often a client tells the host it has had input, which makes idle times this coarse
 	private const double ActivityReportInterval = 10d;
 
+	// Half a stick's travel, so a drifting stick doesn't count as input
+	private const float ActiveAxisValue = 0.5f;
+
 	private bool _hasInputSinceReport;
 	private double _sinceActivityReport;
 
 	private void OnInput(InputEvent @event)
 	{
-		if (@event is not (InputEventKey or InputEventMouseButton or InputEventMouseMotion or InputEventJoypadButton))
+		if (
+			@event is not (InputEventKey or InputEventMouseButton or InputEventMouseMotion or InputEventJoypadButton
+			or InputEventJoypadMotion { AxisValue: >= ActiveAxisValue or <= -ActiveAxisValue }))
 			return;
 
 		if (IsServer)

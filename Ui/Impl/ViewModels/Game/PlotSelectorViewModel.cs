@@ -88,6 +88,8 @@ public sealed partial class PlotSelectorViewModel : ViewModelBase, IWidget
 			if (await Task.Run(static () => YesNoDialog.IsAvailable).ConfigureAwait(true))
 				return await YesNoDialog.AskAsync("Keep Your Creation?", message, MessageBoxIconType.Question, true)
 					.ConfigureAwait(true);
+
+			Log.Warning("Keeping the creation without asking, as no dialog can open here");
 		}
 		catch (Exception exception)
 		{

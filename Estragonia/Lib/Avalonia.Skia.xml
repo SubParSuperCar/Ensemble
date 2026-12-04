@@ -226,11 +226,24 @@
       </summary>
     </member>
     <member
+      name="M:Avalonia.Skia.FontManagerImpl.TryCreateMatchedTypeface(SkiaSharp.SKTypeface,Avalonia.Media.FontStyle,Avalonia.Media.FontWeight,Avalonia.Media.FontStretch,Avalonia.Media.IPlatformTypeface@)">
+      <summary>
+        Wraps a typeface the platform matched like<see
+        cref="M:Avalonia.Skia.FontManagerImpl.CreateMatchedTypeface(SkiaSharp.SKTypeface,Avalonia.Media.FontStyle,Avalonia.Media.FontWeight,Avalonia.Media.FontStretch)"/>
+        , and reports no
+        match when the matched font cannot be read.
+      </summary>
+      <remarks>
+        The platform matches against every installed font file, which the application does not
+        control, so a file that fails to read is logged and skipped instead of failing the text
+        layout that asked for it.
+      </remarks>
+    </member>
+    <member
       name="M:Avalonia.Skia.FontManagerImpl.CreateMatchedTypeface(SkiaSharp.SKTypeface,Avalonia.Media.FontStyle,Avalonia.Media.FontWeight,Avalonia.Media.FontStretch)">
       <summary>
-        Wraps a typeface the platform matched like
-        <see
-          cref="M:Avalonia.Skia.FontManagerImpl.CreatePlatformTypeface(SkiaSharp.SKTypeface,Avalonia.Media.FontStyle,Avalonia.Media.FontWeight,Avalonia.Media.FontStretch)"/>
+        Wraps a typeface the platform matched like<see
+        cref="M:Avalonia.Skia.FontManagerImpl.CreatePlatformTypeface(SkiaSharp.SKTypeface,Avalonia.Media.FontStyle,Avalonia.Media.FontWeight,Avalonia.Media.FontStretch)"/>
         , after replacing a colour font face the platform simulated with the face
         of its family as designed.
       </summary>
@@ -781,7 +794,7 @@
       </summary>
     </member>
     <member
-      name="M:Avalonia.Skia.SkiaTypeface.#ctor(SkiaSharp.SKTypeface,Avalonia.Media.FontSimulations,Avalonia.Media.FontSimulations,Avalonia.Media.FontStyle,Avalonia.Media.FontWeight,Avalonia.Media.FontStretch,System.Boolean)">
+      name="M:Avalonia.Skia.SkiaTypeface.#ctor(SkiaSharp.SKTypeface,Avalonia.Media.FontSimulations,Avalonia.Media.FontSimulations,Avalonia.Media.FontStyle,Avalonia.Media.FontWeight,Avalonia.Media.FontStretch,System.Boolean,System.Boolean)">
       <summary>
         Creates a typeface that reports the given style, weight and stretch.
       </summary>
@@ -799,6 +812,10 @@
       <param name="ownsTypeface">
         Whether disposing this instance disposes<paramref name="typeface"/>. A simulated variant
         shares the typeface of its source and leaves it to the source.
+      </param>
+      <param name="mayBeNamedInstance">
+        Whether the platform matched the typeface and may have applied a named instance of a
+        variable font inside it.
       </param>
     </member>
     <member name="P:Avalonia.Skia.SkiaTypeface.PlatformSimulations">
@@ -824,6 +841,10 @@
         <see cref="M:Avalonia.Skia.SkiaTypeface.IsColorFont(SkiaSharp.SKTypeface)"/>
         decides it, and whether it has an fvar table.
       </summary>
+      <remarks>
+        A face that is not an SFNT font, such as a Type 1 or bitmap font a fontconfig match can
+        return, has no table directory and reports neither.
+      </remarks>
     </member>
     <member name="T:Avalonia.Skia.SKPaintCache">
       <summary>

@@ -27,6 +27,7 @@
         <Style Selector="TabItem">
             <Setter Property="FontSize" Value="{StaticResource FontSize}" />
             <Setter Property="Foreground" Value="{DynamicResource ThemeForegroundBrush}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
             <Setter Property="MinHeight" Value="0" />
             <Setter Property="Padding" Value="6,1" />
         </Style>

@@ -35,4 +35,10 @@ public sealed class NumberExpressionTests
 	[InlineData("1e")]
 	public void TryEvaluate_Invalid_Fails(string text) =>
 		Assert.False(NumberExpression.TryEvaluate(text, NumberFormatInfo.InvariantInfo, out _));
+
+	[Fact]
+	public void TryEvaluate_DeepNesting_FailsWithoutOverflowing() =>
+		Assert.False(
+			NumberExpression.TryEvaluate(
+				$"{new string('(', 1_000_000)}1{new string(')', 1_000_000)}", NumberFormatInfo.InvariantInfo, out _));
 }

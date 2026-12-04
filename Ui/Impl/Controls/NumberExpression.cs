@@ -7,6 +7,9 @@ public static class NumberExpression
 {
 	private const NumberStyles NumberStyle = NumberStyles.Number | NumberStyles.AllowExponent;
 
+	// Each parenthesis recurses, and a stack overflow can't be caught: deeper than anyone types, far shallower than that
+	private const int MaxDepth = 64;
+
 	public static bool TryEvaluate(string text, NumberFormatInfo format, out decimal value)
 	{
 		try
@@ -34,6 +37,7 @@ public static class NumberExpression
 
 	private sealed class Parser(string text, NumberFormatInfo format)
 	{
+		private int _depth;
 		private int _position;
 
 		public bool IsAtEnd => Peek() is null;
@@ -82,7 +86,12 @@ public static class NumberExpression
 		{
 			if (Accept('('))
 			{
+				if (++_depth > MaxDepth)
+					throw new FormatException($"'{text}' nests too deeply.");
+
 				var value = ParseSum();
+				_depth--;
+
 				return Accept(')') ? value : throw Unexpected();
 			}
 

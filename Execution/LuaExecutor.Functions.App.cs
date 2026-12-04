@@ -8,7 +8,6 @@ using EnsembleRoot.Scripts.Sessions;
 using Godot;
 using Lua;
 using Serilog;
-using Environment = System.Environment;
 
 // ReSharper disable InconsistentNaming
 
@@ -50,13 +49,14 @@ public static partial class LuaExecutor
 		return context.ReturnNothing();
 	}
 
-	private static async ValueTask<int> quit(LuaFunctionExecutionContext context, CancellationToken cancellationToken)
+	private static ValueTask<int> quit(LuaFunctionExecutionContext context, CancellationToken cancellationToken)
 	{
+		// Through the engine: Environment.Exit leaves its main loop calling into a runtime that is shutting down, which
+		// aborts the process
 		if (context.GetArgumentOrDefault(0, false))
 		{
 			Log.Information("Force quitting...");
-			await Log.CloseAndFlushAsync().ConfigureAwait(false);
-			Environment.Exit(0);
+			((SceneTree)Engine.GetMainLoop()).Quit();
 		}
 		else
 		{
@@ -64,7 +64,7 @@ public static partial class LuaExecutor
 			GMain.Quit();
 		}
 
-		return context.Return();
+		return context.ReturnNothing();
 	}
 
 	private static ValueTask<int> restart(LuaFunctionExecutionContext context, CancellationToken cancellationToken)

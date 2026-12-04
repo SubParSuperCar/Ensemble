@@ -90,6 +90,10 @@ internal sealed class GodotWindowImpl : IWindowImpl
 		_gdWindow.SizeChanged += OnSizeChanged;
 		_gdWindow.WindowInput += OnWindowInput;
 		_gdWindow.FilesDropped += OnFilesDropped;
+
+		// Quitting with the window open frees it unclosed, which would leak its surfaces and, as the native window goes
+		// first, read the position of a window that no longer exists
+		_gdWindow.TreeExiting += Dispose;
 	}
 
 	// Embedded windows have no DisplayServer window of their own, and are placed within the main window
@@ -349,6 +353,7 @@ internal sealed class GodotWindowImpl : IWindowImpl
 			_gdWindow.SizeChanged -= OnSizeChanged;
 			_gdWindow.WindowInput -= OnWindowInput;
 			_gdWindow.FilesDropped -= OnFilesDropped;
+			_gdWindow.TreeExiting -= Dispose;
 			if (_gdWindow.IsInsideTree())
 			{
 				// Hide the window immediately to stop visual updates, then defer RemoveChild and QueueFree

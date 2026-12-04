@@ -58,7 +58,6 @@ public sealed partial class MainViewModel : ViewModelBase
 		Toaster = services.Create<ToasterViewModel>();
 
 		dispatcher.Input += OnInput;
-		dispatcher.Notification += OnNotification;
 		_photoModeTimer.Tick += OnPhotoModeTimerTick;
 
 		WeakReferenceMessenger.Default.Register<MainViewModel, SetStatsShownMessage>(
@@ -107,10 +106,12 @@ public sealed partial class MainViewModel : ViewModelBase
 
 		_dispatcher.UiProcess -= OnUiProcess;
 		_dispatcher.Input -= OnInput;
-		_dispatcher.Notification -= OnNotification;
 
 		_photoModeTimer.Stop();
 		_photoModeTimer.Tick -= OnPhotoModeTimerTick;
+
+		foreach (var window in _terminals.ToArray())
+			window.Close();
 
 		WeakReferenceMessenger.Default.Unregister<SetStatsShownMessage>(this);
 
@@ -177,15 +178,6 @@ public sealed partial class MainViewModel : ViewModelBase
 		UserData.SetValue(Section, IsStatsShownKey, isShown);
 
 		Log.Information("{State} the stats overlay", isShown ? "Showed" : "Hid");
-	}
-
-	private void OnNotification(int what)
-	{
-		if (what != NotificationQuitting)
-			return;
-
-		foreach (var window in _terminals.ToArray())
-			window.Close();
 	}
 
 	// Every toggle starts over, so no stage of a left photo mode carries on

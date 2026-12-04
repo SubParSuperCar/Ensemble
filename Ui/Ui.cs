@@ -131,8 +131,6 @@ public partial class Ui : Control
 
 	public override void _Notification(int what)
 	{
-		_dispatcher?.OnNotification(what);
-
 		// Unsubscribes the view models and services from static and autoload events. Not in _ExitTree, since quitting
 		// frees the autoloads first.
 		if (what == NotificationQuitting)
@@ -308,6 +306,8 @@ public partial class Ui : Control
 
 			var viewModel = _viewModel = services.Create<MainViewModel>();
 			_host.Control = locator.Build(viewModel);
+
+			_host.Visible = viewModel.IsRendered;
 			viewModel.PropertyChanged += OnViewModelPropertyChanged;
 
 			stopwatch.Stop();

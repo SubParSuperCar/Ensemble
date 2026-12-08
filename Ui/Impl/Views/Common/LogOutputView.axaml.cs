@@ -1,3 +1,4 @@
+using Avalonia.Animation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
@@ -17,9 +18,15 @@ public sealed partial class LogOutputView : UserControl, IViewFor<LogOutputViewM
 	private const string EditorScrollViewerName = "PART_ScrollViewer";
 	private const string SelectionClass = "selection";
 
+	private readonly TranslateTransform _slide = new()
+	{
+		Transitions = [new DoubleTransition { Property = TranslateTransform.XProperty, Duration = AnimationDuration }]
+	};
+
 	public LogOutputView()
 	{
 		InitializeComponent();
+		Options.RenderTransform = _slide;
 
 		// Before the selection's, so selected text keeps the selection's foreground
 		Output.TextArea.TextView.LineTransformers.Insert(0, new AnsiColorizer(this));
@@ -36,9 +43,13 @@ public sealed partial class LogOutputView : UserControl, IViewFor<LogOutputViewM
 	}
 
 	private void OnColorsIsCheckedChanged(object? sender, RoutedEventArgs e) => Output.TextArea.TextView.Redraw();
+	private void OnOptionsSizeChanged(object? sender, SizeChangedEventArgs e) => UpdateSlide();
+	private void OnActionsHandleIsCheckedChanged(object? sender, RoutedEventArgs e) => UpdateSlide();
 
 	private void OnSelectionChanged(object? sender, EventArgs e) =>
 		Output.TextArea.Classes.Set(SelectionClass, !Output.TextArea.Selection.IsEmpty);
+
+	private void UpdateSlide() => _slide.X = ActionsHandle.IsChecked is true ? 0 : Options.Bounds.Width;
 
 	// Colors the output as a terminal shows its escape codes, in xterm's palette
 	private sealed class AnsiColorizer(LogOutputView view) : DocumentColorizingTransformer

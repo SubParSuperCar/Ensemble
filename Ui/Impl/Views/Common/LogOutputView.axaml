@@ -5,7 +5,6 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="using:EnsembleRoot.Ui.ViewModels"
     xmlns:cm="using:EnsembleRoot.Common"
-    xmlns:c="using:EnsembleRoot.Ui.Controls"
     xmlns:ae="using:AvaloniaEdit"
     xmlns:aee="using:AvaloniaEdit.Editing"
     mc:Ignorable="d" d:DesignWidth="448" d:DesignHeight="256"
@@ -69,7 +68,7 @@
             TemplateApplied="OnOutputTemplateApplied"
             Background="Black" Foreground="White"
             Padding="1"
-            FontSize="{Binding OutputFontSize}" FontWeight="ExtraLight"
+            FontSize="12" FontWeight="ExtraLight"
             IsReadOnly="True"
             WordWrap="True">
 
@@ -87,7 +86,7 @@
             Margin="0,2,2,0"
             FontSize="10" FontWeight="ExtraLight" FontStyle="Italic" />
 
-        <!-- Folds to its handle; expanded, wraps upward when the output is too narrow for one row -->
+        <!-- The options wrap upward when the output is too narrow for one row -->
         <DockPanel
             Name="Actions"
             HorizontalSpacing="4"
@@ -98,58 +97,51 @@
                 Name="ActionsHandle"
                 DockPanel.Dock="Right"
                 IsChecked="{Binding AreActionsShown}"
+                IsCheckedChanged="OnActionsHandleIsCheckedChanged"
                 ToolTip.Tip="Shows or hides the output's options."
                 Background="{DynamicResource TranslucentBackgroundBrush}"
                 VerticalAlignment="Stretch" />
 
-            <!-- Slides out from under its handle -->
-            <c:ToggledContentControl IsShown="{Binding AreActionsShown}" ClipToBounds="True">
-                <c:ToggledContentControl.PageTransition>
-                    <PageSlide
-                        Duration="{x:Static cm:Constants.AnimationDuration}"
-                        SlideInEasing="{StaticResource EaseOut}"
-                        SlideOutEasing="{StaticResource EaseIn}" />
-                </c:ToggledContentControl.PageTransition>
+            <!-- Laid out even while hidden, so the handle keeps their height as they slide out from under it -->
+            <Border ClipToBounds="True">
+                <WrapPanel
+                    Name="Options"
+                    ItemSpacing="4" LineSpacing="4"
+                    SizeChanged="OnOptionsSizeChanged"
+                    ItemsAlignment="End"
+                    IsHitTestVisible="{Binding AreActionsShown}">
 
-                <c:ToggledContentControl.ContentTemplate>
-                    <DataTemplate x:DataType="vm:LogOutputViewModel">
-                        <WrapPanel
-                            ItemSpacing="4" LineSpacing="4"
-                            ItemsAlignment="End">
+                    <!-- A check box's background covers only its box, so its label gets one of its own -->
+                    <Border Background="{DynamicResource TranslucentBackgroundBrush}" Padding="4,0">
+                        <CheckBox
+                            Content="ANSI Colors"
+                            IsChecked="{Binding AreColorsShown}"
+                            IsCheckedChanged="OnColorsIsCheckedChanged"
+                            ToolTip.Tip="Colors the output as a terminal shows the log's escape codes."
+                            VerticalAlignment="Center" />
+                    </Border>
 
-                            <!-- A check box's background covers only its box, so its label gets one of its own -->
-                            <Border Background="{DynamicResource TranslucentBackgroundBrush}" Padding="4,0">
-                                <CheckBox
-                                    Content="ANSI Colors"
-                                    IsChecked="{Binding AreColorsShown}"
-                                    IsCheckedChanged="OnColorsIsCheckedChanged"
-                                    ToolTip.Tip="Colors the output as a terminal shows the log's escape codes."
-                                    VerticalAlignment="Center" />
-                            </Border>
+                    <ComboBox
+                        ItemsSource="{x:Static vm:LogOutputViewModel.Levels}"
+                        SelectedItem="{Binding MinimumLevel}"
+                        ToolTip.Tip="Hides log entries below the selected severity level."
+                        Background="{DynamicResource TranslucentBackgroundBrush}" />
 
-                            <ComboBox
-                                ItemsSource="{x:Static vm:LogOutputViewModel.Levels}"
-                                SelectedItem="{Binding MinimumLevel}"
-                                ToolTip.Tip="Hides log entries below the selected severity level."
-                                Background="{DynamicResource TranslucentBackgroundBrush}" />
+                    <Button
+                        Content="Open User Data Dir."
+                        Command="{Binding OpenUserDataDirCommand}"
+                        ToolTip.Tip="Opens the directory where user data are stored."
+                        Background="{DynamicResource TranslucentBackgroundBrush}" />
 
-                            <Button
-                                Content="Open User Data Dir."
-                                Command="{Binding OpenUserDataDirCommand}"
-                                ToolTip.Tip="Opens the directory where user data are stored."
-                                Background="{DynamicResource TranslucentBackgroundBrush}" />
-
-                            <NumericUpDown
-                                Value="{Binding OutputFontSize}"
-                                PlaceholderText="&lt;Font Size Px.&gt;"
-                                ToolTip.Tip="Sets the output font size, in device-independent pixels (scaled with the UI)."
-                                Background="{DynamicResource TranslucentBackgroundBrush}"
-                                Minimum="1"
-                                Increment="0.5" />
-                        </WrapPanel>
-                    </DataTemplate>
-                </c:ToggledContentControl.ContentTemplate>
-            </c:ToggledContentControl>
+                    <NumericUpDown
+                        Value="{Binding #Output.FontSize, Mode=TwoWay}"
+                        PlaceholderText="&lt;Font Size Px.&gt;"
+                        ToolTip.Tip="Sets the output font size, in device-independent pixels (scaled with the UI)."
+                        Background="{DynamicResource TranslucentBackgroundBrush}"
+                        Minimum="1"
+                        Increment="0.5" />
+                </WrapPanel>
+            </Border>
         </DockPanel>
     </Grid>
 

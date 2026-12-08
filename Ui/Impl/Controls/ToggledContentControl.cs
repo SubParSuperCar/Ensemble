@@ -5,8 +5,7 @@ namespace EnsembleRoot.Ui.Controls;
 
 /// <summary>
 ///     Transitions its template in while <see cref="IsShown" /> and out otherwise, presenting its data context, for
-///     content that comes and goes rather than changes. Hiding plays the transition reversed, so what slid in slides
-///     back out.
+///     content that comes and goes rather than changes.
 /// </summary>
 public sealed partial class ToggledContentControl : TransitioningContentControl
 {
@@ -18,10 +17,7 @@ public sealed partial class ToggledContentControl : TransitioningContentControl
 	{
 		base.OnPropertyChanged(change);
 
-		if (change.Property != IsShownProperty && change.Property != DataContextProperty)
-			return;
-
-		IsTransitionReversed = !IsShown;
-		Content = IsShown ? DataContext : null;
+		if (change.Property == IsShownProperty || change.Property == DataContextProperty)
+			Content = IsShown ? DataContext : null;
 	}
 }

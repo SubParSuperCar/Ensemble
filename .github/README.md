@@ -45,6 +45,7 @@ and maintained by [**SubParSuperCar**](https://github.com/SubParSuperCar).
 | [**TECHNICAL.md**](./TECHNICAL.md)           | Architecture, subsystems, diagrams, and the repository layout       |
 | [**LIVE-CREATIONS.md**](./LIVE-CREATIONS.md) | How spawned creations work, and the design for what comes next      |
 | [**ROADMAP.md**](./ROADMAP.md)               | What's done, in progress, and planned                               |
+| [**OVERVIEW.md**](../docs/OVERVIEW.md)       | A dated snapshot of the whole project: scale, design, and review    |
 | [**LICENSE.md**](../LICENSE.md)              | Licensing for the code and the non-code assets                      |
 
 ---

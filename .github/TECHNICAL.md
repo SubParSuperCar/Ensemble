@@ -759,6 +759,7 @@ content versions leave room to migrate old saves.
 | `GdIgnore/`             | Build-only code kept from Godot (`PatchExport`)                                          |
 | `Properties/`           | Launch settings and the launch / side-by-side scripts                                    |
 | `.github/`              | These docs, screenshots, helper scripts, and the CI workflows                            |
+| `docs/`                 | Dated snapshots, such as the project overview                                            |
 
 ---
 

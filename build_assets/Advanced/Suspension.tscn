@@ -43,7 +43,7 @@ Coil = NodePath("Bottom/Coil")
 CoilEnd = NodePath("Top/Coil End")
 AssetId = 12
 AssetName = &"Suspension"
-Description = &"A boingy sproingy: a spring between two plates,\nfor wheels and soft landings. Target Length is how\nlong it rests, Min Length how short it may squash\n(0 for until the plates nearly meet), and\nMax Length how far it may stretch (0 for as far\nas it reaches), all end to end in cubes. Stiffness\nis in newtons per meter and damping in\nnewton-seconds per meter."
+Description = &"A boingy sproingy: a spring between two plates,\nfor wheels and soft landings. It rests at Target\nLength, and squashes and stretches between Min\nand Max Length, all end to end.\n\nTarget Length  Min Length to Max Length\nMin Length     0 to 2 cubes (0: plates nearly meet)\nMax Length     0 to 8 cubes (0: as far as it reaches)\nStiffness      0 to 100,000 N/m\nDamping        0 to 10,000 N s/m"
 Properties = Dictionary[StringName, Variant]({
 &"damping": 250.0,
 &"maxLength": 0.0,

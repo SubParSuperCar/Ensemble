@@ -18,7 +18,7 @@ size = Vector3(0.5, 0.05, 0.5)
 script = ExtResource("1_gp3bu")
 AssetId = 21
 AssetName = &"Wing Panel"
-Description = &"A flat panel the air pushes on, for gliders and\nplanes. Tilted into the airflow, it lifts, more\nwith speed and with its angle, until it stalls at\nabout 15 degrees; it always drags. Build wings,\ntails, and fins from several, and scale their lift\nand drag with Lift Scale and Drag Scale."
+Description = &"A flat panel the air pushes on, for gliders and\nplanes. Tilted into the airflow, it lifts, more\nwith speed and with its angle, until it stalls at\nabout 15 degrees; it always drags. Build wings,\ntails, and fins from several.\n\nLift Scale  0 to 16\nDrag Scale  0 to 16"
 Properties = Dictionary[StringName, Variant]({
 &"_colorHex": "FFFFFF",
 &"_materialId": -1,

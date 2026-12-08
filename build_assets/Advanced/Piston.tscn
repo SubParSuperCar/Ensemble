@@ -37,7 +37,7 @@ Shaft = NodePath("Base/Shaft")
 ShaftEnd = NodePath("Plate/Shaft End")
 AssetId = 20
 AssetName = &"Piston"
-Description = &"Pushes its plate out to its max length while its\nextend key is held (T by default), and back in\nwith its retract key (G), like a hydraulic ram;\nreleased, it retracts unless it holds. Max Length\nis how far the plate goes out, in cubes (0 is all\nthe way in), speed is in cubes per second, and\nforce in newtons, so a heavy enough load pushes\nit back."
+Description = &"Pushes its plate out while its extend key is held\n(T by default) and back in with its retract key\n(G), like a hydraulic ram; released, it retracts\nunless it holds. A heavy enough load pushes back.\n\nMax Length  0 to 8 cubes out (0 stays in)\nSpeed       0 to 32 cubes/s\nForce       0 to 20,000 N"
 Properties = Dictionary[StringName, Variant]({
 &"autoRetract": true,
 &"extendKey": 84,

@@ -74,7 +74,7 @@ script = ExtResource("1_yi3qk")
 Ray = NodePath("Ray")
 AssetId = 23
 AssetName = &"Hover Thruster"
-Description = &"Pushes itself away from whatever its face points\nat within range, the harder the nearer, like a\ncushion of air: point it down to hover. It senses\nwith one ray from the middle of its face, not\nwith the whole face. Its power starts at half and\nrises or falls while its keys are held (Shift and\nCtrl by default), taking Wind Up Time, in\nseconds, from none to full, and scales both its\nrange (Max Length at full power, in cubes) and its\npush (Max Force at full power, in newtons). With\nReaction Force, a part of its own creation that it\npushes off is pushed back, as it would be for\nreal, so it can\'t push the creation along by\nitself; it can also ignore other creations."
+Description = &"Pushes itself away from whatever its face points\nat within range, the harder the nearer, like a\ncushion of air: point it down to hover. It senses\nwith one ray from the middle of its face. Its\npower starts at half, its keys (Shift and Ctrl by\ndefault) raise and lower it, and it scales both\nrange and push. With Reaction Force, a part of its\nown creation that it pushes off is pushed back,\nso it can\'t push the creation along by itself; it\ncan also ignore other creations.\n\nMax Length    0 to 16 cubes, at full power\nMax Force     0 to 20,000 N, at full power\nWind Up Time  0 to 60 s, from none to full power"
 Properties = Dictionary[StringName, Variant]({
 &"ignoresOtherCreations": false,
 &"maxForce": 2000.0,

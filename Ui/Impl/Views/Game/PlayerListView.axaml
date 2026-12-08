@@ -11,7 +11,7 @@
     <Border Background="{DynamicResource TranslucentBackgroundBrush}" Padding="2">
         <Grid RowDefinitions="Auto,*,Auto" Grid.IsSharedSizeScope="True">
             <Grid
-                Name="Header"
+                Name="ColumnHeaders"
                 ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16"
                 Margin="6,0">
 

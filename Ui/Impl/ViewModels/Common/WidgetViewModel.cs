@@ -44,13 +44,13 @@ public sealed partial class WidgetViewModel : ViewModelBase
 
 	internal Rect RestoredBounds => _restoreBounds ?? Bounds;
 
-	public void Activate()
+	internal void Activate()
 	{
 		if (!IsClosing)
 			_manager.Activate(this);
 	}
 
-	public void Move(Rect origin, Vector delta, Size area)
+	internal void Move(Rect origin, Vector delta, Size area)
 	{
 		if (IsMaximized || !IsValid(area))
 			return;
@@ -60,7 +60,7 @@ public sealed partial class WidgetViewModel : ViewModelBase
 			.WithY(Math.Clamp(origin.Y + delta.Y / area.Height, 0, 1 - origin.Height));
 	}
 
-	public void Resize(Rect origin, Vector delta, Size area)
+	internal void Resize(Rect origin, Vector delta, Size area)
 	{
 		if (IsMaximized || !Descriptor.IsResizable || !IsValid(area))
 			return;

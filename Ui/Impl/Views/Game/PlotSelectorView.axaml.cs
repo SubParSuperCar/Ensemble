@@ -19,7 +19,7 @@ public sealed partial class PlotSelectorView : UserControl, IViewFor<PlotSelecto
 	private void OnListTemplateApplied(object? sender, TemplateAppliedEventArgs e)
 	{
 		if (Plots.FindTemplateScrollViewer() is { } scrollViewer)
-			ScrollBarInset.Apply(scrollViewer, Header);
+			ScrollBarInset.Apply(scrollViewer, ColumnHeaders);
 	}
 
 	private void OnItemPointerEntered(object? sender, PointerEventArgs e) =>

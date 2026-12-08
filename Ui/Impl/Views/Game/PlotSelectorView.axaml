@@ -10,7 +10,7 @@
 
     <Border Background="{DynamicResource TranslucentBackgroundBrush}" Padding="2">
         <Grid RowDefinitions="Auto,*,Auto" RowSpacing="2" Grid.IsSharedSizeScope="True">
-            <Grid Name="Header" ColumnSpacing="16" Margin="6,0">
+            <Grid Name="ColumnHeaders" ColumnSpacing="16" Margin="6,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" SharedSizeGroup="PlotId" />
                     <ColumnDefinition Width="*" />

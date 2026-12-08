@@ -58,8 +58,8 @@ public sealed partial class ToolBarViewModel : ViewModelBase
 	[ObservableProperty] public partial bool IsUndoEnabled { get; private set; }
 	[ObservableProperty] public partial bool IsRedoEnabled { get; private set; }
 
-	public event Action? Undone;
-	public event Action? Redone;
+	internal event Action? Undone;
+	internal event Action? Redone;
 
 	protected override void OnDispose()
 	{
@@ -75,7 +75,7 @@ public sealed partial class ToolBarViewModel : ViewModelBase
 		SetInstances(null);
 	}
 
-	public static void ClearAll()
+	internal static void ClearAll()
 	{
 		GToolManager.Destruct.ClearAll();
 		GToolManager.Destruct.Disable();

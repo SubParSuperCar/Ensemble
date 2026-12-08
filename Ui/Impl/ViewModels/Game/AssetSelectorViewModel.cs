@@ -64,7 +64,7 @@ public sealed partial class AssetSelectorViewModel : ViewModelBase, IWidget
 		MinSize = new Size(384, 256)
 	};
 
-	public event Action<Vector3.Axis>? Rotated;
+	internal event Action<Vector3.Axis>? Rotated;
 
 	protected override void OnDispose()
 	{
@@ -79,10 +79,10 @@ public sealed partial class AssetSelectorViewModel : ViewModelBase, IWidget
 
 	private void OnRotated(Vector3.Axis axis) => Rotated?.Invoke(axis);
 
-	public void ResetLinearSnappingIncrement() =>
+	internal void ResetLinearSnappingIncrement() =>
 		LinearSnappingIncrement = ConstructTool.DefaultSnappingIncrementLinear;
 
-	public void ResetAngularSnappingIncrement() =>
+	internal void ResetAngularSnappingIncrement() =>
 		AngularSnappingIncrement = float.RadiansToDegrees(ConstructTool.DefaultSnappingIncrementAngularRadians);
 
 	partial void OnLinearSnappingIncrementChanging(float value) =>

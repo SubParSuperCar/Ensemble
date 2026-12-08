@@ -58,7 +58,7 @@ public sealed partial class TextChatViewModel : ViewModelBase, IWidget
 		MinSize = new Size(320, 256)
 	};
 
-	public event Action? FocusRequested;
+	internal event Action? FocusRequested;
 
 	protected override void OnDispose()
 	{
@@ -159,5 +159,5 @@ public sealed partial class TextChatViewModel : ViewModelBase, IWidget
 /// <summary>A chat log line: a player's colored nametag and message, or a notice without a nametag.</summary>
 public sealed record TextChatLine(string? Nametag, Color NametagColor, string Text)
 {
-	public bool IsNotice => Nametag is null;
+	internal bool IsNotice => Nametag is null;
 }

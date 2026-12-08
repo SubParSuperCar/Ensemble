@@ -75,7 +75,7 @@ public sealed partial class AssetSelectorView : UserControl, IViewFor<AssetSelec
 	private void OnTreeViewTemplateApplied(object? sender, TemplateAppliedEventArgs e)
 	{
 		if (Tree.FindTemplateScrollViewer() is { } scrollViewer)
-			ScrollBarInset.Apply(scrollViewer, Header);
+			ScrollBarInset.Apply(scrollViewer, ColumnHeaders);
 	}
 
 	private void OnTreeViewContainerPrepared(object? sender, ContainerPreparedEventArgs e)

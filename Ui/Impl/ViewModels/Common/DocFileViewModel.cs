@@ -65,7 +65,7 @@ public sealed partial class DocFileViewModel : ViewModelBase
 	/// <summary>
 	///     Occurs when a heading (by its index in the document) should scroll into view, or the top for null.
 	/// </summary>
-	public event Action<int?>? ScrollRequested;
+	internal event Action<int?>? ScrollRequested;
 
 	protected override void OnDispose() => CancelAndDispose(Interlocked.Exchange(ref _cts, null));
 
@@ -284,10 +284,10 @@ public sealed partial class DocFileViewModel : ViewModelBase
 /// <param name="Path">The repository-relative path, also used to find a local copy.</param>
 public sealed record DocFile(string Name, string Path)
 {
-	public const string RepositoryRawUrl =
+	internal const string RepositoryRawUrl =
 		HttpsScheme + "raw.githubusercontent.com/" + GitHubRepoPath + "/refs/heads/main/";
 
-	public const string RepositoryBlobUrl = GitHubRepoUrl + "/blob/main/";
+	internal const string RepositoryBlobUrl = GitHubRepoUrl + "/blob/main/";
 
 	public string Uri => RepositoryRawUrl + Path;
 }

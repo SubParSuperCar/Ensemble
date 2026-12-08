@@ -12,6 +12,6 @@ public sealed partial class PlayerListView : UserControl, IViewFor<PlayerListVie
 		InitializeComponent();
 
 		// Keeps the column headers over their columns, which the list's scroll bar narrows while it shows
-		ScrollBarInset.Apply(PlayersScroll, Header);
+		ScrollBarInset.Apply(PlayersScroll, ColumnHeaders);
 	}
 }

@@ -15,6 +15,9 @@
     <File Path="TrimmerRoots.Client.xml"/>
     <File Path="TrimmerRoots.xml"/>
   </Folder>
+  <Folder Name="/Solution Items/Docs/">
+    <File Path="docs/OVERVIEW.md"/>
+  </Folder>
   <Folder Name="/Solution Items/GitHub/">
     <File Path=".github/dependabot.yml"/>
     <File Path=".github/LICENSE-ASSETS.txt"/>

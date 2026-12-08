@@ -31,7 +31,7 @@ public sealed partial class WebBrowserViewModel : ViewModelBase, IWidget
 	[NotifyCanExecuteChangedFor(nameof(GoForwardCommand))]
 	public partial bool CanGoForward { get; private set; }
 
-	public bool IsEditingAddress { get; set; }
+	internal bool IsEditingAddress { get; set; }
 
 	public static WidgetDescriptor Descriptor { get; } = new(WidgetDescriptor.Cells(6, 4, 20, 24))
 	{
@@ -39,9 +39,9 @@ public sealed partial class WebBrowserViewModel : ViewModelBase, IWidget
 		MinSize = new Size(512, 384)
 	};
 
-	public event Action<WebNavigation>? NavigationRequested;
+	internal event Action<WebNavigation>? NavigationRequested;
 
-	public void SyncNavigationState(bool isNavigating, bool canGoBack, bool canGoForward)
+	internal void SyncNavigationState(bool isNavigating, bool canGoBack, bool canGoForward)
 	{
 		_isNavigating = isNavigating;
 		CanGoBack = canGoBack;

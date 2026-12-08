@@ -57,8 +57,8 @@ public sealed partial class PropertyEditorViewModel : ViewModelBase, IWidget
 		MinSize = new Size(320, 192)
 	};
 
-	public event Action? Copied;
-	public event Action? Pasted;
+	internal event Action? Copied;
+	internal event Action? Pasted;
 
 	protected override void OnDispose()
 	{

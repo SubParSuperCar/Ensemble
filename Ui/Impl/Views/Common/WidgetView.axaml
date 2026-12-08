@@ -8,47 +8,48 @@
     x:Class="EnsembleRoot.Ui.Views.WidgetView"
     x:DataType="vm:WidgetViewModel">
 
+    <!-- By the frame's structure, so its content's controls never match, whatever their names -->
     <UserControl.Styles>
-        <Style Selector="Border#Outline">
+        <Style Selector="Panel#Frame > Border#Outline">
             <Setter Property="BorderBrush" Value="{DynamicResource ThemeControlMidBrush}" />
         </Style>
 
-        <Style Selector="Panel#Frame.active Border#Outline">
+        <Style Selector="Panel#Frame.active > Border#Outline">
             <Setter Property="BorderBrush" Value="{DynamicResource HighlightBrush}" />
         </Style>
 
-        <Style Selector="Grid#Header">
+        <Style Selector="Panel#Frame > Grid > Grid#Header">
             <Setter Property="Background" Value="{DynamicResource ThemeControlMidBrush}" />
         </Style>
 
-        <Style Selector="Panel#Frame.active Grid#Header">
+        <Style Selector="Panel#Frame.active > Grid > Grid#Header">
             <Setter Property="Background" Value="{DynamicResource HighlightBrush}" />
             <Setter Property="TextElement.Foreground" Value="{DynamicResource HighlightForegroundBrush}" />
         </Style>
 
-        <Style Selector="PathIcon#MaximizeIcon">
+        <Style Selector="Panel#Frame > Grid > Grid#Header PathIcon#MaximizeIcon">
             <Setter Property="Data" Value="{StaticResource MaximizeIcon}" />
         </Style>
 
-        <Style Selector="Panel#Frame.maximized PathIcon#MaximizeIcon">
+        <Style Selector="Panel#Frame.maximized > Grid > Grid#Header PathIcon#MaximizeIcon">
             <Setter Property="Data" Value="{StaticResource RestoreIcon}" />
         </Style>
 
-        <Style Selector="Button#CloseButton">
+        <Style Selector="Panel#Frame > Grid > Grid#Header Button#CloseButton">
             <Setter Property="CornerRadius" Value="0,4.5,0,0" />
         </Style>
 
         <!-- Alone, it rounds both of the header's top corners -->
-        <Style Selector="Panel#Frame:not(.resizable) Button#CloseButton">
+        <Style Selector="Panel#Frame:not(.resizable) > Grid > Grid#Header Button#CloseButton">
             <Setter Property="CornerRadius" Value="4.5,4.5,0,0" />
         </Style>
 
-        <Style Selector="Grid#Header PathIcon">
+        <Style Selector="Panel#Frame > Grid > Grid#Header PathIcon">
             <Setter Property="Width" Value="12" />
             <Setter Property="Height" Value="12" />
         </Style>
 
-        <Style Selector="Grid#Header Button">
+        <Style Selector="Panel#Frame > Grid > Grid#Header Button">
             <Setter Property="Width" Value="{Binding $self.Bounds.Height}" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="VerticalAlignment" Value="Stretch" />

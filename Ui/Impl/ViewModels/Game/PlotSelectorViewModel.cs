@@ -45,7 +45,7 @@ public sealed partial class PlotSelectorViewModel : ViewModelBase, IWidget
 		MinSize = new Size(256, 192)
 	};
 
-	public static void SetHoveredPlot(PlotItem? plot) => PlotOutlines.HoveredPlotId = plot?.Id;
+	internal static void SetHoveredPlot(PlotItem? plot) => PlotOutlines.HoveredPlotId = plot?.Id;
 
 	protected override void OnDispose()
 	{

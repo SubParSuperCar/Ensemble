@@ -20,6 +20,9 @@ public partial class CharacterController : CharacterBody3D
 	private static readonly StringName MoveForwardAction = "character_move_forward";
 	private static readonly StringName MoveBackwardAction = "character_move_backward";
 
+	private static readonly StringName[] MoveActions =
+		[MoveLeftAction, MoveRightAction, MoveForwardAction, MoveBackwardAction];
+
 	[Export(PropertyHint.Range, "0,0,or_greater,hide_slider,suffix:m/s")]
 	public float WalkSpeed { get; set; } = 6f;
 
@@ -70,6 +73,8 @@ public partial class CharacterController : CharacterBody3D
 			velocity += GetGravity() * (float)delta;
 		else if (!InputSink.IsSunk && Input.IsActionPressed(JumpAction))
 			velocity.Y = MathF.Sqrt(2 * JumpHeight * -GetGravity().Y);
+
+		ReleaseChords();
 
 		var inputDirection = InputSink.IsSunk
 			? Vector2.Zero
@@ -131,4 +136,16 @@ public partial class CharacterController : CharacterBody3D
 	}
 
 	private bool IsFloorNormal(Vector3 normal) => normal.AngleTo(UpDirection) <= FloorMaxAngle + FloorAngleThreshold;
+
+	// Actions match whatever modifiers are held, but a key pressed with Ctrl (Cmd on macOS) is a shortcut (e.g.,
+	// Ctrl+A), not a step, so its action stays released until pressed again
+	private static void ReleaseChords()
+	{
+		if (!Input.IsKeyPressed(Key.Ctrl) && !Input.IsKeyPressed(Key.Meta))
+			return;
+
+		foreach (var action in MoveActions)
+			if (Input.IsActionJustPressed(action))
+				Input.ActionRelease(action);
+	}
 }

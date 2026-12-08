@@ -237,7 +237,7 @@ Live physics is the exception by design: a spawned creation is simulated by one 
 host decides otherwise) and streamed as bit-packed state through the host, which checks and relays it; everyone else
 moves frozen proxies along a short replay. What must outlast a simulator (a motor's toggle, a thruster's power) travels
 as reliable asset states. The four kinds of traffic (actions, streams, asset states, host broadcasts) are described in
-[**TECHNICAL.md**](../.github/TECHNICAL.md#channels).
+[**TECHNICAL.md**](./TECHNICAL.md#channels).
 
 ---
 
@@ -327,9 +327,9 @@ What a player can do today, beyond the obvious:
 | Saving       | Binary or JSON saves with compression, checksums, encryption, backups, and trash-based deletion       |
 | Platform     | Native builds for three OSes and two architectures, an update check, Discord presence                 |
 
-Planned and not built (from the [**ROADMAP**](../.github/ROADMAP.md)): a Move tool and duplication, mirror mode, a
-Saves menu, save migrations, rocket thrusters and propellers, water and buoyancy, characters riding moving creations,
-player models, a tutorial, a real map, a settings menu, logic components, and host certificate pinning.
+Planned and not built (from the [**ROADMAP**](./ROADMAP.md)): a Move tool and duplication, mirror mode, a Saves menu,
+save migrations, rocket thrusters and propellers, water and buoyancy, characters riding moving creations, player models,
+a tutorial, a real map, a settings menu, logic components, and host certificate pinning.
 
 ---
 

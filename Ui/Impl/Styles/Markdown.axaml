@@ -2,10 +2,26 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:md="using:LiveMarkdown.Avalonia">
 
-    <!-- LiveMarkdown names OS fonts (Arial, Consolas), which each platform resolves differently -->
-    <Style
-        Selector="md|MarkdownTextBlock, md|CodeBlock, md|CodeInline, TextBlock.ListBlockNumber, TextBlock.ListBlockBullet">
+    <!-- LiveMarkdown names OS fonts (Arial, Consolas, Cascadia Mono), which each platform resolves differently -->
+    <Style Selector="md|MarkdownRenderer, md|MarkdownTextBlock, md|MarkdownListMarker, md|CodeBlock, md|CodeInline">
         <Setter Property="TextElement.FontFamily" Value="{StaticResource Font}" />
+    </Style>
+
+    <Style Selector="md|ClassRenderer">
+        <Setter Property="MemberFontFamily" Value="{StaticResource Font}" />
+    </Style>
+
+    <Style Selector="md|ErRenderer">
+        <Setter Property="AttributeFontFamily" Value="{StaticResource Font}" />
+    </Style>
+
+    <!-- Mermaider sizes diagrams for a narrower, proportional font, and class members' types at 12 px: JetBrains Mono
+         fits its boxes at that size -->
+    <Style Selector="md|MermaidPresenter">
+        <Setter Property="NodeLabelFontSize" Value="12" />
+        <Setter Property="EdgeLabelFontSize" Value="12" />
+        <Setter Property="GroupHeaderFontSize" Value="12" />
+        <Setter Property="MemberFontSize" Value="12" />
     </Style>
 
     <!-- LiveMarkdown fixes its selection and task lists to blues of its own -->

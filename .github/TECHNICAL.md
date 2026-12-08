@@ -311,10 +311,12 @@ previews and on the host for authority. Overlaps are resolved with oriented boun
 theorem over a spatial hash of each plot's boxes, so previews slide out of collisions without clipping. Snapping is one
 rule: per axis, whichever edge of the box lands nearer a line of the plot's grid wins, rounding away from the surface it
 touches. A box spanning whole cells therefore stays on the grid against any face, even one off the grid, leaving a gap
-rather than following it, while thin boxes sit flush wherever their far edge finds a line. The nearest choice that
-leaves the box free wins, and only where none does, as in a gap off the grid just the box's size, does an axis stay
-flush with what it touches instead. A finer increment reaches the rest, and a zero increment turns snapping off, which
-rests the box flush against whatever it touches.
+rather than following it, while thin boxes sit flush wherever their far edge finds a line, and thin plates can also
+stand in a cell's middle. Spans a hair short of whole cells (inset colliders, tessellated round ones) snap as whole,
+and an asset whose collider is inset to keep its faces from welding still lands its origin on the grid. A box stays
+where the cursor aims: if settling would take it off the spot aimed at, or a step or more off the face, as where it
+doesn't fit, it stays there and can't be placed, rather than jumping to wherever there is room. A finer increment
+reaches the rest, and a zero increment turns snapping off, which rests the box flush against whatever it touches.
 
 ---
 

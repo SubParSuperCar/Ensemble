@@ -129,6 +129,21 @@ public sealed class PlacementSolverTests
 		Assert.Equal(expected, box.Center.X, 1e-5f);
 	}
 
+	// A post aimed at a cube under a ceiling a hair too low for it stays where aimed, rather than leaving for room
+	[Fact]
+	public void Settle_IntoTooSmallGap_StaysWhereAimed()
+	{
+		var obstacles = new ObbGrid();
+		obstacles.Add(0, Cube(new Vector3(0.5f, 0.5f, 0.5f)));
+		obstacles.Add(1, new Obb(new Vector3(0.5f, 2.2f, 0.5f), Basis.Identity, new Vector3(1.5f, 0.25f, 1.5f)));
+
+		var post = new Obb(new Vector3(0.6f, 1.5f, 0.6f), Basis.Identity, new Vector3(0.25f, 0.5f, 0.25f));
+		var box = _solver.Settle(post, obstacles, 0f, Vector3.Up, 1f);
+
+		Assert.Equal(new Vector3(0.75f, 1.5f, 0.75f), box.Center);
+		Assert.True(obstacles.Overlaps(box));
+	}
+
 	[Fact]
 	public void Settle_SameInput_SameResultFromAnyHitOnAFace()
 	{
@@ -141,31 +156,16 @@ public sealed class PlacementSolverTests
 		Assert.Equal(first.Center, second.Center);
 	}
 
-	// A post on a half-cell surface, under an overhang a post's height above it: the grid has no room, the gap does
-	[Fact]
-	public void Settle_IntoOffGridGap_FitsFlush()
-	{
-		var obstacles = new ObbGrid();
-		obstacles.Add(0, Slab(new Vector3(0.5f, 0.25f, 0.5f), 0.5f));
-		obstacles.Add(1, Slab(new Vector3(1f, 1.75f, 0.5f), 0.5f));
-
-		var post = new Obb(new Vector3(0.8f, 1f, 0.6f), Basis.Identity, new Vector3(0.25f, 0.5f, 0.25f));
-		var box = _solver.Settle(post, obstacles, 0f, Vector3.Up, 1f);
-
-		Assert.Equal(new Vector3(0.75f, 1f, 0.75f), box.Center);
-	}
-
-	// One rule, whatever is around: among obstacles on the grid, a free whole-cell box is on it too, above the floor
+	// One rule, whatever is around: a free whole-cell box is on the grid, above the floor, and out of every obstacle
 	[Theory]
 	[InlineData(1f)]
 	[InlineData(0.5f)]
-	public void Settle_RandomGridObstacles_LeavesWholeCellBoxOnGrid(float cellSize)
+	public void Settle_RandomObstacles_LeavesWholeCellBoxOnGrid(float cellSize)
 	{
 		var random = new Random(cellSize.GetHashCode());
 		var normals = new[] { Vector3.Up, Vector3.Down, Vector3.Left, Vector3.Right, Vector3.Forward, Vector3.Back };
 		var extent = cellSize / 2;
 		var cell = new Aabb(-Vector3.One * extent, Vector3.One * cellSize);
-		var reach = (int)(3 / cellSize);
 
 		for (var run = 0; run < 2000; run++)
 		{
@@ -173,9 +173,8 @@ public sealed class PlacementSolverTests
 
 			for (var id = random.Next(8); id > 0; id--)
 				obstacles.Add(id,
-					Obb.From(
-						new Aabb(RandomCell(random, reach) * cellSize, RandomCell(random, 1, reach) * cellSize),
-						Transform3D.Identity));
+					new Obb(RandomVector(random, 3f), Basis.Identity,
+						RandomVector(random, 1f).Abs() + Vector3.One / 16));
 
 			var start = Obb.From(cell,
 				new Transform3D(Basis.Identity, RandomVector(random, 3f) with { Y = random.NextSingle() * 3 }));
@@ -219,12 +218,6 @@ public sealed class PlacementSolverTests
 		new(
 			(random.NextSingle() * 2 - 1) * range, (random.NextSingle() * 2 - 1) * range,
 			(random.NextSingle() * 2 - 1) * range);
-
-	private static Vector3 RandomCell(Random random, int reach) =>
-		new(random.Next(-reach, reach), random.Next(-reach, reach), random.Next(-reach, reach));
-
-	private static Vector3 RandomCell(Random random, int min, int max) =>
-		new(random.Next(min, max), random.Next(min, max), random.Next(min, max));
 
 	private static Obb Cube(Vector3 center) => Obb.From(UnitCube, new Transform3D(Basis.Identity, center));
 

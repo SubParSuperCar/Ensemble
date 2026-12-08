@@ -316,7 +316,9 @@ Avalonia + Estragonia. MVVM, NavigatorService, ViewLocatorService in place.
 - [x] (S) Sessions/Impl gdignored; Sentinels dependency removed
 - [x] (S) NsDepCop - namespace dependency rules between subsystems, enforced as build warnings
 - [x] (S) Dedicated 3D physics layers - World, Character, Static Instances, and Dynamic Instances
-- [ ] (S) Scripts/ directory reorg (consolidate single-file folders)
+- [ ] (M) Project folder reorg - Scripts/ has many single-file folders, while others fill up (Ui/Impl/Controls,
+  Scripts/Plots/Impl, Scripts/Creations/Impl, Ui/Impl/Views/Game); regroup them by what they do, in Rider, so
+  namespaces and the scenes' script paths follow
 - [x] (S) Save serialization improvements
     - [x] Leave null-valued properties (e.g., `Properties: null`) out of the JSON format, for slightly smaller files
     - [x] The JSON stays indented, as the readable format beside the compact binary one, with each vector on one line
@@ -325,10 +327,10 @@ Avalonia + Estragonia. MVVM, NavigatorService, ViewLocatorService in place.
       bare payload, so a plain JSON save is a JSON file and a plain binary one starts with its own `ENSB`
 - [ ] (M) Save migrations - each save records the game version that wrote it, beside its content `Version`, and loading
   passes older saves through a translation layer, one step per change, so renamed or re-meant properties (the Piston's
-  `targetLength` becoming `maxLength`, measured from fully in), moved origins (the Seat's), and retired assets carry
-  over instead of being dropped or misplaced. The layer works on `CreationSaveData`, which is apart from Core and the
-  same whatever the file's format. Breaking changes are fine while saves are few and the game is an alpha; this comes
-  before that stops
+  `targetLength` becoming `maxLength`, measured from fully in), moved origins (the Seat's) or faces (the Hover
+  Thruster's, grown about its middle), and retired assets carry over instead of being dropped or misplaced. The layer
+  works on `CreationSaveData`, which is apart from Core and the same whatever the file's format. Breaking changes are
+  fine while saves are few and the game is an alpha; this comes before that stops
 - [ ] (S) Feature flags - a `user://` JSON file (e.g., `{ "features": { "widgetCaching": true, "discordRpc": false } }`)
   read once at startup, for switches that need a restart: optional autoloads (an `AutoloadAttribute` flag name the
   loader checks), experiments, and workarounds, like Roblox's FFlags. Unknown names are logged, not fatal

@@ -1,6 +1,6 @@
 using System.Globalization;
 using System.Security.Cryptography;
-using System.Text;
+using EnsembleRoot.Common.Utils;
 using Konscious.Security.Cryptography;
 
 namespace EnsembleRoot.Saving.Pipeline;
@@ -92,7 +92,7 @@ internal static class SaveCrypto
 		{
 			SaveEncryption.Key key => ValidateKey(key.Value.Span, nameof(encryption)),
 			SaveEncryption.Password password => DeriveArgon2IdKey(
-				EncodePassword(password.Secret), salt, password.MemoryKiB, password.Iterations,
+				Passwords.GetBytes(password.Secret), salt, password.MemoryKiB, password.Iterations,
 				password.DegreeOfParallelism),
 			_ => throw new ArgumentOutOfRangeException(nameof(encryption))
 		};
@@ -103,7 +103,7 @@ internal static class SaveCrypto
 			KdfFunction.None => ValidateKey(
 				(options.Key ?? throw Missing("raw key", nameof(options))).Span, nameof(options)),
 			KdfFunction.Argon2Id => DeriveArgon2IdKey(
-				EncodePassword(options.Password ?? throw Missing("password", nameof(options))), header.Salt,
+				Passwords.GetBytes(options.Password ?? throw Missing("password", nameof(options))), header.Salt,
 				header.Kdf.MemoryKiB, header.Kdf.Iterations, header.Kdf.DegreeOfParallelism),
 			_ => throw new InvalidDataException($"Unsupported key derivation function: {(byte)header.Kdf.Function}.")
 		};
@@ -135,10 +135,6 @@ internal static class SaveCrypto
 			CryptographicOperations.ZeroMemory(password);
 		}
 	}
-
-	// NFC, so the same password typed on any OS derives the same key
-	private static byte[] EncodePassword(string password) =>
-		Encoding.UTF8.GetBytes(password.Normalize(NormalizationForm.FormC));
 
 	private static void ThrowIfOutOfRange(int value, int min, int max, string parameter)
 	{

@@ -37,6 +37,8 @@ public partial class CommandLineSession : Node, IAutoload
 	private const string NameArg = "name";
 	private const string SinglePlayerArg = "single-player";
 
+	private static readonly string UnlimitedText = Unlimited.ToString(CultureInfo.InvariantCulture);
+
 	private static readonly Dictionary<string, string> ArgAliases = new(StringComparer.OrdinalIgnoreCase)
 	{
 		["dt"] = DisconnectTimeoutArg,
@@ -86,13 +88,20 @@ public partial class CommandLineSession : Node, IAutoload
 		{
 			ProfanityFilterManager.Override = GetBool(args, ProfanityFilterArg);
 
-			var maxClientCount = GetInt(args, MaxClientsArg) is { } count and not Unlimited ? count : (int?)null;
+			var port = GetInt(args, PortArg, 1, ushort.MaxValue) ?? DefaultPort;
+			var isUnlimited = string.Equals(
+				args.GetValueOrDefault(MaxClientsArg), UnlimitedText, StringComparison.Ordinal);
+
+			var maxClientCount = isUnlimited ? null : GetInt(args, MaxClientsArg, 1, HostConfig.MaxClientLimit);
+
+			var disconnectTimeout = GetSeconds(
+				args, DisconnectTimeoutArg, HostConfig.MinDisconnectTimeout, HostConfig.MaxDisconnectTimeout);
+
+			var idleTimeout = GetSeconds(args, IdleTimeoutArg, HostConfig.MinIdleTimeout, HostConfig.MaxIdleTimeout);
+
 			var config = new HostConfig(
-				GetInt(args, PortArg) ?? DefaultPort, password, maxClientCount, Main.IsHeadlessServer,
-				GetFlag(args, UpnpArg),
-				GetSeconds(args, DisconnectTimeoutArg, HostConfig.MinDisconnectTimeout,
-					HostConfig.MaxDisconnectTimeout),
-				GetSeconds(args, IdleTimeoutArg, HostConfig.MinIdleTimeout, HostConfig.MaxIdleTimeout));
+				port, password, maxClientCount, Main.IsHeadlessServer, GetFlag(args, UpnpArg), disconnectTimeout,
+				idleTimeout);
 
 			// A dedicated host has no player, so no name
 			GSessionManager.HostMultiPlayer(config, Main.IsHeadlessServer ? null : displayName);
@@ -166,6 +175,18 @@ public partial class CommandLineSession : Node, IAutoload
 			return value;
 
 		Log.Warning("Ignored {Arg}, which isn't a whole number", FormatArg(key, text));
+		return null;
+	}
+
+	private static int? GetInt(Dictionary<string, string> args, string key, int min, int max)
+	{
+		if (GetInt(args, key) is not { } value)
+			return null;
+
+		if (value >= min && value <= max)
+			return value;
+
+		Log.Warning("Ignored {Arg}, which takes {Min} to {Max}", FormatArg(key, args[key]), min, max);
 		return null;
 	}
 

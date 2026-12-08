@@ -32,14 +32,19 @@ public sealed class SaveConverterTests
 				Create(0, new Dictionary<string, CoreVariant>(StringComparer.Ordinal)
 				{
 					["opacity"] = double.NaN,
-					["label"] = new string('x', 64 * 1024 + 1),
+					["label"] = "too long",
 					["unknown"] = 1,
 					["OPACITY"] = 0.5
 				})
 			}
 		};
 
-		var skipped = SaveConverter.FromSaveData(instances, data);
+		var skipped = SaveConverter.FromSaveData(instances, data, static (key, value, current) =>
+			value.Type != current.Type ||
+			(value.Type is CoreVariantType.Double && !double.IsFinite((double)value)) ||
+			(value.Type is CoreVariantType.String && ((string)value).Length > 1)
+				? key
+				: null);
 
 		Assert.Equal((2, 3), skipped);
 		Assert.Equal(2, instances.Count);

@@ -330,7 +330,7 @@ both to one simulator until they separate, and their collisions become real phys
   8).
 - Seats: sitting and leaving are actions (section 9); seated characters only send their flashlight.
 
-Bit budget per moving assembly (204 bits, about 25.5 bytes; header: plot ID 8 bits, epoch 16, sequence 16, count 16):
+Bit budget per moving assembly (after a header of plot ID 8 bits, epoch 16, sequence 16, and count 16):
 
 | Field            | Encoding                                                          | Bits |
 |------------------|-------------------------------------------------------------------|------|

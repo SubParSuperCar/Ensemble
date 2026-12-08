@@ -40,6 +40,10 @@ public partial class SessionManager
 		if (!IsServer)
 			return;
 
+		// Only a hostile or broken peer sends an unknown ID, which could be any length
+		if (!NetworkActionRegistry.IsRegistered(actionId))
+			return;
+
 		var senderId = Multiplayer.GetRemoteSenderId();
 		var tokenCost = _peersById.TryGetValue(senderId, out var peer)
 			? NetworkActionRegistry.GetTokenCost(actionId, payload, new ActionSource(senderId, peer.PlayerId))

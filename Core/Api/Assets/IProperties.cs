@@ -6,7 +6,7 @@ namespace EnsembleCoreRoot.Api.Assets;
 /// </summary>
 public interface IProperties
 {
-	/// <remarks>Case-insensitive, so changing it also changes which saved keys collide.</remarks>
+	/// <remarks>Case-insensitive, so changing it also changes which keys collide.</remarks>
 	static StringComparer KeyComparer => StringComparer.OrdinalIgnoreCase;
 
 	IReadOnlyDictionary<string, CoreVariant> All { get; }

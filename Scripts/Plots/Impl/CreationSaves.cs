@@ -1,4 +1,3 @@
-using System.Text.Json;
 using EnsembleRoot.GdCore.Plots;
 using EnsembleRoot.Saving;
 
@@ -60,6 +59,5 @@ public static class CreationSaves
 
 	/// <summary>Gets whether an exception comes from a bad file, password, or option, as opposed to a bug.</summary>
 	public static bool IsSaveError(Exception exception) =>
-		exception is IOException or UnauthorizedAccessException or InvalidDataException or JsonException
-			or ArgumentException;
+		exception is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException;
 }

@@ -23,6 +23,8 @@ public static class NetworkActionRegistry
 	public static void Submit<TAction>(this TAction action) where TAction : INetworkAction<TAction> =>
 		GSessionManager.Submit(action);
 
+	internal static bool IsRegistered(string actionId) => EntriesByActionId.ContainsKey(actionId);
+
 	internal static int GetTokenCost(string actionId, Array<Variant> payload, ActionSource source) =>
 		EntriesByActionId.TryGetValue(actionId, out var entry)
 			? Math.Clamp(entry.GetCost(payload, source), DefaultTokenCost, MaxTokenCost)
@@ -52,7 +54,22 @@ public static class NetworkActionRegistry
 	private static ActionValidation Execute<TAction>(ref Array<Variant> payload, ActionSource source, bool isServer)
 		where TAction : INetworkAction<TAction>
 	{
-		var action = TAction.FromPayload(payload);
+		TAction action;
+
+		// A peer's payload can have any shape, so one that doesn't parse is its fault, not a bug here
+		try
+		{
+			action = TAction.FromPayload(payload);
+		}
+		catch (Exception exception)
+		{
+			Log.Debug(
+				"Malformed action {ActionId} from peer {PeerId}: {Error}",
+				TAction.Id, source.PeerId, exception.Message);
+
+			return ActionValidation.Reject("Malformed action.");
+		}
+
 		var validation = action.Validate(source);
 
 		if (!validation.IsValid)

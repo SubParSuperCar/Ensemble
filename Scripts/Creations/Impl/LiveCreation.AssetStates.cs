@@ -12,8 +12,7 @@ public partial class LiveCreation
 
 	private readonly TokenGate _assetStateGate = new(AssetStateRelaysPerSecond, GTimeProvider);
 	private readonly List<int> _changedAssetStates = [];
-	private readonly List<IReplicatedState> _replicatedStates = [];
-	private readonly List<int> _sentAssetStates = [];
+	private readonly List<(IReplicatedState Asset, int Sent)> _replicatedStates = [];
 
 	/// <summary>Every asset's state, as pairs of its index in build order and its value.</summary>
 	internal int[] CaptureAssetStates()
@@ -23,7 +22,7 @@ public partial class LiveCreation
 		for (var i = 0; i < _replicatedStates.Count; i++)
 		{
 			states[2 * i] = i;
-			states[2 * i + 1] = _replicatedStates[i].State;
+			states[2 * i + 1] = _replicatedStates[i].Asset.State;
 		}
 
 		return states;
@@ -38,7 +37,7 @@ public partial class LiveCreation
 
 		for (var i = 0; i < states.Length; i += 2)
 			if ((uint)states[i] < (uint)_replicatedStates.Count)
-				_replicatedStates[states[i]].State = states[i + 1];
+				_replicatedStates[states[i]].Asset.State = states[i + 1];
 
 		return true;
 	}
@@ -53,11 +52,7 @@ public partial class LiveCreation
 			AddReplicatedState(component);
 	}
 
-	private void AddReplicatedState(IReplicatedState state)
-	{
-		_replicatedStates.Add(state);
-		_sentAssetStates.Add(state.State);
-	}
+	private void AddReplicatedState(IReplicatedState asset) => _replicatedStates.Add((asset, asset.State));
 
 	private void SendAssetStates()
 	{
@@ -65,12 +60,13 @@ public partial class LiveCreation
 
 		for (var i = 0; i < _replicatedStates.Count; i++)
 		{
-			var state = _replicatedStates[i].State;
+			var (asset, sent) = _replicatedStates[i];
+			var state = asset.State;
 
-			if (state == _sentAssetStates[i])
+			if (state == sent)
 				continue;
 
-			_sentAssetStates[i] = state;
+			_replicatedStates[i] = (asset, state);
 			_changedAssetStates.Add(i);
 			_changedAssetStates.Add(state);
 		}
@@ -82,7 +78,7 @@ public partial class LiveCreation
 	// A new simulator sends them all, which also corrects what the host refused from the old one mid-hand-off
 	private void ForgetSentAssetStates()
 	{
-		for (var i = 0; i < _sentAssetStates.Count; i++)
-			_sentAssetStates[i] = UnsentAssetState;
+		for (var i = 0; i < _replicatedStates.Count; i++)
+			_replicatedStates[i] = (_replicatedStates[i].Asset, UnsentAssetState);
 	}
 }

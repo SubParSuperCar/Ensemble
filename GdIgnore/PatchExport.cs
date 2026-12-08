@@ -12,10 +12,10 @@ namespace EnsembleRoot;
 ///     Excluded from JIT exports, where it would move the .NET runtime out from under the host mid-load,
 ///     and skipped on macOS, where the data lives in the signed bundle's <c>Resources</c> directory.
 /// </remarks>
-public static class PatchExport
+internal static class PatchExport
 {
 	[ModuleInitializer]
-	public static void Initialize()
+	internal static void Initialize()
 	{
 		if (Path.GetDirectoryName(Environment.ProcessPath) is not { } exeDir)
 			return;

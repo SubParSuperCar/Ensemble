@@ -116,7 +116,8 @@ public static partial class LuaExecutor
 			return context.Return();
 
 		var countBefore = plot.Instances.Count;
-		var (skippedInstances, skippedValues) = SaveConverter.FromSaveData(plot.Instances.Source, data);
+		var (skippedInstances, skippedValues) =
+			SaveConverter.FromSaveData(plot.Instances.Source, data, GdProperties.Check);
 
 		Log.Information(
 			"Loaded {Name} into plot {PlotId}: added {Added} instance(s), skipped {SkippedInstances} instance(s) and " +

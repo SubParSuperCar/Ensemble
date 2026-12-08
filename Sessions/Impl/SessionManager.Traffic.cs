@@ -23,6 +23,7 @@ public partial class SessionManager
 		}
 
 		_sinceTrafficSample += delta;
+
 		if (_sinceTrafficSample < TrafficInterval)
 			return;
 

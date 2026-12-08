@@ -240,8 +240,6 @@ public static partial class LuaExecutor
 	}
 
 	private static string FormatEnum<TEnum>(TEnum[] values) where TEnum : struct, Enum =>
-		string.Join(
-			'\n',
-			values.Select(static value => string.Create(
-				CultureInfo.InvariantCulture, $"{Convert.ToInt64(value, CultureInfo.InvariantCulture)}. {value}")));
+		string.Join('\n', values.Select(static value => string.Create(
+			CultureInfo.InvariantCulture, $"{Convert.ToInt64(value, CultureInfo.InvariantCulture)}. {value}")));
 }

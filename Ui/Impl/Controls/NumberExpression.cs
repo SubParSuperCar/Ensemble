@@ -7,7 +7,7 @@ public static class NumberExpression
 {
 	private const NumberStyles NumberStyle = NumberStyles.Number | NumberStyles.AllowExponent;
 
-	// Each parenthesis recurses, and a stack overflow can't be caught: deeper than anyone types, far shallower than that
+	// Each parenthesis recurses, and a stack overflow can't be caught: deeper than anyone types, far short of one
 	private const int MaxDepth = 64;
 
 	public static bool TryEvaluate(string text, NumberFormatInfo format, out decimal value)

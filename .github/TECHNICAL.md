@@ -341,8 +341,8 @@ need (actions, characters, live creations) reaches them through the host's check
   so costs read as percentages. Requests beyond it queue for up to another bucket's worth, and are then rejected with a
   reason. Clients pace their own requests to a copy of their bucket before sending them, so a large edit (a loaded
   save, a big undo) arrives later rather than partly rejected.
-- **Late joiners** receive snapshots (plots, instances, and live creations; characters; chat history; the filter state)
-  before any further action reaches them, so nothing arrives out of order.
+- **Late joiners** receive snapshots (plots, instances, and live creations; characters; chat history; the filter state;
+  gravity) before any further action reaches them, so nothing arrives out of order.
 - **Characters** replicate at 20 Hz while moving and once a second while idle, relayed by the host. Each state carries
   the sender's physics-tick sequence, which `StreamTimeline` (shared with live creations) maps to local time, and other
   peers show characters 100 ms in the past, between the buffered states around that moment.
@@ -450,7 +450,7 @@ sequenceDiagram
     end
 ```
 
-Each state packs an assembly's ID, position, rotation, and velocities into 204 bits (`AssemblyState`, `CreationPackets`,
+Each state bit-packs an assembly's ID, position, rotation, and velocities (`AssemblyState`, `CreationPackets`,
 `BitWriter`). Sleeping assemblies are sent once at rest and then only as slow keepalives.
 
 Driving happens on the simulator too: each physics tick, it runs its assets' logic (`ISimulationTicked`: motors, servos,

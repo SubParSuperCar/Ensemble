@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text;
+using EnsembleRoot.Common.Utils;
 using Godot;
 using Konscious.Security.Cryptography;
 using Serilog;
@@ -37,9 +38,7 @@ public sealed class HandshakeAuthenticator(SceneMultiplayer multiplayer, string 
 
 	private readonly Dictionary<string, long> _lastFailureTimestampsByAddress = new(StringComparer.Ordinal);
 
-	// NFC, so the same password typed on any OS matches
-	private readonly byte[]? _password =
-		string.IsNullOrEmpty(password) ? null : Encoding.UTF8.GetBytes(password.Normalize(NormalizationForm.FormC));
+	private readonly byte[]? _password = string.IsNullOrEmpty(password) ? null : Passwords.GetBytes(password);
 
 	private readonly Dictionary<long, (byte[] Nonce, string? Address)> _pendingChallengesByPeerId = [];
 	private readonly byte[] _version = Encoding.UTF8.GetBytes(version);

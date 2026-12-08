@@ -8,6 +8,7 @@ namespace EnsembleRoot.Scripts.Plots;
 
 public partial class PlotHandle
 {
+	private const string DynamicInstancesPath = "Instances/Dynamic";
 	private const int MaxLiftPasses = 64;
 
 	private readonly List<Obb> _liftCandidates = [];
@@ -20,7 +21,7 @@ public partial class PlotHandle
 
 	private void ReadySpawning()
 	{
-		_dynamicInstances = GetNode<Node3D>("Instances/Dynamic");
+		_dynamicInstances = GetNode<Node3D>(DynamicInstancesPath);
 
 		if (_plot.IsSpawned)
 			Spawn();

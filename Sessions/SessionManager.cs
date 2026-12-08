@@ -35,6 +35,9 @@ public partial class SessionManager : Node
 	public delegate void PeerUnregisteredEventHandler(Peer peer);
 
 	[Signal]
+	public delegate void PortMappingChangedEventHandler();
+
+	[Signal]
 	public delegate void SessionFailedEventHandler(string reason);
 
 	[Signal]

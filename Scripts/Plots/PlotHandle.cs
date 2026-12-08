@@ -10,6 +10,7 @@ namespace EnsembleRoot.Scripts.Plots;
 [GlobalClass]
 public partial class PlotHandle : Node3D
 {
+	private const string BoundaryPath = "Boundary/Definition";
 	private const string FloorMeshPath = "Floor/Mesh";
 
 	private static readonly StringName FineGridSpacingParameter = "fine_spacing";
@@ -39,7 +40,7 @@ public partial class PlotHandle : Node3D
 	{
 		_plot = GPlots.GetPlot(Id)!;
 
-		var boundary = GetNode<CollisionShape3D>("Boundary/Definition");
+		var boundary = GetNode<CollisionShape3D>(BoundaryPath);
 		BoundaryTransform = boundary.GlobalTransform;
 		BoundarySize = boundary.Shape.GetDebugMesh().GetAabb().Size;
 		GridBoundarySize = BoundarySize / GridToWorldScale;

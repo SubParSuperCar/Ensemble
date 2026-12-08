@@ -12,8 +12,7 @@ public static class NametagColors
 	private static readonly Color[] Palette =
 	[
 		Color.Color8(196, 40, 28), Color.Color8(13, 105, 172), Color.Color8(39, 70, 45), Color.Color8(107, 50, 124),
-		Color.Color8(218, 133, 65), Color.Color8(245, 205, 48), Color.Color8(232, 186, 200),
-		Color.Color8(215, 197, 154)
+		Color.Color8(218, 133, 65), Color.Color8(245, 205, 48), Color.Color8(232, 186, 200), Color.Color8(215, 197, 154)
 	];
 
 	public static Color For(string name)

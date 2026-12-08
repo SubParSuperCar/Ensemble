@@ -38,9 +38,12 @@ public static class SaveConverter
 
 	/// <summary>
 	///     Adds the saved instances, skipping (for the best chance of recovering data) those whose asset isn't loaded
-	///     or whose plot or asset cap is reached, and property values that are unknown or invalid for their property.
+	///     or whose plot or asset cap is reached, and property values that are unknown or that
+	///     <paramref name="check" /> rejects: given a key, a value, and the property's current value, it says why the
+	///     value can't replace it, or returns null.
 	/// </summary>
-	public static (int SkippedInstances, int SkippedValues) FromSaveData(IInstances instances, CreationSaveData data)
+	public static (int SkippedInstances, int SkippedValues) FromSaveData(
+		IInstances instances, CreationSaveData data, Func<string, CoreVariant, CoreVariant, string?> check)
 	{
 		var assetIds = instances.GetAllQuotas().Keys.ToHashSet();
 		var (skippedInstances, skippedValues) = (0, 0);
@@ -64,10 +67,7 @@ public static class SaveConverter
 			var current = created.Properties.All;
 
 			foreach (var (key, value) in properties)
-				if (
-					current.TryGetValue(key, out var existing) &&
-					value.Type == existing.Type &&
-					SaveValidation.IsValid(value))
+				if (current.TryGetValue(key, out var existing) && check(key, value, existing) is null)
 					created.Properties.Update(key, value);
 				else
 					skippedValues++;

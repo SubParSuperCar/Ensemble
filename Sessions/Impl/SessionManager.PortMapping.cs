@@ -5,9 +5,6 @@ namespace EnsembleRoot.Sessions;
 
 public partial class SessionManager
 {
-	[Signal]
-	public delegate void PortMappingChangedEventHandler();
-
 	public PortMappingState PortMappingState => PortMapping?.PortMappingState ?? PortMappingState.Disabled;
 
 	/// <inheritdoc cref="IPortMappingSession.ExternalAddress" />

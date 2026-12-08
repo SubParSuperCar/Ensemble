@@ -182,9 +182,9 @@ public static partial class LuaExecutor
 		var count = intervals.Count;
 
 		Log.Information(
-			"Traced {Count} frame(s): {Fps:F1} FPS, {FrameMs:F3} ms per frame (median {MedianMs:F3}, 99th " +
-			"percentile {SlowMs:F3}, worst {WorstMs:F3}); on average {ProcessMs:F3} ms processing, {PhysicsMs:F3} " +
-			"ms in physics, {RenderMs:F3} ms rendering on the CPU, and {GpuMs:F3} ms on the GPU; VSync {Vsync} at " +
+			"Traced {Count} frame(s): {Fps:F1} FPS, {FrameMs:F3} ms per frame (median {MedianMs:F3}, 99th percentile " +
+			"{SlowMs:F3}, worst {WorstMs:F3}); on average {ProcessMs:F3} ms processing, {PhysicsMs:F3} ms in " +
+			"physics, {RenderMs:F3} ms rendering on the CPU, and {GpuMs:F3} ms on the GPU; VSync {Vsync} at " +
 			"{RefreshRate:F0} Hz, max FPS {MaxFps}",
 			count, count / seconds, intervals.Average(), intervals[count / 2], intervals[(int)(count * 0.99)],
 			intervals[^1], trace.ProcessMs, trace.PhysicsMs, trace.RenderMs, trace.GpuMs,

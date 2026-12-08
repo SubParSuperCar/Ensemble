@@ -83,8 +83,9 @@ public partial class LiveCreation : Node3D
 
 		var tick = new SimulationTick(Input, _previousInput, delta, _isResuming);
 
+		// An asset jointed to a killed piece would read and drive what's gone
 		foreach (var (handle, ticked) in _ticked)
-			if (handle.Assembly is { IsKilled: false })
+			if (handle.IsIntact)
 				ticked.Tick(tick);
 
 		foreach (var assembly in _assemblies)

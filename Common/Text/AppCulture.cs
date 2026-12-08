@@ -18,6 +18,10 @@ public static class AppCulture
 
 	private static readonly CultureInfo SystemCulture = CultureInfo.CurrentCulture;
 
+	// Explicit, so the system's culture is read on first use of the class, before Restore can change it; a field
+	// initializer alone may run as late as the field's first read
+	static AppCulture() { }
+
 	/// <summary>Sets the culture, or goes back to the system's with null, and remembers it.</summary>
 	public static void Set(CultureInfo? culture)
 	{

@@ -79,7 +79,8 @@ internal static class PlotsSnapshot
 						?.RestoreCreation((ushort)epoch.AsInt32(), simulator.AsInt32(), creation.AsByteArray()));
 
 			if (TryGet(plot, dict, "assetStates", Variant.Type.PackedInt32Array, out var assetStates))
-				Try(plot, "asset states",
+				Try(
+					plot, "asset states",
 					() => GPlotManager.GetHandleOrNull(plot.Id)?.RestoreAssetStates(assetStates.AsInt32Array()));
 		}
 

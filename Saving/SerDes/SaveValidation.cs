@@ -60,7 +60,7 @@ internal static class SaveValidation
 		}
 	}
 
-	public static bool IsValid(CoreVariant value) =>
+	private static bool IsValid(CoreVariant value) =>
 		value.Type switch
 		{
 			CoreVariantType.Double => double.IsFinite((double)value),

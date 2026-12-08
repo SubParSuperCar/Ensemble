@@ -23,17 +23,19 @@ public static class Globals
 	private const string MainLifetime = "It is main.tscn's root script, so it exists while main.tscn is in the tree.";
 
 	private const string AutoloadLifetime =
-		"It is an autoload, so it exists from when autoloads load (see Main.AutoloadsReady) until shutdown, " +
-		"unless it failed to load (see the log).";
+		"It is an autoload, so it exists from when autoloads load " +
+		$"(see {nameof(Main)}.{nameof(Main.AutoloadsReady)}) until shutdown, unless it failed to load (see the log).";
 
 	private const string ClientAutoloadLifetime =
 		"It is a client-only autoload, so it never exists on headless servers; otherwise, it exists from when " +
-		"autoloads load (see Main.AutoloadsReady) until shutdown, unless it failed to load (see the log).";
+		$"autoloads load (see {nameof(Main)}.{nameof(Main.AutoloadsReady)}) until shutdown, unless it failed to load " +
+		"(see the log).";
 
 	private const string WorldLifetime =
-		"It belongs to the world scene, which only exists during an active session (see SessionManager.IsActive).";
+		"It belongs to the world scene, which only exists during an active session " +
+		$"(see {nameof(SessionManager)}.{nameof(SessionManager.IsActive)}).";
 
-	private const string CoreLifetime = "GdCore creates it when it initializes, right after it loads.";
+	private const string CoreLifetime = $"{nameof(GdCore)} creates it when it initializes, right after it loads.";
 
 	/// <inheritdoc cref="Main" />
 	public static Main GMain => Main.Instance ?? throw Unavailable(nameof(Main), MainLifetime);

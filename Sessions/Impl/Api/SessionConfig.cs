@@ -19,6 +19,9 @@ public sealed record HostConfig(
 	TimeSpan? DisconnectTimeout = null,
 	TimeSpan? IdleTimeout = null) : ISessionConfig
 {
+	// ENet's, as its peer IDs are 12 bits
+	public const int MaxClientLimit = 4095;
+
 	public static readonly TimeSpan MinDisconnectTimeout = TimeSpan.FromSeconds(5);
 	public static readonly TimeSpan MaxDisconnectTimeout = TimeSpan.FromMinutes(5);
 	public static readonly TimeSpan MinIdleTimeout = TimeSpan.FromMinutes(1);

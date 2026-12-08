@@ -32,6 +32,9 @@ public sealed record SaveOptions
 	// to this many instances
 	private const int MaxStrongCompressionCount = 4096;
 
+	private const int StrongCompressionLevel = 19;
+	private const int QuickCompressionLevel = 9;
+
 	public static SaveOptions Default { get; } = new();
 
 	public CompressionType Compression { get; init; } = CompressionType.None;
@@ -52,7 +55,8 @@ public sealed record SaveOptions
 		new()
 		{
 			Compression = CompressionType.Zstandard,
-			CompressionLevel = instanceCount <= MaxStrongCompressionCount ? 19 : 9,
+			CompressionLevel =
+				instanceCount <= MaxStrongCompressionCount ? StrongCompressionLevel : QuickCompressionLevel,
 			UseChecksum = true
 		};
 }

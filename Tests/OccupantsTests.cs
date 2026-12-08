@@ -43,9 +43,7 @@ public sealed class OccupantsTests
 			core.Plots.SetPlot(ids[0], null, true);
 		}
 
-		Assert.Equal(
-			origin.Plots.All[0].Occupants.Owner?.Player.Id,
-			restored.Plots.All[0].Occupants.Owner?.Player.Id);
+		Assert.Equal(origin.Plots.All[0].Occupants.Owner?.Player.Id, restored.Plots.All[0].Occupants.Owner?.Player.Id);
 	}
 
 	[Fact]

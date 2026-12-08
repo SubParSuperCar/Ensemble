@@ -66,7 +66,7 @@ internal static class SaveCodec
 			return (format, SaveFile.GetSerializer(format).Deserialize(payload));
 		});
 
-	private static T ReportTruncation<T>(Func<T> read)
+	public static T ReportTruncation<T>(Func<T> read)
 	{
 		try
 		{

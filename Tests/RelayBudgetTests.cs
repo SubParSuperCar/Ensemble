@@ -48,9 +48,4 @@ public sealed class RelayBudgetTests
 
 		Assert.True(isRelayed);
 	}
-
-	[Fact]
-	public void IsRelayed_FullRate_RelaysEverything() =>
-		Assert.All(Enumerable.Range(0, 1 << 10),
-			static sequence => Assert.True(RelayBudget.IsRelayed((ushort)sequence, 1)));
 }

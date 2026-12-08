@@ -300,7 +300,8 @@ public static partial class LuaExecutor
 					NameKey when text is not null => options with { Name = text },
 					PortKey when number is > 0 and <= ushort.MaxValue => options with { Port = number },
 					PasswordKey when text is { Length: > 0 } => options with { Password = text },
-					MaxClientsKey when number is > 0 => options with { MaxClients = number },
+					MaxClientsKey when number is > 0 and <= HostConfig.MaxClientLimit =>
+						options with { MaxClients = number },
 					UpnpKey when flag is not null => options with { IsUpnpEnabled = flag },
 					ProfanityFilterKey when flag is not null => options with { IsProfanityFilterEnabled = flag },
 					DisconnectTimeoutKey when IsWithin(seconds, HostConfig.MinDisconnectTimeout,

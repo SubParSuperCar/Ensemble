@@ -30,9 +30,9 @@ public partial class PlotManager
 
 		_sinceRelayBudget = 0;
 
-		foreach (var peer in GSessionManager.Peers.Values)
-			if (peer.Id != GSessionManager.LocalPeerId && GPlayerManager.GetHandleOrNull(peer.PlayerId) is { } player)
-				ShareRelayBudget(peer.Id, player.Body.GlobalPosition);
+		foreach (var (peerId, peer) in GSessionManager.Peers)
+			if (GSessionManager.IsPeerSynced(peerId) && GPlayerManager.GetHandleOrNull(peer.PlayerId) is { } player)
+				ShareRelayBudget(peerId, player.Body.GlobalPosition);
 	}
 
 	private void ShareRelayBudget(int peerId, Vector3 position)

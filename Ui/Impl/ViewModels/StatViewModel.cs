@@ -17,8 +17,8 @@ public sealed partial class StatViewModel : ViewModelBase
 	private const double RefreshInterval = 1 / 3d;
 	private const double SampleWindow = 1d;
 
-	private const double MpsToMph = 2.236936292d;
-	private const double MpsToKph = 3.6d;
+	private const double MpsToMph = 2.236936292;
+	private const double MpsToKph = 3.6;
 
 #if !DEBUG
 	private readonly Process _process = Process.GetCurrentProcess();
@@ -57,6 +57,7 @@ public sealed partial class StatViewModel : ViewModelBase
 			_uiFrameTimes.Dequeue();
 
 		_sinceRefresh += delta;
+
 		if (_sinceRefresh < RefreshInterval)
 			return;
 

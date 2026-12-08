@@ -21,8 +21,6 @@ namespace EnsembleRoot.Sessions.Transports;
 public sealed class EnetSession(SceneMultiplayer multiplayer, ISessionConfig config, string version)
 	: ISession, IPortMappingSession
 {
-	// ENet's own, as its peer IDs are 12 bits
-	private const int MaxClientLimit = 4095;
 	private const int CloseTimeoutMs = 500;
 	private const int CloseServiceTimeoutMs = 10;
 
@@ -138,7 +136,7 @@ public sealed class EnetSession(SceneMultiplayer multiplayer, ISessionConfig con
 		var peer = new ENetMultiplayerPeer();
 		var result = config switch
 		{
-			HostConfig host => peer.CreateServer(host.Port, host.MaxClientCount ?? MaxClientLimit),
+			HostConfig host => peer.CreateServer(host.Port, host.MaxClientCount ?? HostConfig.MaxClientLimit),
 			JoinConfig join => peer.CreateClient(address, join.Port),
 			_ => Error.InvalidParameter
 		};

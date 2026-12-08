@@ -91,7 +91,7 @@ public static class ProfanityFilter
 			}
 			catch (Exception exception)
 			{
-				Log.Error(exception, "Failed to load the profanity list");
+				LogLoadFailure(exception);
 			}
 		});
 
@@ -110,10 +110,7 @@ public static class ProfanityFilter
 		}
 		catch (Exception exception)
 		{
-			// The lazy list caches its load failure, so it would otherwise log on every call
-			if (Interlocked.Exchange(ref _hasLoggedLoadFailure, 1) is 0)
-				Log.Error(exception, "Failed to load the profanity list");
-
+			LogLoadFailure(exception);
 			return Failed;
 		}
 
@@ -151,6 +148,13 @@ public static class ProfanityFilter
 		}
 
 		return Array.Exists(censored, char.IsLetterOrDigit) ? new string(censored) : Redacted;
+	}
+
+	// The lazy list caches its load failure, so it would otherwise log on every call
+	private static void LogLoadFailure(Exception exception)
+	{
+		if (Interlocked.Exchange(ref _hasLoggedLoadFailure, 1) is 0)
+			Log.Error(exception, "Failed to load the profanity list");
 	}
 
 	private static IEnumerable<(int Start, int End)> FindProfanity(Entry[] entries, string text)

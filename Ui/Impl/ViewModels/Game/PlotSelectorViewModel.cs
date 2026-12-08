@@ -81,7 +81,8 @@ public sealed partial class PlotSelectorViewModel : ViewModelBase, IWidget
 	{
 		var message = string.Create(
 			CultureInfo.InvariantCulture,
-			$"You're the last one on plot {plot.Id}, with {plot.Instances.Count} asset(s).\n\nKeep them? No clears it.");
+			$"You're the last one on plot {plot.Id}, with {plot.Instances.Count} asset(s).\n\n" +
+			$"Keep them? No clears it.");
 
 		try
 		{

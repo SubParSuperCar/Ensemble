@@ -305,7 +305,7 @@ public sealed partial class KeyPropertyItem(PropertyKey key, Action<KeyPropertyI
 
 	[ObservableProperty]
 	[NotifyPropertyChangedFor(nameof(Text))]
-	public partial bool IsListening { get; set; }
+	internal partial bool IsListening { get; set; }
 
 	public string Text =>
 		IsListening ? "Press a Key\u2026" :

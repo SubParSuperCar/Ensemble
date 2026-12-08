@@ -9,8 +9,7 @@ namespace EnsembleRoot.BuildAssets.Advanced;
 ///     A spring between two plates, the top a piece of its own, whose stiffness, damping, rest length, and shortest and
 ///     longest lengths come from the instance's properties, clamped so the plates stay apart and within reach. Lengths
 ///     are end to end, in grid units; a shortest length of 0 leaves only the plates' gap, and a longest of 0 only the
-///     reach. While live, the coil between the
-///     plates stretches with them.
+///     reach. While live, the coil between the plates stretches with them.
 /// </summary>
 public partial class Suspension : AssetHandle
 {

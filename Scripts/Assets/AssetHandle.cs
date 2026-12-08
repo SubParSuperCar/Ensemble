@@ -29,7 +29,7 @@ public partial class AssetHandle : StaticBody3D
 
 	[Export] public StringName AssetName { get; set; } = null!;
 
-	// Shown when hovering over the asset in the selector; test assets may go without
+	// Test assets may go without
 	[Export] public StringName? Description { get; set; }
 
 	[Export] public Godot.Collections.Dictionary<StringName, Variant> Properties { get; set; } = [];
@@ -69,6 +69,23 @@ public partial class AssetHandle : StaticBody3D
 	public IReadOnlyList<AssetPiece> Pieces { get; private set; } = [];
 
 	public int PieceCount => Pieces.Count + 1;
+
+	/// <summary>Whether it's live and no piece's assembly was killed, as one that fell off the world is.</summary>
+	internal bool IsIntact
+	{
+		get
+		{
+			if (Assembly is not { IsKilled: false })
+				return false;
+
+			// Indexed, as this runs every tick and enumerating the interface would allocate
+			for (var i = 0; i < Pieces.Count; i++)
+				if (Pieces[i].Assembly is { IsKilled: true })
+					return false;
+
+			return true;
+		}
+	}
 
 	/// <summary>The asset's joints, each with the pieces it links, or null where a node is neither.</summary>
 	public IReadOnlyList<(Joint3D Joint, int? PieceA, int? PieceB)> Joints { get; private set; } = [];

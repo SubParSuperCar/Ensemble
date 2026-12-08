@@ -26,9 +26,8 @@ public static partial class LuaExecutor
 			"Session: {Mode} (Version={Version}, Port={Port}, HasPassword={HasPassword}, IsDedicated={IsDedicated}, " +
 			"PortMapping={PortMapping}, IsProfanityFilterEnabled={IsProfanityFilterEnabled}, " +
 			"IsProfanityFilterPreferred={IsProfanityFilterPreferred})\n{Peers}",
-			manager.Mode, GameVersion, manager.Port, manager.HasPassword, manager.IsDedicated,
-			manager.PortMappingState, GProfanityFilterManager.IsEnabled, ProfanityFilterManager.IsPreferred,
-			string.Join('\n', peers));
+			manager.Mode, GameVersion, manager.Port, manager.HasPassword, manager.IsDedicated, manager.PortMappingState,
+			GProfanityFilterManager.IsEnabled, ProfanityFilterManager.IsPreferred, string.Join('\n', peers));
 
 		return context.ReturnNothing();
 	}

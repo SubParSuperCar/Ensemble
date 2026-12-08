@@ -823,14 +823,15 @@ enum {PHYSICS_PROCESS, PROCESS, MANUAL}
 
 
 func _check_cloud_processing() -> void:
-	var enable: bool = (cirrus_visible or cumulus_visible) and wind_speed != 0.0
+	# Ensemble: clouds hold still in the editor, where moving them rewrites the scene's sky material every frame
+	var enable: bool = (cirrus_visible or cumulus_visible) and wind_speed != 0.0 and not Engine.is_editor_hint()
 	_cloud_velocity = _cloud_direction * _cloud_speed
 	match process_method:
 		PHYSICS_PROCESS:
 			set_physics_process(enable)
-			set_process(! enable)
+			set_process(false)
 		PROCESS:
-			set_physics_process(! enable)
+			set_physics_process(false)
 			set_process(enable)
 		MANUAL, _:
 			set_physics_process(false)

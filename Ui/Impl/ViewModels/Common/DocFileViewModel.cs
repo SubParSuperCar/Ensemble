@@ -1,6 +1,7 @@
 using System.Collections.Frozen;
 using System.Diagnostics;
 using System.Globalization;
+using System.Text.RegularExpressions;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EnsembleRoot.Common.Networking;
@@ -54,6 +55,9 @@ public sealed partial class DocFileViewModel : ViewModelBase
 		new("LICENSE-CODE.txt", ".github/LICENSE-CODE.txt")
 	];
 
+	[GeneratedRegex(@"^<br\b[^>]*>$", RegexOptions.IgnoreCase, RegexMatchTimeoutMs)]
+	private static partial Regex BreakTagRegex { get; }
+
 	[ObservableProperty] public partial DocFile SelectedFile { get; set; }
 	[ObservableProperty] public partial MarkdownDocumentUpdate? Document { get; private set; }
 
@@ -81,7 +85,10 @@ public sealed partial class DocFileViewModel : ViewModelBase
 			var (markdown, source) = await ReadAsync(file, token).ConfigureAwait(false);
 
 			var (document, linkTargetsByImageUrl, headingAnchors) = await Task
-				.Run(() => ResolveUrls(Markdown.Parse(markdown, MarkdownUpdateProducer.DefaultPipeline), file), token)
+				.Run(
+					() => ResolveUrls(
+						BreakLinesLikeGitHub(Markdown.Parse(markdown, MarkdownUpdateProducer.DefaultPipeline)), file),
+					token)
 				.ConfigureAwait(false);
 
 			await Dispatcher.UIThread.InvokeAsync(() =>
@@ -190,6 +197,26 @@ public sealed partial class DocFileViewModel : ViewModelBase
 		}
 
 		return anchors;
+	}
+
+	// LiveMarkdown breaks the line at every newline and drops inline HTML, where GitHub joins a paragraph's lines with
+	// spaces and breaks only at hard breaks and <br> tags
+	private static MarkdownDocument BreakLinesLikeGitHub(MarkdownDocument document)
+	{
+		var breakTags = document.Descendants<HtmlInline>().Where(static tag => BreakTagRegex.IsMatch(tag.Tag)).ToList();
+
+		foreach (var breakTag in breakTags)
+			breakTag.ReplaceBy(new LineBreakInline { IsHard = true });
+
+		var softBreaks = document.Descendants<LineBreakInline>().Where(static inline => !inline.IsHard).ToList();
+
+		foreach (var lineBreak in softBreaks)
+			if (lineBreak.PreviousSibling is LineBreakInline)
+				lineBreak.Remove();
+			else
+				lineBreak.ReplaceBy(new LiteralInline(" "));
+
+		return document;
 	}
 
 	/// <summary>

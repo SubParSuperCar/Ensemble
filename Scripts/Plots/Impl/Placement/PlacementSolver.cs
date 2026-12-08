@@ -27,19 +27,27 @@ namespace EnsembleRoot.Scripts.Plots.Placement;
 ///             whole cells snap as exactly whole, centering their slack. Along the surface, a box thinner than half a
 ///             cell can also center in a cell, so a plate stands at either side or the middle.
 ///         </item>
+///         <item>
+///             Fit: the nearest combination of those choices that leaves the box free wins. An axis keeps where
+///             Resolve left it, flush with what it touches, only when none of its choices is free, so a box fills a
+///             gap off the grid rather than being pushed out of it.
+///         </item>
 ///         <item>Raise: the box is lifted onto the plot floor if below it.</item>
 ///         <item>
 ///             Origin (the caller): <see cref="SnapToLattice" /> rounds the asset's origin, worked back from the box,
 ///             onto the half-cell lattice when within <see cref="LatticeTolerance" /> of it.
 ///         </item>
 ///     </list>
-///     Snapping can land the box in another obstacle, so the steps repeat; a box still overlapping is left for
-///     validation to reject. The result depends only on the hit, the box, the plot's boxes, and the cell size.
+///     With nothing free, the steps repeat from the nearest choice; a box still overlapping is left for validation
+///     to reject. The result depends only on the hit, the box, the plot's boxes, and the cell size.
 /// </remarks>
 public sealed class PlacementSolver
 {
 	private const int MaxSettlePasses = 3;
 	private const int MaxResolvePasses = 3;
+
+	// Two aligned edges, a middle, and the unsnapped position
+	private const int MaxAxisChoices = 4;
 
 	// Of a cell (about 16 mm at the plot's): past both faces' insets plus a round collider's tessellation (the
 	// hemisphere's hull falls about 4 mm short), well short of the finest real fraction a span uses (the suspension's
@@ -51,6 +59,7 @@ public sealed class PlacementSolver
 	private const float LatticeTolerance = 2 * MaxColliderInset;
 
 	private readonly List<Obb> _candidates = [];
+	private readonly List<(int Unsnapped, float Distance, int Order, Vector3 Center)> _fits = [];
 
 	/// <summary>
 	///     Slides a box along the normal until it just touches the hit point's tangent plane, so an asset whose origin
@@ -72,11 +81,8 @@ public sealed class PlacementSolver
 		for (var pass = 0; pass < MaxSettlePasses; pass++)
 		{
 			var resolved = Resolve(box, obstacles, normal, surface);
-			resolved = Snap(resolved, cellSize, normal, resolved.Center - box.Center);
 
-			box = RaiseTo(resolved, floor);
-
-			if (!obstacles.Overlaps(box))
+			if (Fit(resolved, obstacles, floor, normal, cellSize, resolved.Center - box.Center, out box))
 				break;
 		}
 
@@ -137,36 +143,95 @@ public sealed class PlacementSolver
 		return box;
 	}
 
-	// Aligns whichever edge keeps the box nearest on every axis, never rounding into the surface or back against a push
-	private static Obb Snap(Obb box, float? cellSize, Vector3 normal, Vector3 push)
+	/// <summary>
+	///     Raises the nearest free combination of each axis's snapping choices onto the floor, or, with none free, the
+	///     nearest one; false in that case. Each axis's last choice is its unsnapped position.
+	/// </summary>
+	private bool Fit(
+		Obb box, ObbGrid obstacles, float floor, Vector3 normal, float? cellSize, Vector3 push, out Obb fit)
 	{
 		if (cellSize is not { } size)
-			return box;
-
-		var center = box.Center;
-		var envelope = box.Envelope;
-
-		for (var axis = 0; axis < 3; axis++)
 		{
-			var direction = MathF.Sign(Mathf.IsZeroApprox(push[axis]) ? normal[axis] : push[axis]);
-			var extent = GetSnapExtent(envelope[axis], size);
-			var tolerance = Epsilon + MathF.Abs(extent - envelope[axis]);
-			var low = SnapEdge(center[axis] - extent, size, direction, tolerance) + extent;
-			var high = SnapEdge(center[axis] + extent, size, direction, tolerance) - extent;
-			var nearest = MathF.Abs(low - center[axis]) <= MathF.Abs(high - center[axis]) ? low : high;
-
-			if (normal[axis] is 0 && 4 * extent < size)
-			{
-				var middle = SnapEdge(center[axis] - size / 2, size, direction, tolerance) + size / 2;
-
-				if (MathF.Abs(middle - center[axis]) < MathF.Abs(nearest - center[axis]))
-					nearest = middle;
-			}
-
-			center[axis] = nearest;
+			fit = RaiseTo(box, floor);
+			return !obstacles.Overlaps(fit);
 		}
 
-		return box.At(center);
+		Span<float> xs = stackalloc float[MaxAxisChoices];
+		Span<float> ys = stackalloc float[MaxAxisChoices];
+		Span<float> zs = stackalloc float[MaxAxisChoices];
+
+		xs = xs[..GetAxisChoices(box, size, normal, push, 0, xs)];
+		ys = ys[..GetAxisChoices(box, size, normal, push, 1, ys)];
+		zs = zs[..GetAxisChoices(box, size, normal, push, 2, zs)];
+
+		var (lastX, lastY, lastZ) = (xs.Length - 1, ys.Length - 1, zs.Length - 1);
+		_fits.Clear();
+
+		for (var i = 0; i < xs.Length; i++)
+			for (var j = 0; j < ys.Length; j++)
+				for (var k = 0; k < zs.Length; k++)
+				{
+					var center = new Vector3(xs[i], ys[j], zs[k]);
+					var unsnapped = (i == lastX ? 1 : 0) + (j == lastY ? 1 : 0) + (k == lastZ ? 1 : 0);
+
+					_fits.Add((unsnapped, (center - box.Center).LengthSquared(), _fits.Count, center));
+				}
+
+		_fits.Sort(static (a, b) => (a.Unsnapped, a.Distance, a.Order).CompareTo((b.Unsnapped, b.Distance, b.Order)));
+
+		foreach (var (_, _, _, center) in _fits)
+		{
+			var candidate = RaiseTo(box.At(center), floor);
+
+			if (obstacles.Overlaps(candidate))
+				continue;
+
+			fit = candidate;
+			return true;
+		}
+
+		fit = RaiseTo(box.At(_fits[0].Center), floor);
+		return false;
+	}
+
+	/// <summary>
+	///     Gets the positions an axis may snap to, nearest first: whichever edge aligns, never rounding into the
+	///     surface or back against a push, then the axis's unsnapped position.
+	/// </summary>
+	private static int GetAxisChoices(Obb box, float size, Vector3 normal, Vector3 push, int axis, Span<float> choices)
+	{
+		var center = box.Center[axis];
+		var envelope = box.Envelope[axis];
+		var direction = MathF.Sign(Mathf.IsZeroApprox(push[axis]) ? normal[axis] : push[axis]);
+		var extent = GetSnapExtent(envelope, size);
+		var tolerance = Epsilon + MathF.Abs(extent - envelope);
+
+		var count = AddChoice(choices, 0, center, SnapEdge(center - extent, size, direction, tolerance) + extent);
+		count = AddChoice(choices, count, center, SnapEdge(center + extent, size, direction, tolerance) - extent);
+
+		if (normal[axis] is 0 && 4 * extent < size)
+		{
+			var middle = SnapEdge(center - size / 2, size, direction, tolerance) + size / 2;
+			count = AddChoice(choices, count, center, middle);
+		}
+
+		choices[count] = center;
+		return count + 1;
+	}
+
+	// Inserts by distance from the center, after any choice as near, so ties keep their order of preference
+	private static int AddChoice(Span<float> choices, int count, float center, float choice)
+	{
+		if (choices[..count].Contains(choice))
+			return count;
+
+		var index = count;
+
+		for (; index > 0 && MathF.Abs(choices[index - 1] - center) > MathF.Abs(choice - center); index--)
+			choices[index] = choices[index - 1];
+
+		choices[index] = choice;
+		return count + 1;
 	}
 
 	private static bool IsInFront(Obb obstacle, Vector3 normal, float surface) =>

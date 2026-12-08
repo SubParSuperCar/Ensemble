@@ -109,9 +109,9 @@ public partial class WorldHandle : Node3D
 			rowDepth = MathF.Max(rowDepth, size.Z);
 		}
 
-		GPlayers.Add(string.Empty, "Foo - Larpje139 (Test)");
-		GPlayers.Add(string.Empty, "Bar - Diet Dr. Thunder Enjoyer (Test)");
-		GPlayers.Add(string.Empty, "Baz - Dr. Jr. (Test)");
+		GPlayers.Add(Guid.Empty.ToString(), "Test Client A (Foo)");
+		GPlayers.Add(Guid.AllBitsSet.ToString(), "Test Client B (Bar)");
+		GPlayers.Add(string.Empty, "Test Client C (Baz)");
 	}
 #endif
 }

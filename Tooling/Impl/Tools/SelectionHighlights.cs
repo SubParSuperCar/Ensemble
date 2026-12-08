@@ -10,7 +10,6 @@ namespace EnsembleRoot.Tooling.Tools;
 public partial class SelectionHighlights : Node
 {
 	private readonly SolidHighlight _hoverHighlight = new() { Name = "Hover Highlight", Visible = false };
-
 	private readonly Dictionary<int, SolidHighlight> _selectionHighlights = [];
 
 	private Func<int, bool>? _canHover;

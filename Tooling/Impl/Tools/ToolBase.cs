@@ -11,7 +11,7 @@ public abstract partial class ToolBase : Node
 
 	public abstract Color ThemeColor { get; }
 
-	protected virtual bool UsesSelection => false;
+	internal virtual bool UsesSelection => false;
 
 	/// <summary>Whether the marquee works while the tool is enabled; a tool that selects selects with it.</summary>
 	public virtual bool UsesMarquee => UsesSelection;
@@ -39,6 +39,19 @@ public abstract partial class ToolBase : Node
 
 	// A marquee press released without a drag
 	internal virtual void OnMarqueeClicked() { }
+
+	internal void SelectAll()
+	{
+		if (LocalPlot is not { } plot)
+			return;
+
+		Selector.Set(
+			plot.Instances.Source.All
+				.Where(instance => CanTarget(instance.Asset.Id))
+				.Select(static instance => instance.Id));
+
+		Log.Verbose("Selected all {Count} instance(s)", Selector.InstanceIds.Count);
+	}
 
 	internal void SetEnabled(bool isEnabled)
 	{

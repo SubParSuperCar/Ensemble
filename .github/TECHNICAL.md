@@ -497,7 +497,8 @@ graph LR
 - `MultiSelector` holds a selection shared across tools: `Shift`-clicking toggles an instance, clicking a selected
   instance acts on the whole selection, and clicking anything else clears it. `MarqueeSelector` boxes instances by
   `Ctrl`-dragging (Baja Builders parity) for the active tool: the selecting tools select them, and the PaintTool paints
-  them. Each tool hovers and boxes only the assets it targets (`ToolBase.CanTarget`).
+  them; `Ctrl+A` selects all of the plot's instances the active selecting tool targets. Each tool hovers and boxes only
+  the assets it targets (`ToolBase.CanTarget`).
 - `PropertyTool` edits the selection's properties, except the engine's underscore-prefixed ones unless the editor's Show
   Internal option is on, and targets only assets with a property it shows. Instances sharing a property (by name and
   type) show one value, or a neutral one where they differ; `Ctrl+C` / `Ctrl+V` copy the agreed values and paste them

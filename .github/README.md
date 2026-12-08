@@ -253,6 +253,7 @@ with `set_profanity_filter_level`.
 | Place, delete, select, or paint       | Left mouse (drag to paint several)                         |
 | Toggle selection (delete / edit tool) | `Shift` + left mouse                                       |
 | Box-select (delete / edit tool)       | `Ctrl` + drag (`Shift` toggles, `Esc` cancels)             |
+| Select all (delete / edit tool)       | `Ctrl+A`                                                   |
 | Box-paint (paint tool)                | `Ctrl` + drag (`Esc` cancels)                              |
 | Eyedropper on / off (paint tool)      | Tap `Ctrl`, then left mouse to pick up paint (`Esc` stops) |
 | Copy / paste properties (edit tool)   | `C` or `Ctrl+C` / `V` or `Ctrl+V`                          |

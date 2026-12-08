@@ -18,6 +18,7 @@ public partial class ToolManager : Node, IAutoload
 {
 	private static readonly StringName UndoAction = "tool_history_undo";
 	private static readonly StringName RedoAction = "tool_history_redo";
+	private static readonly StringName SelectAllAction = "tool_selection_all";
 
 	private readonly List<ToolBase> _enabledTools = [];
 	private readonly List<ToolBase> _spawnDisabledTools = [];
@@ -102,6 +103,8 @@ public partial class ToolManager : Node, IAutoload
 			HandleHistory(UndoRedo.Undo);
 		else if (@event.IsActionPressed(RedoAction))
 			HandleHistory(UndoRedo.Redo);
+		else if (@event.IsActionPressed(SelectAllAction))
+			_enabledTools.LastOrDefault(static tool => tool.UsesSelection)?.SelectAll();
 	}
 
 	private TTool Get<TTool>() where TTool : ToolBase, new() =>

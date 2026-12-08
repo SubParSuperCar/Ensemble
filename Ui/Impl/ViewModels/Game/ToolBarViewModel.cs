@@ -117,7 +117,7 @@ public sealed partial class ToolBarViewModel : ViewModelBase
 
 			case DestructTool:
 				IsDestructToolEnabled = isEnabled;
-				UpdatePlotButtons();
+				UpdateToolActions();
 				break;
 
 			case PropertyTool:
@@ -126,7 +126,7 @@ public sealed partial class ToolBarViewModel : ViewModelBase
 
 			case PaintTool:
 				IsPaintToolEnabled = isEnabled;
-				UpdatePlotButtons();
+				UpdateToolActions();
 				break;
 		}
 	}
@@ -143,11 +143,11 @@ public sealed partial class ToolBarViewModel : ViewModelBase
 	private void OnLocalPlotChanged(GdPlot? plot)
 	{
 		SetInstances(plot?.Instances);
-		UpdatePlotButtons();
+		UpdateToolActions();
 	}
 
-	private void OnPlotStateChanged(bool? _) => UpdatePlotButtons();
-	private void OnInstanceCountChanged(GdInstance _) => UpdatePlotButtons();
+	private void OnPlotStateChanged(bool? _) => UpdateToolActions();
+	private void OnInstanceCountChanged(GdInstance _) => UpdateToolActions();
 
 	private void SetInstances(GdInstances? instances)
 	{
@@ -169,7 +169,7 @@ public sealed partial class ToolBarViewModel : ViewModelBase
 		instances.Removed += OnInstanceCountChanged;
 	}
 
-	private void UpdatePlotButtons()
+	private void UpdateToolActions()
 	{
 		var isEditable = IsLocalPlotSpawned is false;
 		var hasInstances = _instances is { Count: > 0 };

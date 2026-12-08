@@ -1,0 +1,74 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:EnsembleRoot.Ui.ViewModels"
+    xmlns:c="using:EnsembleRoot.Ui.Controls"
+    x:Class="EnsembleRoot.Ui.Views.ToolActionsView"
+    x:DataType="vm:ToolBarViewModel"
+    FontSize="20" FontWeight="ExtraLight">
+
+    <UserControl.Styles>
+        <Style Selector="Button">
+            <Setter Property="LetterSpacing" Value="-1" />
+        </Style>
+    </UserControl.Styles>
+
+    <!-- Columns shared with the ToolBar's, so each button stands over its tool, which widens to match -->
+    <Grid ColumnSpacing="4">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" SharedSizeGroup="Place" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="Delete" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="Edit" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="Paint" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="Move" />
+            <!-- <ColumnDefinition Width="Auto" SharedSizeGroup="Inspect" /> -->
+            <ColumnDefinition Width="Auto" SharedSizeGroup="History" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="Options" />
+        </Grid.ColumnDefinitions>
+
+        <c:ToggledContentControl
+            Grid.Column="1"
+            IsShown="{Binding IsClearAllVisible}"
+            PageTransition="{StaticResource RiseTransition}">
+
+            <c:ToggledContentControl.ContentTemplate>
+                <DataTemplate x:DataType="vm:ToolBarViewModel">
+                    <Border
+                        BorderBrush="{StaticResource DangerBrush}"
+                        BorderThickness="{StaticResource BorderThickness}">
+
+                        <Button
+                            Content="Clear All (2x)"
+                            DoubleTapped="OnClearAllDoubleTapped"
+                            ToolTip.Tip="Removes every asset from your plot. (Double-click)&#x0a;Undo (Ctrl+Z) brings them back."
+                            HorizontalContentAlignment="Center"
+                            IsEnabled="{Binding IsClearAllEnabled}" />
+                    </Border>
+                </DataTemplate>
+            </c:ToggledContentControl.ContentTemplate>
+        </c:ToggledContentControl>
+
+        <c:ToggledContentControl
+            Grid.Column="3"
+            IsShown="{Binding IsPaintAllVisible}"
+            PageTransition="{StaticResource RiseTransition}">
+
+            <c:ToggledContentControl.ContentTemplate>
+                <DataTemplate x:DataType="vm:ToolBarViewModel">
+                    <Border
+                        BorderBrush="{x:Static vm:ToolBarViewModel.PaintBrush}"
+                        BorderThickness="{StaticResource BorderThickness}">
+
+                        <Button
+                            Content="Paint All"
+                            Command="{Binding PaintAllCommand}"
+                            ToolTip.Tip="Paints every paintable asset on your plot with the brush."
+                            HorizontalContentAlignment="Center"
+                            IsEnabled="{Binding IsPaintAllEnabled}" />
+                    </Border>
+                </DataTemplate>
+            </c:ToggledContentControl.ContentTemplate>
+        </c:ToggledContentControl>
+    </Grid>
+
+</UserControl>

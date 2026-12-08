@@ -4,9 +4,9 @@ using EnsembleRoot.Ui.ViewModels;
 
 namespace EnsembleRoot.Ui.Views;
 
-public sealed partial class PlotButtonsView : UserControl
+public sealed partial class ToolActionsView : UserControl
 {
-	public PlotButtonsView()
+	public ToolActionsView()
 	{
 		InitializeComponent();
 	}

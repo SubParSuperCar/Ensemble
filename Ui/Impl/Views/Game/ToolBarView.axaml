@@ -45,7 +45,7 @@
                     ToolTip.Tip="Toggles the placement (construct/ctor) tool. (Bound to 1 / One)">
 
                     <TextBlock>
-                        <Run Text="Place" /><Run Classes="shortcut" Text="1" />
+                        <Run Text="Place" /><Run Classes="shortcut" Text=" 1" />
                     </TextBlock>
                 </ToggleButton>
             </Border>
@@ -61,7 +61,7 @@
                     ToolTip.Tip="Toggles the deletion (destruct) tool. (Bound to 2 / Two)&#x0a;&#x0a;Click an asset to delete it, or Shift-click to (de)select it.&#x0a;Ctrl-drag to box-select (hold Shift to toggle instead); Esc cancels.&#x0a;Ctrl+A selects everything the tool works on.&#x0a;Click a selected asset to delete the whole selection.">
 
                     <TextBlock>
-                        <Run Text="Delete" /><Run Classes="shortcut" Text="2" />
+                        <Run Text="Delete" /><Run Classes="shortcut" Text=" 2" />
                     </TextBlock>
                 </ToggleButton>
             </Border>
@@ -77,7 +77,7 @@
                     ToolTip.Tip="Toggles the editing (property) tool. (Bound to 3 / Three)&#x0a;&#x0a;Click an asset to select it, or Shift-click to (de)select it.&#x0a;Ctrl-drag to box-select (hold Shift to toggle instead); Esc cancels.&#x0a;Ctrl+A selects everything the tool works on.&#x0a;C or Ctrl+C copies the selection's shared properties;&#x0a;V or Ctrl+V pastes them onto the selection.">
 
                     <TextBlock>
-                        <Run Text="Edit" /><Run Classes="shortcut" Text="3" />
+                        <Run Text="Edit" /><Run Classes="shortcut" Text=" 3" />
                     </TextBlock>
                 </ToggleButton>
             </Border>
@@ -93,7 +93,7 @@
                     ToolTip.Tip="Toggles the painting (paint) tool. (Bound to 4 / Four)&#x0a;&#x0a;Click an asset to paint it, or drag across assets to paint each one.&#x0a;Ctrl-drag to paint a box, or tap Ctrl for the eyedropper to pick up an asset's paint; Esc cancels.">
 
                     <TextBlock>
-                        <Run Text="Paint" /><Run Classes="shortcut" Text="4" />
+                        <Run Text="Paint" /><Run Classes="shortcut" Text=" 4" />
                     </TextBlock>
                 </ToggleButton>
             </Border>
@@ -104,7 +104,7 @@
                     IsEnabled="False">
 
                     <TextBlock>
-                        <Run Text="Move" /><Run Classes="shortcut" Text="5" />
+                        <Run Text="Move" /><Run Classes="shortcut" Text=" 5" />
                     </TextBlock>
                 </ToggleButton>
             </Border>

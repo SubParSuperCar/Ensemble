@@ -26,8 +26,8 @@
 
             <v:WidgetDesktopView Grid.Row="2" DataContext="{Binding Widgets}" />
 
-            <!-- Over the widgets, so showing a button moves none of them -->
-            <v:PlotButtonsView
+            <!-- Over the widgets, so showing an action moves none of them -->
+            <v:ToolActionsView
                 Grid.Row="2"
                 DataContext="{Binding ToolBar}"
                 HorizontalAlignment="Center" VerticalAlignment="Bottom" />

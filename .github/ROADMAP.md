@@ -280,7 +280,7 @@ Avalonia + Estragonia. MVVM, NavigatorService, ViewLocatorService in place.
 - [ ] (S) Clear before loading - when the Saves UI loads a creation, an option to clear the plot first (and maybe
   save what was there), as loading today adds to whatever is placed
 - [x] (S) Plot-wide buttons without the shift - Clear All and Paint All rise over the widget desktop like the ToolBar,
-  from an overlay sharing its column widths, so showing one moves no widget and doesn't widen the ToolBar
+  from an overlay sharing its column widths, so showing one moves no widget
 - [ ] (S) Frosted widgets - a translucent, blurred backdrop for widgets, if it reads better over the world. Avalonia's
   acrylic needs a transparent native window, which Estragonia's isn't, so the blur would be Godot's: a backdrop
   shader sampling the 3D frame under each widget, at a GPU cost to measure first

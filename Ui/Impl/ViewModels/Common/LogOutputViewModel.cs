@@ -47,6 +47,7 @@ public sealed partial class LogOutputViewModel : ViewModelBase, IWidget
 
 	[ObservableProperty] public partial LogEventLevel MinimumLevel { get; set; } = LogEventLevel.Debug;
 	[ObservableProperty] public partial bool AreColorsShown { get; set; } = true;
+	[ObservableProperty] public partial double OutputFontSize { get; set; } = 12d;
 
 	public bool AreActionsShown
 	{

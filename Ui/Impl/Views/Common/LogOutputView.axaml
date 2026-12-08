@@ -5,6 +5,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="using:EnsembleRoot.Ui.ViewModels"
     xmlns:cm="using:EnsembleRoot.Common"
+    xmlns:c="using:EnsembleRoot.Ui.Controls"
     xmlns:ae="using:AvaloniaEdit"
     xmlns:aee="using:AvaloniaEdit.Editing"
     mc:Ignorable="d" d:DesignWidth="448" d:DesignHeight="256"
@@ -68,7 +69,7 @@
             TemplateApplied="OnOutputTemplateApplied"
             Background="Black" Foreground="White"
             Padding="1"
-            FontSize="12" FontWeight="ExtraLight"
+            FontSize="{Binding OutputFontSize}" FontWeight="ExtraLight"
             IsReadOnly="True"
             WordWrap="True">
 
@@ -101,41 +102,54 @@
                 Background="{DynamicResource TranslucentBackgroundBrush}"
                 VerticalAlignment="Stretch" />
 
-            <WrapPanel
-                ItemSpacing="4" LineSpacing="4"
-                ItemsAlignment="End"
-                IsVisible="{Binding AreActionsShown}">
+            <!-- Slides out from under its handle -->
+            <c:ToggledContentControl IsShown="{Binding AreActionsShown}" ClipToBounds="True">
+                <c:ToggledContentControl.PageTransition>
+                    <PageSlide
+                        Duration="{x:Static cm:Constants.AnimationDuration}"
+                        SlideInEasing="{StaticResource EaseOut}"
+                        SlideOutEasing="{StaticResource EaseIn}" />
+                </c:ToggledContentControl.PageTransition>
 
-                <!-- A check box's background covers only its box, so its label gets one of its own -->
-                <Border Background="{DynamicResource TranslucentBackgroundBrush}" Padding="4,0">
-                    <CheckBox
-                        Content="ANSI Colors"
-                        IsChecked="{Binding AreColorsShown}"
-                        IsCheckedChanged="OnColorsIsCheckedChanged"
-                        ToolTip.Tip="Colors the output as a terminal shows the log's escape codes."
-                        VerticalAlignment="Center" />
-                </Border>
+                <c:ToggledContentControl.ContentTemplate>
+                    <DataTemplate x:DataType="vm:LogOutputViewModel">
+                        <WrapPanel
+                            ItemSpacing="4" LineSpacing="4"
+                            ItemsAlignment="End">
 
-                <ComboBox
-                    ItemsSource="{x:Static vm:LogOutputViewModel.Levels}"
-                    SelectedItem="{Binding MinimumLevel}"
-                    ToolTip.Tip="Hides log entries below the selected severity level."
-                    Background="{DynamicResource TranslucentBackgroundBrush}" />
+                            <!-- A check box's background covers only its box, so its label gets one of its own -->
+                            <Border Background="{DynamicResource TranslucentBackgroundBrush}" Padding="4,0">
+                                <CheckBox
+                                    Content="ANSI Colors"
+                                    IsChecked="{Binding AreColorsShown}"
+                                    IsCheckedChanged="OnColorsIsCheckedChanged"
+                                    ToolTip.Tip="Colors the output as a terminal shows the log's escape codes."
+                                    VerticalAlignment="Center" />
+                            </Border>
 
-                <Button
-                    Content="Open User Data Dir."
-                    Command="{Binding OpenUserDataDirCommand}"
-                    ToolTip.Tip="Opens the directory where user data are stored."
-                    Background="{DynamicResource TranslucentBackgroundBrush}" />
+                            <ComboBox
+                                ItemsSource="{x:Static vm:LogOutputViewModel.Levels}"
+                                SelectedItem="{Binding MinimumLevel}"
+                                ToolTip.Tip="Hides log entries below the selected severity level."
+                                Background="{DynamicResource TranslucentBackgroundBrush}" />
 
-                <NumericUpDown
-                    Value="{Binding #Output.FontSize, Mode=TwoWay}"
-                    PlaceholderText="&lt;Font Size Px.&gt;"
-                    ToolTip.Tip="Sets the output font size, in device-independent pixels (scaled with the UI)."
-                    Background="{DynamicResource TranslucentBackgroundBrush}"
-                    Minimum="1"
-                    Increment="0.5" />
-            </WrapPanel>
+                            <Button
+                                Content="Open User Data Dir."
+                                Command="{Binding OpenUserDataDirCommand}"
+                                ToolTip.Tip="Opens the directory where user data are stored."
+                                Background="{DynamicResource TranslucentBackgroundBrush}" />
+
+                            <NumericUpDown
+                                Value="{Binding OutputFontSize}"
+                                PlaceholderText="&lt;Font Size Px.&gt;"
+                                ToolTip.Tip="Sets the output font size, in device-independent pixels (scaled with the UI)."
+                                Background="{DynamicResource TranslucentBackgroundBrush}"
+                                Minimum="1"
+                                Increment="0.5" />
+                        </WrapPanel>
+                    </DataTemplate>
+                </c:ToggledContentControl.ContentTemplate>
+            </c:ToggledContentControl>
         </DockPanel>
     </Grid>
 

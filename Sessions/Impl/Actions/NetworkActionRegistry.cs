@@ -65,6 +65,7 @@ public static class NetworkActionRegistry
 		{
 			Log.Debug(
 				"Malformed action {ActionId} from peer {PeerId}: {Error}",
+				// ReSharper disable once ExceptionLoggedAsTextProblem
 				TAction.Id, source.PeerId, exception.Message);
 
 			return ActionValidation.Reject("Malformed action.");

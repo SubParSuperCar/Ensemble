@@ -40,20 +40,22 @@ public sealed partial class ClockViewModel : ViewModelBase
 	private void Refresh()
 	{
 		var now = GTimeProvider.GetLocalNow();
+		var second = now.ToUnixTimeSeconds();
 
-		_shownSecond = now.ToUnixTimeSeconds();
+		if (second != _shownSecond)
+		{
+			_shownSecond = second;
+
+			Date = string.Create(CultureInfo.CurrentCulture, $"{now:D} ");
+			Time = string.Create(CultureInfo.CurrentCulture, $"{now:T}");
+		}
+
 		_isSessionShown = GSessionManager.IsActive;
 
-		Date = string.Create(CultureInfo.CurrentCulture, $"{now:D} ");
-		Time = string.Create(CultureInfo.CurrentCulture, $"{now:T}");
-		Details = $" - {LocalTimeZone}";
-
-		if (!GSessionManager.IsActive)
-			return;
-
-		var duration = (GTimeProvider.GetUtcNow() - GSessionManager.UtcStartedAt)
-			.ToString(@"d\:hh\:mm\:ss\.fff", CultureInfo.InvariantCulture);
-
-		Details += $" - {duration}";
+		Details = _isSessionShown
+			? string.Create(
+				CultureInfo.InvariantCulture,
+				$@" - {LocalTimeZone} - {GTimeProvider.GetUtcNow() - GSessionManager.UtcStartedAt:d\:hh\:mm\:ss\.fff}")
+			: $" - {LocalTimeZone}";
 	}
 }

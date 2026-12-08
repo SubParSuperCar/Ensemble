@@ -25,7 +25,12 @@
                     Margin="4,0" />
             </Grid>
 
-            <Grid Grid.Row="1" ColumnSpacing="16" Margin="6,0,10,0">
+            <Grid
+                Name="Header"
+                Grid.Row="1"
+                ColumnSpacing="16"
+                Margin="6,0,10,0">
+
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" SharedSizeGroup="AssetId" />
@@ -43,11 +48,13 @@
             </Grid>
 
             <TreeView
+                Name="Tree"
                 Grid.Row="2"
                 ItemsSource="{Binding VisibleItems}"
                 SelectedItems="{Binding SelectedItems}"
                 SelectionMode="Single"
-                ContainerPrepared="OnTreeViewContainerPrepared">
+                ContainerPrepared="OnTreeViewContainerPrepared"
+                TemplateApplied="OnTreeViewTemplateApplied">
 
                 <TreeView.Styles>
                     <Style Selector="TreeViewItem.folder" x:DataType="vm:FolderNode">

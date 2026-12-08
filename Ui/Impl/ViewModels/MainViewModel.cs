@@ -127,9 +127,11 @@ public sealed partial class MainViewModel : ViewModelBase
 
 	private void OnSessionStarted()
 	{
+#if !DEBUG
 		_dispatcher.UiProcess -= OnUiProcess;
 		OS.LowProcessorUsageMode = false;
 		Log.Debug("Stopped forced render drawing");
+#endif
 
 		Main = _services.Create<GameViewModel>();
 	}

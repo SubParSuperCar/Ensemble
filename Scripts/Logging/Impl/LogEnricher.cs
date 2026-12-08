@@ -5,7 +5,7 @@ using Environment = System.Environment;
 
 namespace EnsembleRoot.Scripts.Logging;
 
-public sealed class LogEnricher : ILogEventEnricher
+internal sealed class LogEnricher : ILogEventEnricher
 {
 	public void Enrich(LogEvent logEvent, ILogEventPropertyFactory propertyFactory)
 	{

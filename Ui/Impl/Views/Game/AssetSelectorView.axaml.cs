@@ -1,8 +1,10 @@
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using EnsembleRoot.Ui.Abstractions;
 using EnsembleRoot.Ui.Controls;
+using EnsembleRoot.Ui.Extensions;
 using EnsembleRoot.Ui.ViewModels;
 using Godot;
 
@@ -68,6 +70,13 @@ public sealed partial class AssetSelectorView : UserControl, IViewFor<AssetSelec
 	}
 
 	private void OnFilterBoxGotFocus(object? sender, FocusChangedEventArgs e) => _viewModel?.FilterQuery = string.Empty;
+
+	// Keeps the column headers over their columns, which the tree's scroll bar narrows while it shows
+	private void OnTreeViewTemplateApplied(object? sender, TemplateAppliedEventArgs e)
+	{
+		if (Tree.FindTemplateScrollViewer() is { } scrollViewer)
+			ScrollBarInset.Apply(scrollViewer, Header);
+	}
 
 	private void OnTreeViewContainerPrepared(object? sender, ContainerPreparedEventArgs e)
 	{

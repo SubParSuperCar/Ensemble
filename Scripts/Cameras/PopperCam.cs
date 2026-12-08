@@ -5,7 +5,6 @@ using Godot;
 using Serilog;
 using MouseButton = Godot.MouseButton;
 
-// ReSharper disable ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
 // ReSharper disable MemberCanBePrivate.Global
 // ReSharper disable SwitchStatementMissingSomeEnumCasesNoDefault
 
@@ -155,7 +154,7 @@ public partial class PopperCam : SpringArm3D
 		_yaw = Mathf.Wrap(_yaw, -float.Pi, float.Pi);
 		SpringLength = float.Lerp(SpringLength, _targetLength, Smoothing.GetWeight(DollySmoothingRate, delta));
 
-		GlobalPosition = Focus?.GlobalPosition ?? Vector3.Zero;
+		GlobalPosition = Focus.GlobalPosition;
 		Rotation = Rotation with { X = _pitch, Y = _yaw };
 	}
 

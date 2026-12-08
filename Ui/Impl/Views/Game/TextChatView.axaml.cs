@@ -18,8 +18,6 @@ namespace EnsembleRoot.Ui.Views;
 public sealed partial class TextChatView : UserControl, IViewFor<TextChatViewModel>
 {
 	private const double ScrollBarGap = 2d;
-	private const string EditorScrollViewerName = "PART_ScrollViewer";
-
 	private TextChatViewModel? _viewModel;
 
 	public TextChatView()
@@ -81,7 +79,7 @@ public sealed partial class TextChatView : UserControl, IViewFor<TextChatViewMod
 
 	private void OnChatLogTemplateApplied(object? sender, TemplateAppliedEventArgs e)
 	{
-		if (e.NameScope.Find<ScrollViewer>(EditorScrollViewerName) is not { } scrollViewer)
+		if (ChatLog.FindTemplateScrollViewer() is not { } scrollViewer)
 			return;
 
 		StickyBottom.Apply(scrollViewer, ChatLog);

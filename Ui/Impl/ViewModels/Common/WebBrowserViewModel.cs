@@ -51,8 +51,6 @@ public sealed partial class WebBrowserViewModel : ViewModelBase, IWidget
 			Address = Source?.ToString() ?? string.Empty;
 	}
 
-	protected override void OnDispose() => NavigationRequested = null;
-
 	[RelayCommand]
 	private void Navigate()
 	{

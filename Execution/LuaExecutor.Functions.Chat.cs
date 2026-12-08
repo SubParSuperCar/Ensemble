@@ -61,7 +61,7 @@ public static partial class LuaExecutor
 
 		if (GSessionManager is { IsActive: true, IsServer: false })
 		{
-			Log.Warning("Only the host can set the profanity filter's level");
+			Log.Error("Only the host can set the profanity filter's level");
 			return context.ReturnNothing();
 		}
 
@@ -84,7 +84,7 @@ public static partial class LuaExecutor
 
 		if (GSessionManager is { IsActive: true, IsServer: false })
 		{
-			Log.Warning("Only the host can toggle the profanity filter");
+			Log.Error("Only the host can toggle the profanity filter");
 			return context.ReturnNothing();
 		}
 

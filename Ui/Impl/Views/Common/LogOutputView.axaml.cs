@@ -9,13 +9,13 @@ using AvaloniaEdit.Rendering;
 using EnsembleRoot.Common.Text;
 using EnsembleRoot.Ui.Abstractions;
 using EnsembleRoot.Ui.Controls;
+using EnsembleRoot.Ui.Extensions;
 using EnsembleRoot.Ui.ViewModels;
 
 namespace EnsembleRoot.Ui.Views;
 
 public sealed partial class LogOutputView : UserControl, IViewFor<LogOutputViewModel>
 {
-	private const string EditorScrollViewerName = "PART_ScrollViewer";
 	private const string SelectionClass = "selection";
 
 	private readonly TranslateTransform _slide = new()
@@ -26,6 +26,7 @@ public sealed partial class LogOutputView : UserControl, IViewFor<LogOutputViewM
 	public LogOutputView()
 	{
 		InitializeComponent();
+
 		Options.RenderTransform = _slide;
 
 		// Before the selection's, so selected text keeps the selection's foreground
@@ -35,7 +36,7 @@ public sealed partial class LogOutputView : UserControl, IViewFor<LogOutputViewM
 
 	private void OnOutputTemplateApplied(object? sender, TemplateAppliedEventArgs e)
 	{
-		if (e.NameScope.Find<ScrollViewer>(EditorScrollViewerName) is not { } scrollViewer)
+		if (Output.FindTemplateScrollViewer() is not { } scrollViewer)
 			return;
 
 		StickyBottom.Apply(scrollViewer, Output);

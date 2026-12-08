@@ -49,11 +49,11 @@
             </StackPanel>
 
             <StackPanel>
-                <TextBlock Text="Port Number:" FontSize="16" />
+                <TextBlock Text="Port Number (1024&#x2013;65,535):" FontSize="16" />
 
                 <NumericUpDown
                     Value="{Binding Port}"
-                    PlaceholderText="1024&#x2013;65,535"
+                    PlaceholderText="&lt;Port&gt;"
                     ToolTip.Tip="The host's UDP port."
                     Minimum="1024" Maximum="65535"
                     Increment="1"

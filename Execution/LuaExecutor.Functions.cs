@@ -89,12 +89,14 @@ public static partial class LuaExecutor
 			$"Saves plot (yours by default) to {CreationsDir}; preset \"optimal\" compresses and checksums"),
 		(new LuaFunction(nameof(set_cam_fov), set_cam_fov), "degrees",
 			"Sets camera's vertical field of view for session"),
-		(new LuaFunction(nameof(set_chat_log_on), set_chat_log_on), "is_on", "Turns chat file logging on/off"),
-		(new LuaFunction(nameof(set_chat_tts_on), set_chat_tts_on), "is_on", "Turns reading chat aloud on/off"),
+		(new LuaFunction(nameof(set_chat_log_on), set_chat_log_on), "is_on",
+			"Turns chat file logging on/off; persists"),
+		(new LuaFunction(nameof(set_chat_tts_on), set_chat_tts_on), "is_on",
+			"Turns reading chat aloud on/off; persists"),
 		(new LuaFunction(nameof(set_clock_offset), set_clock_offset), "seconds?",
 			"Shifts game clock by seconds (none resets)"),
 		(new LuaFunction(nameof(set_construct_asset), set_construct_asset), "asset_id",
-			"Picks asset construct (Place) tool places"),
+			"Picks the asset construct (Place) tool places"),
 		(new LuaFunction(nameof(set_construct_rot), set_construct_rot), "rx?, ry?, rz?",
 			"Sets construct tool's rotation (degrees)"),
 		(new LuaFunction(nameof(set_culture), set_culture), "name?",
@@ -110,7 +112,7 @@ public static partial class LuaExecutor
 		(new LuaFunction(nameof(set_mouse_sens), set_mouse_sens), "multiplier?",
 			"Scales how fast mouse turns camera; persists (none resets)"),
 		(new LuaFunction(nameof(set_net_sim), set_net_sim), "latency_ms?, jitter_ms?, loss?",
-			"Simulates latency, jitter, and loss on incoming live state"),
+			"Simulates latency, jitter, and loss on incoming live state (none resets)"),
 		(new LuaFunction(nameof(set_paint), set_paint), "{color, material, apply_color, apply_material}",
 			"Sets paint brush: hex color, material ID (-1 for none), and which to apply"),
 		(new LuaFunction(nameof(set_plot), set_plot), "plot_id?, keeps_creation?",
@@ -122,7 +124,7 @@ public static partial class LuaExecutor
 		(new LuaFunction(nameof(set_profanity_filter_level), set_profanity_filter_level), "level?",
 			"Masks only profanity at least this severe, 1 to 4 (host only; none resets to 1)"),
 		(new LuaFunction(nameof(set_profanity_filter_on), set_profanity_filter_on), "is_on",
-			"Turns profanity filter on/off (host only)"),
+			"Turns profanity filter on/off (host only); persists"),
 		(new LuaFunction(nameof(set_sky_time), set_sky_time), "hours?",
 			"Sets time of day (hours), or follows system clock with none"),
 		(new LuaFunction(nameof(set_static_shader_on), set_static_shader_on), "is_on",
@@ -142,7 +144,8 @@ public static partial class LuaExecutor
 		(new LuaFunction(nameof(set_vol), set_vol), "volume?", "Sets game volume, 0 to 1; persists (none resets)"),
 		(new LuaFunction(nameof(set_vsync_mode), set_vsync_mode), "mode", "Sets VSync mode by name or number"),
 		(new LuaFunction(nameof(set_watchdog_on), set_watchdog_on), "is_on, token",
-			"Turns hang watchdog off or back on for token (any string); off while any token holds it"),
+			"Turns hang watchdog off or back on for token (any string); off while any token holds it; " +
+			"returns whether it changed"),
 		(new LuaFunction(nameof(set_widget), set_widget), "title, is_open?, is_maximized?",
 			"Opens/closes and maximizes/restores widget by title (maximizing opens it)"),
 		(new LuaFunction(nameof(set_window_mode), set_window_mode), "mode",
@@ -202,7 +205,7 @@ public static partial class LuaExecutor
 		if (GSessionManager.Mode is SessionMode.SinglePlayer)
 			return FindPlot(plotId, function);
 
-		Log.Error("{Function} is only available in Single-Player, since it edits plots directly", function);
+		Log.Error("{Function} needs a single-player session, since it edits plots directly", function);
 		return null;
 	}
 

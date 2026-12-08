@@ -98,7 +98,15 @@ internal static class SaveEnvelope
 			return false;
 		}
 
-		header = ReadHeader(stream, prefix);
+		try
+		{
+			header = ReadHeader(stream, prefix);
+		}
+		catch (EndOfStreamException exception)
+		{
+			throw new InvalidDataException("Save envelope is truncated.", exception);
+		}
+
 		return true;
 	}
 

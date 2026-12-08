@@ -6,7 +6,7 @@ using Serilog.Events;
 
 namespace EnsembleRoot.Scripts.Logging;
 
-public sealed class LogSink : ILogEventSink
+internal sealed class LogSink : ILogEventSink
 {
 	/// <summary>Whether this thread is printing through the engine, whose loggers then hear it back.</summary>
 	[field: ThreadStatic]

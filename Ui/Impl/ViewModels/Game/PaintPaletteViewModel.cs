@@ -319,7 +319,7 @@ public sealed partial class MaterialItem : ObservableObject
 
 	[ObservableProperty] public partial Bitmap? Preview { get; private set; }
 
-	public bool Matches(string query) =>
+	internal bool Matches(string query) =>
 		Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
 		Id.ToString(CultureInfo.InvariantCulture).Contains(query, StringComparison.Ordinal);
 

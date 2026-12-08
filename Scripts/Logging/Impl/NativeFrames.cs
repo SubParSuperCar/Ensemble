@@ -11,7 +11,7 @@ namespace EnsembleRoot.Scripts.Logging;
 ///     Offsets are return addresses; symbolize <c>offset - 1</c> against the build's debug symbols, e.g.,
 ///     <c lang="shell">addr2line -fCi -e EnsembleGame.so.dbg 0x1a2b3b</c>.
 /// </remarks>
-public static class NativeFrames
+internal static class NativeFrames
 {
 	public const string PropertyName = "NativeFrames";
 

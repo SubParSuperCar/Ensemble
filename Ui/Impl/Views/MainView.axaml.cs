@@ -66,7 +66,7 @@ public sealed partial class MainView : UserControl, IViewFor<MainViewModel>
 		var origin = Watermark.TranslatePoint(default, _topLevel) ?? default;
 		var bounds = new Rect(origin, Watermark.Bounds.Size);
 
-		WatermarkBackground.Classes.Set(DimmedClass,
-			bounds.Contains(new Point(cursor.X, cursor.Y) / _topLevel.RenderScaling));
+		WatermarkBackground.Classes.Set(
+			DimmedClass, bounds.Contains(new Point(cursor.X, cursor.Y) / _topLevel.RenderScaling));
 	}
 }

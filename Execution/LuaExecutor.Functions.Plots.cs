@@ -90,10 +90,16 @@ public static partial class LuaExecutor
 	private static ValueTask<int> set_plot_spawned(
 		LuaFunctionExecutionContext context, CancellationToken cancellationToken)
 	{
-		if (LocalPlot is null)
+		var isSpawned = context.GetArgument<bool>(0);
+
+		if (LocalPlot is not { } plot)
 			Log.Error("{Function} needs a claimed plot", nameof(set_plot_spawned));
+		else if (IsPlotOwner is not true && !GSessionManager.IsServer)
+			Log.Error("Only the plot's owner or the host can spawn or despawn it");
+		else if (plot.IsSpawned == isSpawned)
+			Log.Information("Plot {PlotId} is already {State}", plot.Id, isSpawned ? "spawned" : "despawned");
 		else
-			new SetPlotSpawnedAction(context.GetArgument<bool>(0)).Submit();
+			new SetPlotSpawnedAction(isSpawned).Submit();
 
 		return context.ReturnNothing();
 	}

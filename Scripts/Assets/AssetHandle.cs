@@ -79,6 +79,7 @@ public partial class AssetHandle : StaticBody3D
 				return false;
 
 			// Indexed, as this runs every tick and enumerating the interface would allocate
+			// ReSharper disable once ForCanBeConvertedToForeach
 			for (var i = 0; i < Pieces.Count; i++)
 				if (Pieces[i].Assembly is { IsKilled: true })
 					return false;

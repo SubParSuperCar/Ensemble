@@ -14,7 +14,7 @@ public abstract partial class ToolBase : Node
 	internal virtual bool UsesSelection => false;
 
 	/// <summary>Whether the marquee works while the tool is enabled; a tool that selects selects with it.</summary>
-	public virtual bool UsesMarquee => UsesSelection;
+	internal virtual bool UsesMarquee => UsesSelection;
 
 	protected MultiSelector Selector => _manager.Selector;
 	protected UndoRedo UndoRedo => _manager.UndoRedo;

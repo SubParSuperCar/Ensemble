@@ -58,7 +58,7 @@ internal static class ToolCommon
 		// As far as the camera draws, so anything shown can be targeted
 		var end = origin + camera.ProjectRayNormal(mouse) * camera.Far;
 
-		var query = PhysicsRayQueryParameters3D.Create(origin, end, SelectableLayers);
+		using var query = PhysicsRayQueryParameters3D.Create(origin, end, SelectableLayers);
 		var result = viewport.GetWorld3D().DirectSpaceState.IntersectRay(query);
 
 		return result.Count is 0

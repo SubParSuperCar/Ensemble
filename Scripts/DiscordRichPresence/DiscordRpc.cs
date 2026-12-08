@@ -43,7 +43,7 @@ public partial class DiscordRpc : Node, IAutoload
 	private int _isReconnectingFlag;
 	private RichPresence _presence = new();
 
-	private static DiscordRpc? Instance { get; set; }
+	private static DiscordRpc? _instance;
 
 	/// <summary>Whether the activity shows on Discord, remembered across launches, and applied at once.</summary>
 	public static bool IsEnabled
@@ -52,14 +52,14 @@ public partial class DiscordRpc : Node, IAutoload
 		set
 		{
 			UserData.SetValue(Section, IsEnabledKey, value);
-			Instance?.SetEnabled(value);
+			_instance?.SetEnabled(value);
 		}
 	}
 
 	public void Initialize()
 	{
 		Log.Debug("Discord RPC app ID: {AppId}", AppId);
-		Instance = this;
+		_instance = this;
 
 		UpdatePresence();
 		GSessionManager.SessionStarted += UpdatePresence;
@@ -78,8 +78,8 @@ public partial class DiscordRpc : Node, IAutoload
 		_cts.Cancel();
 		DisposeClient();
 
-		if (ReferenceEquals(Instance, this))
-			Instance = null;
+		if (ReferenceEquals(_instance, this))
+			_instance = null;
 	}
 
 	private static TimeSpan GetRetryDelay(int attemptCount) =>
@@ -223,6 +223,8 @@ public partial class DiscordRpc : Node, IAutoload
 		catch (OperationCanceledException) { }
 		catch (Exception exception)
 		{
+			// Or the flag would turn every later attempt away
+			Interlocked.Exchange(ref _isReconnectingFlag, 0);
 			Log.Warning(exception, "Failed to reconnect to Discord");
 		}
 	}

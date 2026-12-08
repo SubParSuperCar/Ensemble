@@ -32,7 +32,7 @@ public partial class PaintTool : ToolBase
 	private bool _isStroking;
 
 	public override Color ThemeColor => Theme;
-	public override bool UsesMarquee => true;
+	internal override bool UsesMarquee => true;
 
 	public Color Color
 	{
@@ -67,7 +67,6 @@ public partial class PaintTool : ToolBase
 	/// <summary>Raised when the brush or the eyedropper changes.</summary>
 	public event Action? BrushChanged;
 
-	/// <summary>Raised when the brush is submitted onto instances.</summary>
 	public event Action? Painted;
 
 	public override void _EnterTree() => _stroke.Initialize();
@@ -94,10 +93,7 @@ public partial class PaintTool : ToolBase
 
 	public override void _UnhandledInput(InputEvent @event)
 	{
-		if (!IsEnabled || InputSink.IsSunk)
-			return;
-
-		if (!ToolCommon.IsTriggerPressed(@event))
+		if (!IsEnabled || InputSink.IsSunk || !ToolCommon.IsTriggerPressed(@event))
 			return;
 
 		if (IsEyedropping)
@@ -189,7 +185,8 @@ public partial class PaintTool : ToolBase
 
 	private void Sweep()
 	{
-		if (_highlights.HoveredId is { } instanceId)
+		// Every tick of a stroke, so only a new instance allocates
+		if (_highlights.HoveredId is { } instanceId && !_stroke.Contains(instanceId))
 			_stroke.Add([instanceId]);
 	}
 

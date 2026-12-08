@@ -58,7 +58,6 @@ public sealed partial class TextChatViewModel : ViewModelBase, IWidget
 		MinSize = new Size(320, 256)
 	};
 
-	/// <summary>Raised when the player presses the focus key (/) while not typing elsewhere.</summary>
 	public event Action? FocusRequested;
 
 	protected override void OnDispose()

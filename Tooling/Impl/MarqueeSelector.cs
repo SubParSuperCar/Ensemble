@@ -52,7 +52,7 @@ public partial class MarqueeSelector : Node
 		GetViewport().SetInputAsHandled();
 
 		_origin = Pointer.GetPosition(GetViewport());
-		Color = _manager.EnabledTools[^1].ThemeColor;
+		Color = _manager.EnabledTools.Last(static tool => tool.UsesMarquee).ThemeColor;
 
 		SetProcess(true);
 	}

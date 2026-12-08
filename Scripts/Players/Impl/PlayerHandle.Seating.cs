@@ -13,7 +13,7 @@ public partial class PlayerHandle
 
 	private static readonly StringName SeatLeaveAction = "character_seat_leave";
 
-	private static readonly Dictionary<StringName, Key[]> KeysByAction = [];
+	private static readonly Dictionary<StringName, (Key Keycode, Key Physical)[]> KeysByAction = [];
 
 	// So leaving a seat doesn't sit right back down
 	private static readonly TimeSpan SitCooldown = TimeSpan.FromSeconds(1);
@@ -38,7 +38,7 @@ public partial class PlayerHandle
 
 		// ReSharper disable once LoopCanBeConvertedToQuery
 		foreach (var key in GetActionKeys(action))
-			if (boundKeys.Contains(key))
+			if (boundKeys.Contains(ToLogical(key)))
 				return true;
 
 		return false;
@@ -128,7 +128,12 @@ public partial class PlayerHandle
 	private bool IsActionJustPressed(StringName action) =>
 		!InputSink.IsSunk && Input.IsActionJustPressed(action) && !IsActionTaken(action);
 
-	private static Key[] GetActionKeys(StringName action)
+	// Bound keys are logical, as creations read them by Input.IsKeyPressed, so a physical binding maps through the
+	// current layout
+	private static Key ToLogical((Key Keycode, Key Physical) key) =>
+		key.Keycode is not Key.None ? key.Keycode : DisplayServer.KeyboardGetKeycodeFromPhysical(key.Physical);
+
+	private static (Key Keycode, Key Physical)[] GetActionKeys(StringName action)
 	{
 		if (!KeysByAction.TryGetValue(action, out var keys))
 			KeysByAction.Add(
@@ -137,7 +142,7 @@ public partial class PlayerHandle
 				[
 					.. InputMap.ActionGetEvents(action)
 						.OfType<InputEventKey>()
-						.Select(static key => key.Keycode is Key.None ? key.PhysicalKeycode : key.Keycode)
+						.Select(static key => (key.Keycode, key.PhysicalKeycode))
 				]);
 
 		return keys;

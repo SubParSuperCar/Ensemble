@@ -66,7 +66,7 @@ public sealed partial class SwatchGrid : Control
 		_cellSize = double.IsFinite(width) ? Math.Max(MinCellSize, (width + Gap) / _columns - Gap) : MinCellSize;
 
 		var rows = (count + _columns - 1) / _columns;
-		return new Size(Math.Min(count, _columns) * Pitch - Gap, Math.Max(0, rows * Pitch - Gap));
+		return new Size(Math.Max(0, Math.Min(count, _columns) * Pitch - Gap), Math.Max(0, rows * Pitch - Gap));
 	}
 
 	protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -103,8 +103,9 @@ public sealed partial class SwatchGrid : Control
 
 		if (
 			e.GetCurrentPoint(this).Properties.IsLeftButtonPressed && Items is { } items &&
-			HitTest(e.GetPosition(this)) is var index and >= 0)
-			Command?.Execute(items[index]);
+			HitTest(e.GetPosition(this)) is var index and >= 0 && Command is { } command &&
+			command.CanExecute(items[index]))
+			command.Execute(items[index]);
 	}
 
 	// On whole pixels, so stretched cells keep crisp edges

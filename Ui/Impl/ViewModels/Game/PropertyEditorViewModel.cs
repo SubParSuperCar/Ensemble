@@ -49,7 +49,7 @@ public sealed partial class PropertyEditorViewModel : ViewModelBase, IWidget
 
 	public ObservableCollection<PropertyItem> VisibleItems { get; } = [];
 
-	// Where the Asset Selector opens, as their tools are rarely enabled together
+	// Where the other tools' widgets open, as tools are rarely enabled together
 	public static WidgetDescriptor Descriptor { get; } = new(WidgetDescriptor.Cells(0, 21, 7, 11))
 	{
 		Title = "Prop. Editor",

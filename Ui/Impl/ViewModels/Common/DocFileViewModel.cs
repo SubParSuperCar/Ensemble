@@ -34,7 +34,7 @@ public sealed partial class DocFileViewModel : ViewModelBase
 	// link's target
 	private IReadOnlyDictionary<string, string> _linkTargetsByImageUrl = FrozenDictionary<string, string>.Empty;
 
-	// Where a link to another document points in it, until it loads
+	// Where a link to another document points in it, handed to that document's load
 	private string? _pendingAnchor;
 
 	public DocFileViewModel()
@@ -68,9 +68,13 @@ public sealed partial class DocFileViewModel : ViewModelBase
 
 	protected override void OnDispose() => CancelAndDispose(Interlocked.Exchange(ref _cts, null));
 
-	partial void OnSelectedFileChanged(DocFile value) => _ = LoadAsync(value);
+	partial void OnSelectedFileChanged(DocFile value)
+	{
+		_ = LoadAsync(value, _pendingAnchor);
+		_pendingAnchor = null;
+	}
 
-	private async Task LoadAsync(DocFile file)
+	private async Task LoadAsync(DocFile file, string? anchor)
 	{
 		Log.Debug("Loading {FileName}...", file.Name);
 		var stopwatch = Stopwatch.StartNew();
@@ -101,7 +105,7 @@ public sealed partial class DocFileViewModel : ViewModelBase
 				_headingAnchors = headingAnchors;
 				Document = new MarkdownDocumentUpdate.Full(document);
 
-				ScrollToAnchor(Interlocked.Exchange(ref _pendingAnchor, null));
+				ScrollToAnchor(anchor);
 
 				stopwatch.Stop();
 				Log.Debug(

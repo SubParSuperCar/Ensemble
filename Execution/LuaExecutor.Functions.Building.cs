@@ -49,8 +49,13 @@ public static partial class LuaExecutor
 
 	private static ValueTask<int> clr_insts(LuaFunctionExecutionContext context, CancellationToken cancellationToken)
 	{
-		if (GetEditablePlot(nameof(clr_insts)) is not null)
+		if (GetEditablePlot(nameof(clr_insts)) is null)
+			return context.ReturnNothing();
+
+		if (IsPlotOwner is true || GSessionManager.IsServer)
 			new ClearInstancesAction().Submit();
+		else
+			Log.Error("Only the plot's owner or the host can clear it");
 
 		return context.ReturnNothing();
 	}

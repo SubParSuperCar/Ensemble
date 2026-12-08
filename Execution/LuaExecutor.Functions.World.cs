@@ -85,6 +85,12 @@ public static partial class LuaExecutor
 		if (!IsValidInstanceCount(plot, count))
 			return context.Return();
 
+		if (seconds is not (> 0 and <= MaxTraceSeconds))
+		{
+			Log.Error("Invalid test length: {Seconds} s (takes more than 0, up to {Max})", seconds, MaxTraceSeconds);
+			return context.Return();
+		}
+
 		var frameTimesMs = new List<double>();
 		var instanceIds = new List<int>();
 
@@ -173,6 +179,12 @@ public static partial class LuaExecutor
 		if (WorldManager.Instance?.World is null)
 		{
 			Log.Error("{Function} needs a session", nameof(set_grav));
+			return context.ReturnNothing();
+		}
+
+		if (!GSessionManager.IsServer)
+		{
+			Log.Error("Only the host can set the gravity");
 			return context.ReturnNothing();
 		}
 

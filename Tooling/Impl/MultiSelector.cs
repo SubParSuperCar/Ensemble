@@ -7,7 +7,7 @@ namespace EnsembleRoot.Tooling;
 
 /// <summary>
 ///     A set of the local plot's instances: the selection, shared by every tool so it carries across them, or one a
-///     tool keeps for itself (a paint stroke). Removed instances leave it, and it clears when the local plot changes.
+///     tool keeps for itself. Removed instances leave it, and it clears when the local plot changes.
 /// </summary>
 public sealed class MultiSelector : IDisposable
 {

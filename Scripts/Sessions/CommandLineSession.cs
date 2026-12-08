@@ -25,17 +25,17 @@ namespace EnsembleRoot.Scripts.Sessions;
 [Autoload(Order = AutoloadOrder.Late + 2, FailurePolicy = AutoloadFailurePolicy.FailFast)]
 public partial class CommandLineSession : Node, IAutoload
 {
-	public const string DisconnectTimeoutArg = "disconnect-timeout";
-	public const string IdleTimeoutArg = "idle-timeout";
-	public const string MaxClientsArg = "max-clients";
 	public const string PasswordArg = "password";
-	public const string PortArg = "port";
 	public const string ProfanityFilterArg = "profanity-filter";
-	public const string UpnpArg = "upnp";
 
+	private const string DisconnectTimeoutArg = "disconnect-timeout";
+	private const string IdleTimeoutArg = "idle-timeout";
 	private const string JoinArg = "join";
+	private const string MaxClientsArg = "max-clients";
 	private const string NameArg = "name";
+	private const string PortArg = "port";
 	private const string SinglePlayerArg = "single-player";
+	private const string UpnpArg = "upnp";
 
 	private static readonly string UnlimitedText = Unlimited.ToString(CultureInfo.InvariantCulture);
 
@@ -112,9 +112,27 @@ public partial class CommandLineSession : Node, IAutoload
 	public static string FormatArg(string name, string? value = null) =>
 		value is null ? $"--{name}" : $"--{name}={value}";
 
-	/// <summary>Formats a duration in whole seconds, as the timeout args take it.</summary>
-	public static string FormatSeconds(TimeSpan duration) =>
+	// Whole seconds, as the timeout args take them
+	private static string FormatSeconds(TimeSpan duration) =>
 		((long)duration.TotalSeconds).ToString(CultureInfo.InvariantCulture);
+
+	/// <summary>Formats the user args that host like <paramref name="host" />, but for its password.</summary>
+	public static IEnumerable<string> FormatHost(HostConfig host)
+	{
+		yield return FormatArg(PortArg, host.Port.ToString(CultureInfo.InvariantCulture));
+
+		if (host.MaxClientCount is { } count)
+			yield return FormatArg(MaxClientsArg, count.ToString(CultureInfo.InvariantCulture));
+
+		if (host.IsUpnpEnabled)
+			yield return FormatArg(UpnpArg);
+
+		if (host.DisconnectTimeout is { } disconnectTimeout)
+			yield return FormatArg(DisconnectTimeoutArg, FormatSeconds(disconnectTimeout));
+
+		if (host.IdleTimeout is { } idleTimeout)
+			yield return FormatArg(IdleTimeoutArg, FormatSeconds(idleTimeout));
+	}
 
 	/// <summary>
 	///     Formats the user args that start a session like the current one: the same kind, port or address, password,
@@ -127,20 +145,7 @@ public partial class CommandLineSession : Node, IAutoload
 		switch (GSessionManager.Config)
 		{
 			case HostConfig host:
-				args.Add(FormatArg(PortArg, host.Port.ToString(CultureInfo.InvariantCulture)));
-
-				if (host.MaxClientCount is { } count)
-					args.Add(FormatArg(MaxClientsArg, count.ToString(CultureInfo.InvariantCulture)));
-
-				if (host.IsUpnpEnabled)
-					args.Add(FormatArg(UpnpArg));
-
-				if (host.DisconnectTimeout is { } disconnectTimeout)
-					args.Add(FormatArg(DisconnectTimeoutArg, FormatSeconds(disconnectTimeout)));
-
-				if (host.IdleTimeout is { } idleTimeout)
-					args.Add(FormatArg(IdleTimeoutArg, FormatSeconds(idleTimeout)));
-
+				args.AddRange(FormatHost(host));
 				break;
 
 			case JoinConfig join:

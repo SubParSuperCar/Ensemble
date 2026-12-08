@@ -10,7 +10,7 @@
 
     <Border Background="{DynamicResource TranslucentBackgroundBrush}" Padding="2">
         <Grid RowDefinitions="Auto,*,Auto" RowSpacing="2" Grid.IsSharedSizeScope="True">
-            <Grid ColumnSpacing="16" Margin="6,0">
+            <Grid Name="Header" ColumnSpacing="16" Margin="6,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" SharedSizeGroup="PlotId" />
                     <ColumnDefinition Width="*" />
@@ -32,9 +32,11 @@
             </Grid>
 
             <ListBox
+                Name="Plots"
                 Grid.Row="1"
                 ItemsSource="{Binding Plots}"
                 SelectedItem="{Binding SelectedPlot, Mode=TwoWay}"
+                TemplateApplied="OnListTemplateApplied"
                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
 
                 <ListBox.ItemTemplate>

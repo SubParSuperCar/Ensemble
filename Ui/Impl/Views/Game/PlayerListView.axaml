@@ -10,7 +10,11 @@
 
     <Border Background="{DynamicResource TranslucentBackgroundBrush}" Padding="2">
         <Grid RowDefinitions="Auto,*,Auto" Grid.IsSharedSizeScope="True">
-            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16" Margin="6,0">
+            <Grid
+                Name="Header"
+                ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16"
+                Margin="6,0">
+
                 <TextBlock Text="Name&#x0a; &#x2198;" ToolTip.Tip="The player's display name." />
 
                 <TextBlock
@@ -56,6 +60,7 @@
                 BorderThickness="{DynamicResource ThemeBorderThickness}">
 
                 <ScrollViewer
+                    Name="PlayersScroll"
                     Background="{DynamicResource ThemeBackgroundBrush}"
                     HorizontalScrollBarVisibility="Disabled">
 

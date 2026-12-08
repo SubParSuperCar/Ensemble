@@ -161,8 +161,10 @@ public sealed class WidgetManagerService : DisposableObject, IScopedObject
 
 	private bool SetState(SetWidgetStateMessage message)
 	{
-		if (Entries.FirstOrDefault(other => other.Title.Equals(message.Title, StringComparison.OrdinalIgnoreCase))
-			is not { } entry)
+		var entry = Entries.FirstOrDefault(other =>
+			string.Equals(other.Title, message.Title, StringComparison.OrdinalIgnoreCase));
+
+		if (entry is null)
 			return false;
 
 		if (message.IsOpen is false)

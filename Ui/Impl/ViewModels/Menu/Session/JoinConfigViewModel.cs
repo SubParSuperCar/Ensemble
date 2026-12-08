@@ -47,6 +47,7 @@ public sealed partial class JoinConfigViewModel : ViewModelBase
 	{
 		GSessionManager.SessionFailed -= OnSessionFailed;
 
+		// Leaving the page abandons a join still connecting, while a session it started goes on
 		if (!GSessionManager.IsActive)
 			GSessionManager.StopSession();
 	}

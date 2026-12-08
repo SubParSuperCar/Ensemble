@@ -40,8 +40,7 @@ public static class SaveFile
 	{
 		using var file = File.OpenRead(path);
 
-		var (hasEnvelope, header) =
-			SaveCodec.ReportTruncation(() => (SaveEnvelope.TryReadHeader(file, out var read), read));
+		var hasEnvelope = SaveEnvelope.TryReadHeader(file, out var header);
 		var compression = hasEnvelope ? header.Compression : CompressionType.None;
 
 		if (header.Encryption is not EncryptionType.None)

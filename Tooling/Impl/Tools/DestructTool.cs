@@ -42,8 +42,11 @@ public partial class DestructTool : ToolBase
 		if (LocalPlot is not { } plot)
 			return;
 
+		// Read first, as a host applies its own actions at once
+		var count = plot.Instances.Count;
+
 		UndoRedo.Clear(plot.Instances);
-		Log.Debug("Submitted clearing {Count} local plot instance(s)", plot.Instances.Count);
+		Log.Debug("Submitted clearing {Count} local plot instance(s)", count);
 	}
 
 	protected override void OnEnable() => _highlights.Attach(Selector, CanTarget);

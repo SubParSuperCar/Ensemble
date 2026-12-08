@@ -6,6 +6,7 @@ using Avalonia.Threading;
 using AvaloniaEdit.TextMate;
 using EnsembleRoot.Ui.Abstractions;
 using EnsembleRoot.Ui.Controls;
+using EnsembleRoot.Ui.Extensions;
 using EnsembleRoot.Ui.ViewModels;
 using Serilog;
 using TextMateSharp.Grammars;
@@ -18,8 +19,6 @@ public sealed partial class LuaEditorView : UserControl, IViewFor<LuaEditorViewM
 	private const ThemeName SyntaxTheme = ThemeName.OneDark;
 	private const int IndentationSize = 2;
 	private const int RulerPosition = 60;
-	private const string EditorScrollViewerName = "PART_ScrollViewer";
-
 	private TextMate.Installation? _textMate;
 
 	public LuaEditorView()
@@ -44,7 +43,7 @@ public sealed partial class LuaEditorView : UserControl, IViewFor<LuaEditorViewM
 
 	private void OnEditorTemplateApplied(object? sender, TemplateAppliedEventArgs e)
 	{
-		if (e.NameScope.Find<ScrollViewer>(EditorScrollViewerName) is { } scrollViewer)
+		if (Editor.FindTemplateScrollViewer() is { } scrollViewer)
 			ScrollBarInset.Apply(scrollViewer, Actions);
 	}
 

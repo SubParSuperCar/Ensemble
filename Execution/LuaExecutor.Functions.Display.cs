@@ -131,6 +131,7 @@ public static partial class LuaExecutor
 	private static ValueTask<int> restart_ui(LuaFunctionExecutionContext context, CancellationToken cancellationToken)
 	{
 		WeakReferenceMessenger.Default.Send<RestartUiMessage>();
+
 		return context.ReturnNothing();
 	}
 

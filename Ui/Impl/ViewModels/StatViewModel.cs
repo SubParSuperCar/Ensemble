@@ -119,7 +119,8 @@ public sealed partial class StatViewModel : ViewModelBase
 	private static void AddSessionStats(List<(string Key, object Value)> stats)
 	{
 		if (GSessionManager.Mode is SessionMode.MultiPlayer)
-			stats.Add(("Net. Traffic",
+			stats.Add((
+				"Net. Traffic",
 				$"{ByteFormat.Humanize((ulong)GSessionManager.ReceivedBytesPerSecond)}/s in, " +
 				$"{ByteFormat.Humanize((ulong)GSessionManager.SentBytesPerSecond)}/s out"));
 
@@ -128,14 +129,15 @@ public sealed partial class StatViewModel : ViewModelBase
 
 		var position = character.Body.GlobalPosition;
 
-		stats.Add(("Char. Pos.",
+		stats.Add((
+			"Char. Pos.",
 			string.Create(CultureInfo.InvariantCulture, $"({position.X:0.0}, {position.Y:0.0}, {position.Z:0.0})")));
 
 		var speed = character.Velocity.Length();
+		var speeds = string.Create(
+			CultureInfo.InvariantCulture, $"{speed:F2} m/s, {speed * MpsToMph:F1} mi/h, {speed * MpsToKph:F1} km/h");
 
-		stats.Add(("Char. Speed",
-			string.Create(CultureInfo.InvariantCulture,
-				$"{speed:F2} m/s, {speed * MpsToMph:F1} mi/h, {speed * MpsToKph:F1} km/h")));
+		stats.Add(("Char. Speed", speeds));
 	}
 
 	// Orphans only while there are any, as nothing should leave them

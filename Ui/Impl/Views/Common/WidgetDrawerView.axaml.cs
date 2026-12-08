@@ -20,6 +20,7 @@ public sealed partial class WidgetDrawerView : UserControl, IViewFor<WidgetDrawe
 	public WidgetDrawerView()
 	{
 		InitializeComponent();
+
 		Drawer.RenderTransform = _slide;
 
 		ScrollBarInset.ApplyGap(EntriesScroll, Entries, ScrollBarGap);

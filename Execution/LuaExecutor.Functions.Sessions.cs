@@ -47,7 +47,7 @@ public static partial class LuaExecutor
 	{
 		var table = context.GetArgumentOrDefault<LuaTable?>(0);
 
-		if (!TryReadSessionOptions(table, HostKeys, out var options) || GetDisplayName(options) is not { } name)
+		if (!TryReadSessionOptions(table, HostKeys, out var options) || GetDisplayName(options.Name) is not { } name)
 			return context.ReturnNothing();
 
 		var config = new HostConfig(
@@ -116,7 +116,7 @@ public static partial class LuaExecutor
 		var address = context.GetArgument<string>(0);
 		var table = context.GetArgumentOrDefault<LuaTable?>(1);
 
-		if (!TryReadSessionOptions(table, JoinKeys, out var options) || GetDisplayName(options) is not { } name)
+		if (!TryReadSessionOptions(table, JoinKeys, out var options) || GetDisplayName(options.Name) is not { } name)
 			return context.ReturnNothing();
 
 		// Without a port, the default one
@@ -136,12 +136,8 @@ public static partial class LuaExecutor
 
 	private static ValueTask<int> start_sp(LuaFunctionExecutionContext context, CancellationToken cancellationToken)
 	{
-		var name = context.GetArgumentOrDefault(0, SessionPreferences.DisplayName);
-
-		if (IsValidDisplayName(name))
+		if (GetDisplayName(context.GetArgumentOrDefault<string?>(0)) is { } name)
 			GSessionManager.StartSinglePlayer(name);
-		else
-			LogInvalidDisplayName(name);
 
 		return context.ReturnNothing();
 	}
@@ -181,25 +177,19 @@ public static partial class LuaExecutor
 
 		info.ArgumentList.Add("--headless");
 		info.ArgumentList.Add("--");
-		info.ArgumentList.Add(FormatArg(PortArg, port.ToString(CultureInfo.InvariantCulture)));
+
+		var host = new HostConfig(
+			port, MaxClientCount: options.MaxClients, IsUpnpEnabled: options.IsUpnpEnabled is true,
+			DisconnectTimeout: options.DisconnectTimeout, IdleTimeout: options.IdleTimeout);
+
+		foreach (var arg in FormatHost(host))
+			info.ArgumentList.Add(arg);
 
 		if (options.Password is { } password)
 			info.ArgumentList.Add(FormatArg(PasswordArg, password));
 
-		if (options.MaxClients is { } maxClients)
-			info.ArgumentList.Add(FormatArg(MaxClientsArg, maxClients.ToString(CultureInfo.InvariantCulture)));
-
-		if (options.IsUpnpEnabled is true)
-			info.ArgumentList.Add(FormatArg(UpnpArg));
-
 		if (options.IsProfanityFilterEnabled is { } isEnabled)
 			info.ArgumentList.Add(FormatArg(ProfanityFilterArg, isEnabled ? "true" : "false"));
-
-		if (options.DisconnectTimeout is { } disconnectTimeout)
-			info.ArgumentList.Add(FormatArg(DisconnectTimeoutArg, FormatSeconds(disconnectTimeout)));
-
-		if (options.IdleTimeout is { } idleTimeout)
-			info.ArgumentList.Add(FormatArg(IdleTimeoutArg, FormatSeconds(idleTimeout)));
 
 		var process = Process.Start(info) ?? throw new InvalidOperationException("Failed to start the server.");
 
@@ -266,21 +256,19 @@ public static partial class LuaExecutor
 		}
 	}
 
-	private static string? GetDisplayName(SessionOptions options)
+	private static string? GetDisplayName(string? name)
 	{
-		var name = options.Name ?? SessionPreferences.DisplayName;
+		name ??= SessionPreferences.DisplayName;
 
 		if (IsValidDisplayName(name))
 			return name;
 
-		LogInvalidDisplayName(name);
-		return null;
-	}
-
-	private static void LogInvalidDisplayName(string name) =>
 		Log.Error(
 			"Invalid display name {Name}: use up to {Max} ASCII letters and digits, or none",
 			name, MaxDisplayNameLength);
+
+		return null;
+	}
 
 	private static bool TryReadSessionOptions(LuaTable? table, string[] keys, out SessionOptions options)
 	{

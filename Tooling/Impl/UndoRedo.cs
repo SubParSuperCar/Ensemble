@@ -25,6 +25,8 @@ public sealed class UndoRedo : IDisposable
 	}
 
 	public event Action? Changed;
+	public event Action? Undone;
+	public event Action? Redone;
 
 	public void Initialize()
 	{
@@ -59,6 +61,7 @@ public sealed class UndoRedo : IDisposable
 		Log.Verbose("Undid a tool edit ({UndoCount} left to undo)", _undos.Count);
 
 		Changed?.Invoke();
+		Undone?.Invoke();
 	}
 
 	public void Redo()
@@ -73,6 +76,7 @@ public sealed class UndoRedo : IDisposable
 		Log.Verbose("Redid a tool edit ({RedoCount} left to redo)", _redos.Count);
 
 		Changed?.Invoke();
+		Redone?.Invoke();
 	}
 
 	private void Clear()

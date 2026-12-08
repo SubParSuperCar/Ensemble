@@ -26,6 +26,9 @@ public sealed partial class ToolBarViewModel : ViewModelBase
 		OnUndoRedoChanged();
 		GToolManager.UndoRedo.Changed += OnUndoRedoChanged;
 
+		GToolManager.UndoRedo.Undone += OnUndone;
+		GToolManager.UndoRedo.Redone += OnRedone;
+
 		OnLocalPlotChanged(LocalPlot);
 		LocalPlotChanged += OnLocalPlotChanged;
 
@@ -55,10 +58,15 @@ public sealed partial class ToolBarViewModel : ViewModelBase
 	[ObservableProperty] public partial bool IsUndoEnabled { get; private set; }
 	[ObservableProperty] public partial bool IsRedoEnabled { get; private set; }
 
+	public event Action? Undone;
+	public event Action? Redone;
+
 	protected override void OnDispose()
 	{
 		GToolManager.ToolIsEnabledChanged -= OnToolIsEnabledChanged;
 		GToolManager.UndoRedo.Changed -= OnUndoRedoChanged;
+		GToolManager.UndoRedo.Undone -= OnUndone;
+		GToolManager.UndoRedo.Redone -= OnRedone;
 
 		LocalPlotChanged -= OnLocalPlotChanged;
 		IsPlotOwnerChanged -= OnPlotStateChanged;
@@ -128,6 +136,9 @@ public sealed partial class ToolBarViewModel : ViewModelBase
 		IsUndoEnabled = GToolManager.UndoRedo.CanUndo;
 		IsRedoEnabled = GToolManager.UndoRedo.CanRedo;
 	}
+
+	private void OnUndone() => Undone?.Invoke();
+	private void OnRedone() => Redone?.Invoke();
 
 	private void OnLocalPlotChanged(GdPlot? plot)
 	{

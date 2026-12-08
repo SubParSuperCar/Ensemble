@@ -5,7 +5,6 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="using:EnsembleRoot.Ui.ViewModels"
     xmlns:cm="using:EnsembleRoot.Common"
-    xmlns:e="using:EnsembleRoot.Ui.Easings"
     xmlns:v="using:EnsembleRoot.Ui.Views"
     mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
     x:Class="EnsembleRoot.Ui.Views.GameView"
@@ -13,7 +12,7 @@
 
     <Grid>
         <!-- Widgets render below the ribbon, the ToolBar, the player list, and the overlays -->
-        <Grid RowDefinitions="Auto,4,*,Auto">
+        <Grid RowDefinitions="Auto,4,*,Auto" Grid.IsSharedSizeScope="True">
             <Border
                 BorderBrush="{StaticResource DangerBrush}" BorderThickness="{StaticResource BorderThickness}"
                 HorizontalAlignment="Left" VerticalAlignment="Top">
@@ -26,6 +25,12 @@
             </Border>
 
             <v:WidgetDesktopView Grid.Row="2" DataContext="{Binding Widgets}" />
+
+            <!-- Over the widgets, so showing a button moves none of them -->
+            <v:PlotButtonsView
+                Grid.Row="2"
+                DataContext="{Binding ToolBar}"
+                HorizontalAlignment="Center" VerticalAlignment="Bottom" />
 
             <!-- Flush below the top bar, without the widgets' gap -->
             <TransitioningContentControl
@@ -48,26 +53,8 @@
             <TransitioningContentControl
                 Grid.Row="3"
                 Content="{Binding ToolBar}"
-                HorizontalAlignment="Center" VerticalAlignment="Bottom">
-
-                <TransitioningContentControl.PageTransition>
-                    <CompositePageTransition>
-                        <PageSlide
-                            Orientation="Vertical"
-                            Duration="{x:Static cm:Constants.AnimationDuration}"
-                            SlideInEasing="{StaticResource EaseOut}">
-
-                            <PageSlide.SlideOutEasing>
-                                <e:ZeroEasing />
-                            </PageSlide.SlideOutEasing>
-                        </PageSlide>
-
-                        <CrossFade
-                            Duration="{x:Static cm:Constants.AnimationDuration}"
-                            FadeInEasing="{StaticResource EaseOut}" />
-                    </CompositePageTransition>
-                </TransitioningContentControl.PageTransition>
-            </TransitioningContentControl>
+                PageTransition="{StaticResource RiseTransition}"
+                HorizontalAlignment="Center" VerticalAlignment="Bottom" />
         </Grid>
 
         <ContentControl

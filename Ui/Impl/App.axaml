@@ -1,6 +1,7 @@
 <Application
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cm="using:EnsembleRoot.Common"
     xmlns:e="using:EnsembleRoot.Ui.Easings"
     x:Class="EnsembleRoot.Ui.App"
     RequestedThemeVariant="Default">
@@ -34,6 +35,21 @@
             <e:EaseInEasing x:Key="EaseIn" />
             <e:EaseOutEasing x:Key="EaseOut" />
             <e:EaseInOutEasing x:Key="EaseInOut" />
+
+            <!-- Rises in from below, and fades out where it stands -->
+            <CompositePageTransition x:Key="RiseTransition">
+                <PageSlide
+                    Orientation="Vertical"
+                    Duration="{x:Static cm:Constants.AnimationDuration}"
+                    SlideInEasing="{StaticResource EaseOut}">
+
+                    <PageSlide.SlideOutEasing>
+                        <e:ZeroEasing />
+                    </PageSlide.SlideOutEasing>
+                </PageSlide>
+
+                <CrossFade Duration="{x:Static cm:Constants.AnimationDuration}" FadeInEasing="{StaticResource EaseOut}" />
+            </CompositePageTransition>
 
             <DropShadowEffect
                 x:Key="StrokeEffect"

@@ -49,7 +49,7 @@ public sealed partial class NavigatorService(IServiceProvider services) : Dispos
 	{
 		_createCurrent = create;
 		Current = create();
-		Log.Debug("Showed {ViewModel}", Current.GetType().Name);
+		Log.Verbose("Showed {ViewModel}", Current.GetType().Name);
 
 		OnPropertyChanged(nameof(CanGoBack));
 	}

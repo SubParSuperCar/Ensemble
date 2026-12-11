@@ -89,7 +89,7 @@ public sealed class WidgetManagerService : DisposableObject, IScopedObject
 		Activate(widget);
 
 		entry.IsOpen = true;
-		Log.Debug("Opened widget {Widget}", entry.Type.Name);
+		Log.Verbose("Opened widget {Widget}", entry.Type.Name);
 
 		return widget;
 	}
@@ -99,7 +99,7 @@ public sealed class WidgetManagerService : DisposableObject, IScopedObject
 		if (!_widgetsByType.Remove(type, out var widget))
 			return false;
 
-		Log.Debug("Closing widget {Widget}...", type.Name);
+		Log.Verbose("Closing widget {Widget}...", type.Name);
 
 		widget.Entry.LastBounds = widget.RestoredBounds;
 		widget.Entry.WasMaximized = widget.IsMaximized;

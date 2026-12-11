@@ -217,12 +217,12 @@ public sealed partial class MainViewModel : ViewModelBase
 		if (value)
 		{
 			Console = _services.Create<ConsoleViewModel>();
-			Log.Debug("Opened {Control}", nameof(ConsoleViewModel));
+			Log.Verbose("Opened {Control}", nameof(ConsoleViewModel));
 		}
 		else
 		{
 			Console = null;
-			Log.Debug("Closed {Control}", nameof(ConsoleViewModel));
+			Log.Verbose("Closed {Control}", nameof(ConsoleViewModel));
 		}
 	}
 

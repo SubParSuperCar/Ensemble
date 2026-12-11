@@ -37,8 +37,8 @@ manager/sound/max_polyphony=8
 [autoload]
 
 AvaloniaLoader="uid://bvmhyw4rgjd4t"
-SoundManager="*uid://sgxo2a017ehn"
-MusicManager="*uid://b3612i7nyqsva"
+SoundManager="*res://addons/resonate/sound_manager/sound_manager.gd"
+MusicManager="*res://addons/resonate/music_manager/music_manager.gd"
 
 [debug]
 

@@ -122,22 +122,6 @@ float ocean_height(vec2 pos, int iterations) {
 	return h * 0.1 * height_scale;
 }
 
-// PCG hash (Jarzynski and Olano, "Hash Functions for GPU Rendering")
-uint pcg(uint value) {
-	uint state = value * 747796405u + 2891336453u;
-	uint word = ((state >> ((state >> 28u) + 4u)) ^ state) * 277803737u;
-	return (word >> 22u) ^ word;
-}
-
-// The Mobile renderer's 10-bit buffer steps by several 8-bit levels near black. Its material debanding adds uniform
-// noise one step wide, whose strength rises and falls with the color, so the ocean shows rings in the dark. A second
-// step of white noise, independent of the first, makes it triangular and even.
-vec3 deband_noise(vec2 frag_coord) {
-	uvec2 pixel = uvec2(frag_coord);
-	float noise = float(pcg(pixel.x + pcg(pixel.y))) / 4294967295.0 - 0.5;
-	return vec3(noise, -noise, noise) * (2.0 / 1023.0);
-}
-
 // ////////////////////////////
 // Vertex
 //
@@ -277,8 +261,5 @@ void fragment() {
 		// Apply horizon fade to the whole scattering
 		BACKLIGHT = light_factor * 4.0 * clamp(depth_fade, 0.4, 1.0) * max(1.0 - foam_mask, 0.5) * daytime_mask;
 	}
-
-	// Emission is scaled by the inverse of the exposure, so this lands in the buffer as is
-	EMISSION = deband_noise(FRAGCOORD.xy) * EXPOSURE;
 
 }

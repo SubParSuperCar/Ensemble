@@ -38,15 +38,15 @@ and maintained by [**SubParSuperCar**](https://github.com/SubParSuperCar).
 
 ## Documentation
 
-| Document                                     | What it covers                                                      |
-|----------------------------------------------|---------------------------------------------------------------------|
-| [**CONTRIBUTING.md**](./CONTRIBUTING.md)     | Setting up a development environment, and the project's conventions |
-| [**ASSETS.md**](./ASSETS.md)                 | Making a build asset, and the art and audio the game still needs    |
-| [**TECHNICAL.md**](./TECHNICAL.md)           | Architecture, subsystems, diagrams, and the repository layout       |
-| [**LIVE-CREATIONS.md**](./LIVE-CREATIONS.md) | How spawned creations work, and the design for what comes next      |
-| [**ROADMAP.md**](./ROADMAP.md)               | What's done, in progress, and planned                               |
-| [**OVERVIEW.md**](./OVERVIEW.md)             | A dated snapshot of the whole project: scale, design, and review    |
-| [**LICENSE.md**](../LICENSE.md)              | Licensing for the code and the non-code assets                      |
+| Document                                          | What it covers                                                   |
+|---------------------------------------------------|------------------------------------------------------------------|
+| [**CONTRIBUTING.md**](./CONTRIBUTING.md)          | Setting up for development, and the project's conventions        |
+| [**ASSETS.md**](./docs/ASSETS.md)                 | Making a build asset, and the art and audio the game still needs |
+| [**TECHNICAL.md**](./docs/TECHNICAL.md)           | Architecture, subsystems, diagrams, and the repository layout    |
+| [**LIVE-CREATIONS.md**](./docs/LIVE-CREATIONS.md) | How spawned creations work, and the design for what comes next   |
+| [**ROADMAP.md**](./docs/ROADMAP.md)               | What's done, in progress, and planned                            |
+| [**OVERVIEW.md**](./docs/OVERVIEW-v0.61.7.md)     | The whole project as it stood at v0.61.7: scale, design, review  |
+| [**LICENSE.md**](../LICENSE.md)                   | Licensing for the code and the non-code assets                   |
 
 ---
 
@@ -80,7 +80,7 @@ are the same, without Roblox's limits.
   things like your mouse sensitivity and number format), and even a web browser and system terminal inside the game.
 
 More moving parts (like rocket thrusters and propellers), a Saves menu, a Move tool, a real map, and more building
-tools are on the way; see the [**roadmap**](./ROADMAP.md).
+tools are on the way; see the [**roadmap**](./docs/ROADMAP.md).
 
 ---
 
@@ -422,4 +422,4 @@ See [**LICENSE.md**](../LICENSE.md) for an overview of the project's licensing.
 ## Contributing
 
 Contributions are welcome. See [**CONTRIBUTING.md**](./CONTRIBUTING.md) to set up a development environment, and
-[**TECHNICAL.md**](./TECHNICAL.md) for a map of the codebase.
+[**TECHNICAL.md**](./docs/TECHNICAL.md) for a map of the codebase.

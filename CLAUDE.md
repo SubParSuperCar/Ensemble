@@ -42,8 +42,8 @@ Rules that carry the design:
 - **The host is the authority.** Every world change is a validated `INetworkAction`; never trust IDs from payloads. The
   host is never restricted except to protect game integrity.
 - **Networking has four channels:** actions, streams, asset states, and host broadcasts (see
-  [TECHNICAL.md](.github/TECHNICAL.md#channels)). Every `AnyPeer` RPC checks its sender, then its shape, then its rate,
-  before it acts or relays.
+  [TECHNICAL.md](.github/docs/TECHNICAL.md#channels)). Every `AnyPeer` RPC checks its sender, then its shape, then its
+  rate, before it acts or relays.
 - **Godot sees only what it must.** Only a Godot class's main file is Godot-visible; partials and plain C# types go in a
   `.gdignore`d `Impl/` folder beside it. `Impl` never appears in a namespace: partials keep their class's, and plain
   types take their folder's (`Scripts/Plots/Impl/Placement/` is `EnsembleRoot.Scripts.Plots.Placement`).
@@ -127,8 +127,8 @@ Decided during the 2026-10 refinement campaign; they apply everywhere.
 
 ## Working Agreements
 
-- **Docs move with the code:** `.github/README.md` (players), `.github/TECHNICAL.md` (developers), `.github/ROADMAP.md`
-  (plans). Markdown wraps at 120 columns and links with `./` paths.
+- **Docs move with the code:** `.github/README.md` (players), `.github/docs/TECHNICAL.md` (developers),
+  `.github/docs/ROADMAP.md` (plans). Markdown wraps at 120 columns and links with `./` paths.
 - **Docs describe, code specifies.** Docs explain behavior and design, never the code's exact values (rates, durations,
   sizes, limits): the code owns those, and a copy in prose only goes stale. Name a value only when the reader needs it
   to use the game (the README's controls) or it is the design itself. Existing over-specific passages get trimmed when

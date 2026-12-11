@@ -1,7 +1,7 @@
 # Contributing
 
 Thanks for your interest in Ensemble. This page covers setting up a development environment, the everyday workflow, and
-the conventions the codebase follows. For a map of the code, see [**TECHNICAL.md**](/.github/TECHNICAL.md).
+the conventions the codebase follows. For a map of the code, see [**TECHNICAL.md**](/.github/docs/TECHNICAL.md).
 
 ## How to Set Up and Contribute
 
@@ -58,16 +58,17 @@ the conventions the codebase follows. For a map of the code, see [**TECHNICAL.md
   `.editorconfig`), keep lines within 120 columns, and use ASCII only (code points up to 127; escape other characters,
   e.g., `\u00b2`). Comments are kept to a minimum: explain why, not what.
 - **Respect the module boundaries.** Layering is enforced at build time by NsDepCop (`config.nsdepcop`); see [**Module
-  Layering**](/.github/TECHNICAL.md#module-layering). `Core` stays plain C# with no Godot dependencies, and only `Ui`
-  may use Avalonia.
+  Layering**](/.github/docs/TECHNICAL.md#module-layering). `Core` stays plain C# with no Godot dependencies, and only
+  `Ui` may use Avalonia.
 - **Keep Godot's view tidy.** Only the main file of a Godot class (a `Node`, `Resource`, or `RefCounted` script) belongs
   where Godot can see it, with its committed `.uid` file. Partial classes and plain C# types go in the nearest `Impl/`
-  folder, which a `.gdignore` file hides from Godot; see [**What Godot Sees**](/.github/TECHNICAL.md#what-godot-sees).
+  folder, which a `.gdignore` file hides from Godot; see
+  [**What Godot Sees**](/.github/docs/TECHNICAL.md#what-godot-sees).
 - **Mind performance.** Ensemble aims for very high frame rates: measure rendering and per-frame changes, avoid reading
   many Godot objects through interop every frame, and keep cheap trade-offs (such as per-vertex shading on assets).
 - **Keep asset IDs stable.** Saves store each instance's `AssetId`, so once an asset ships, its ID must never change or
   be reused; give new assets new IDs. Asset scenes live in `build_assets/`, with any asset script beside its scene;
-  [**ASSETS.md**](/.github/ASSETS.md) explains how to make one, and lists the art and audio the game still needs.
+  [**ASSETS.md**](/.github/docs/ASSETS.md) explains how to make one, and lists the art and audio the game still needs.
 - **Build cleanly and test.** The solution must build without warnings, and the tests must pass. Add tests for real
   behavior and regressions rather than trivial operations.
 - **License your contributions.** By contributing, you agree that your code is licensed under GPL-3.0-or-later and your

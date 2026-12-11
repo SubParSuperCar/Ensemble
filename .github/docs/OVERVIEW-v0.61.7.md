@@ -2,7 +2,7 @@
 
 A snapshot of Ensemble as it stood at **v0.61.7 (2026-12-08)**: what the game is, how large it is, how it is built,
 what it does, and an honest assessment of its engineering. It describes the code as it exists; plans are marked as
-plans. For the living references, see the [**README**](./README.md) (players), [**TECHNICAL.md**](./TECHNICAL.md)
+plans. For the living references, see the [**README**](../README.md) (players), [**TECHNICAL.md**](./TECHNICAL.md)
 (developers), [**LIVE-CREATIONS.md**](./LIVE-CREATIONS.md) (spawned creations), and the [**ROADMAP**](./ROADMAP.md).
 
 > [!NOTE]

@@ -46,11 +46,11 @@ public sealed partial class DocFileViewModel : ViewModelBase
 	[
 		new("README.md", ".github/README.md"),
 		new("CONTRIBUTING.md", ".github/CONTRIBUTING.md"),
-		new("ASSETS.md", ".github/ASSETS.md"),
-		new("TECHNICAL.md", ".github/TECHNICAL.md"),
-		new("LIVE-CREATIONS.md", ".github/LIVE-CREATIONS.md"),
-		new("ROADMAP.md", ".github/ROADMAP.md"),
-		new("OVERVIEW.md", ".github/OVERVIEW.md"),
+		new("ASSETS.md", ".github/docs/ASSETS.md"),
+		new("TECHNICAL.md", ".github/docs/TECHNICAL.md"),
+		new("LIVE-CREATIONS.md", ".github/docs/LIVE-CREATIONS.md"),
+		new("ROADMAP.md", ".github/docs/ROADMAP.md"),
+		new("OVERVIEW-v0.61.7.md", ".github/docs/OVERVIEW-v0.61.7.md"),
 		new("LICENSE.md", "LICENSE.md"),
 		new("LICENSE-ASSETS.txt", ".github/LICENSE-ASSETS.txt"),
 		new("LICENSE-CODE.txt", ".github/LICENSE-CODE.txt")

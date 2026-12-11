@@ -1,7 +1,7 @@
 # Ensemble: Technical Overview
 
 How Ensemble is built: its stack, architecture, subsystems, and repository layout. For playing and downloading, see the
-[**README**](./README.md); for setting up a development environment, see [**CONTRIBUTING.md**](./CONTRIBUTING.md); for
+[**README**](../README.md); for setting up a development environment, see [**CONTRIBUTING.md**](../CONTRIBUTING.md); for
 spawned creations in depth, see [**LIVE-CREATIONS.md**](./LIVE-CREATIONS.md).
 
 > [!NOTE]

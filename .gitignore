@@ -13,7 +13,7 @@
 /Common/Text/ProfanityList.json
 
 # Private scratchpad
-/.github/IDEAS.md
+/.github/docs/IDEAS.md
 
 # TODO: Commit a shared (non-user) DotSettings file for future contributors
 *.DotSettings.user

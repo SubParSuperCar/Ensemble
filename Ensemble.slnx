@@ -16,19 +16,19 @@
     <File Path="TrimmerRoots.xml"/>
   </Folder>
   <Folder Name="/Solution Items/GitHub/">
+    <File Path=".github/CONTRIBUTING.md"/>
     <File Path=".github/dependabot.yml"/>
     <File Path=".github/LICENSE-ASSETS.txt"/>
     <File Path=".github/LICENSE-CODE.txt"/>
+    <File Path=".github/README.md"/>
   </Folder>
   <Folder Name="/Solution Items/GitHub/Docs/">
-    <File Path=".github/ASSETS.md"/>
-    <File Path=".github/CONTRIBUTING.md"/>
-    <File Path=".github/IDEAS.md"/>
-    <File Path=".github/LIVE-CREATIONS.md"/>
-    <File Path=".github/OVERVIEW.md"/>
-    <File Path=".github/README.md"/>
-    <File Path=".github/ROADMAP.md"/>
-    <File Path=".github/TECHNICAL.md"/>
+    <File Path=".github/docs/ASSETS.md"/>
+    <File Path=".github/docs/IDEAS.md"/>
+    <File Path=".github/docs/LIVE-CREATIONS.md"/>
+    <File Path=".github/docs/OVERVIEW-v0.61.7.md"/>
+    <File Path=".github/docs/ROADMAP.md"/>
+    <File Path=".github/docs/TECHNICAL.md"/>
   </Folder>
   <Folder Name="/Solution Items/GitHub/Scripts/">
     <File Path=".github/scripts/godot.ps1"/>

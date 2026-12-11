@@ -3,7 +3,7 @@
 [![Latest Release](https://img.shields.io/github/v/release/SubParSuperCar/Ensemble?style=for-the-badge&label=Latest+Release&color=darkred)](https://github.com/SubParSuperCar/Ensemble/releases/latest)
 [![Itch.io](https://img.shields.io/badge/itch.io-%23FF0B34.svg?style=for-the-badge&logo=Itch.io&color=darkred&logoColor=white)](https://subparsupercar.itch.io/ensemble)
 
-[![Godot Engine](https://img.shields.io/badge/Godot-4.7-blue?logo=godot-engine)](https://godotengine.org/)
+[![Godot Engine](https://img.shields.io/badge/Godot-4.8-blue?logo=godot-engine)](https://godotengine.org/)
 [![.NET](https://img.shields.io/badge/.NET-11-purple?logo=dotnet)](https://dotnet.microsoft.com/)
 [![C#](https://custom-icon-badges.demolab.com/badge/C%23-%23239120.svg?logo=cshrp)](https://learn.microsoft.com/en-us/dotnet/csharp/)
 
@@ -268,6 +268,7 @@ with `set_profanity_filter_level`.
 | Console / system terminal             | `` ` `` or `F9` / `F8`                                     |
 | Hide or show the UI (photo mode)      | `F1`                                                       |
 | Hide or show the stats overlay        | `F3`                                                       |
+| Toggle fullscreen                     | `Alt+Enter` (or `Ctrl+Cmd+F` on macOS)                     |
 | Back (menus)                          | `Backspace`                                                |
 | Start (or restart) single-player game | `Esc` (outside multiplayer; restarting discards the build) |
 

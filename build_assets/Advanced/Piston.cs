@@ -140,7 +140,7 @@ public partial class Piston : AssetHandle, ISimulationTicked, IReplicatedState
 		Ram.SetParamY(Generic6DofJoint3D.Param.LinearUpperLimit, _reach + LimitMargin);
 
 		Ram.SetFlagY(Generic6DofJoint3D.Flag.EnableLinearMotor, true);
-		Ram.SetParamY(Generic6DofJoint3D.Param.LinearMotorForceLimit, GetNumberProperty(ForceKey, 0, MaxForce));
+		Ram.SetParamY(Generic6DofJoint3D.Param.LinearDriveForceLimit, GetNumberProperty(ForceKey, 0, MaxForce));
 	}
 
 	// How far the plate has moved out along the ram since it was built

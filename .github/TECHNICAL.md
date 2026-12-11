@@ -34,7 +34,7 @@ spawned creations in depth, see [**LIVE-CREATIONS.md**](./LIVE-CREATIONS.md).
 
 | Layer          | Technology                                                                         |
 |----------------|------------------------------------------------------------------------------------|
-| Engine         | Godot 4.7 (.NET build), Mobile rendering method                                    |
+| Engine         | Godot 4.8 (.NET build), Mobile rendering method                                    |
 | Language       | C# 15 on .NET 11; GDScript only inside third-party addons                          |
 | UI             | Avalonia 12 through a forked Estragonia bridge, MVVM with CommunityToolkit.Mvvm    |
 | Physics        | Jolt, through Godot's built-in integration, at 120 ticks per second                |

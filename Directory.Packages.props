@@ -10,7 +10,7 @@
   <PropertyGroup>
     <AvaloniaVersion>12.2.1</AvaloniaVersion>
     <AvaloniaEditVersion>12.0.0</AvaloniaEditVersion>
-    <GodotSharpVersion>4.7.2</GodotSharpVersion>
+    <GodotSharpVersion>4.8.0</GodotSharpVersion>
     <LiveMarkdownVersion>3.1.0</LiveMarkdownVersion>
     <MicrosoftExtensionsVersion>11.0.1</MicrosoftExtensionsVersion>
     <!-- Pinned to the SkiaSharp version Avalonia.Skia is built against; newer major versions are incompatible -->

@@ -13,7 +13,7 @@ the conventions the codebase follows. For a map of the code, see [**TECHNICAL.md
    git clone https://github.com/SubParSuperCar/Ensemble.git
    ```
 
-3. Download and install [Godot Mono 4.7.2](https://godotengine.org/download/archive/4.7.2-stable/). Be sure to download
+3. Download and install [Godot Mono 4.8](https://godotengine.org/download/archive/4.8-stable/). Be sure to download
    the **.NET (Mono)** version for your operating system and architecture.
 
 4. Download and install the [.NET SDK 11.0.100 or newer](https://dotnet.microsoft.com/en-us/download/dotnet/11.0/). The

@@ -47,7 +47,8 @@ jobs:
         with:
           persist-credentials: false
 
-      # The Godot editor keeps the SDK line in step with itself, so it's the one place the version is written
+      # The Godot editor keeps the SDK line in step with itself, so it's the one place the version is written. Godot
+      # names a release without a zero patch (4.8, not 4.8.0).
       - &godot-version
         name: Read Godot version
         shell: bash
@@ -55,7 +56,7 @@ jobs:
           set -euo pipefail
           version="$(sed -n 's|.*Sdk="Godot.NET.Sdk/\([^"]*\)".*|\1|p' EnsembleGame.csproj)"
           [ -n "${version}" ] || { echo "No Godot.NET.Sdk version in EnsembleGame.csproj" >&2; exit 1; }
-          echo "GODOT_VERSION=${version}" >> "${GITHUB_ENV}"
+          echo "GODOT_VERSION=${version%.0}" >> "${GITHUB_ENV}"
 
       - &build-id
         name: Identify build
@@ -199,14 +200,14 @@ jobs:
         run: |
           set -euo pipefail
           base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
-          curl -fsSL -o godot.zip "${base}/Godot_v${GODOT_VERSION}-stable_mono_macos.universal.zip"
+          curl -fsSL -o godot.zip "${base}/Godot_v${GODOT_VERSION}-stable_mono_macos.arm64.zip"
           curl -fsSL -o templates.tpz "${base}/Godot_v${GODOT_VERSION}-stable_mono_export_templates.tpz"
           curl -fsSL -o SHA512-SUMS.txt "${base}/SHA512-SUMS.txt"
           verify() {
             [ "$(grep " ${2}\$" SHA512-SUMS.txt | cut -d' ' -f1)" = "$(shasum -a 512 "${1}" | cut -d' ' -f1)" ] ||
               { echo "Checksum mismatch: ${2}" >&2; exit 1; }
           }
-          verify godot.zip "Godot_v${GODOT_VERSION}-stable_mono_macos.universal.zip"
+          verify godot.zip "Godot_v${GODOT_VERSION}-stable_mono_macos.arm64.zip"
           verify templates.tpz "Godot_v${GODOT_VERSION}-stable_mono_export_templates.tpz"
           unzip -q godot.zip -d "${HOME}/godot"
           unzip -q templates.tpz -d "${HOME}/tpl"

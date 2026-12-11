@@ -1,21 +1,21 @@
 [gd_scene format=3 uid="uid://fd8y1hu0pera"]
 
-[ext_resource type="Script" uid="uid://chfhof1o4nmth" path="res://Scripts/Assets/AssetHandle.cs" id="1_8fm6w"]
-[ext_resource type="Script" uid="uid://ceyc15wgcmlmc" path="res://Scripts/Assets/Components/Paintable.cs" id="2_bbrea"]
+[ext_resource type="Script" uid="uid://chfhof1o4nmth" path="res://Scripts/Assets/AssetHandle.cs" id="1_pm7gq"]
+[ext_resource type="Script" uid="uid://ceyc15wgcmlmc" path="res://Scripts/Assets/Components/Paintable.cs" id="2_5siqm"]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_bbrea"]
-points = PackedVector3Array(0.249, 0.249, 0.25, 0.249, -0.249, 0.25, 0.249, 0.249, -0.25, -0.249, -0.249, 0.25, 0.249, -0.249, -0.25, -0.249, -0.249, -0.25)
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_pm7gq"]
+points = PackedVector3Array(0.249, -0.249, 0.25, -0.249, 0.249, 0.25, -0.249, -0.249, 0.25, 0.249, -0.249, -0.25, -0.249, 0.249, -0.25, -0.249, -0.249, -0.25)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bbrea"]
 shading_mode = 2
 
 [sub_resource type="PrismMesh" id="PrismMesh_7fd65"]
 material = SubResource("StandardMaterial3D_bbrea")
-left_to_right = 1.0
+left_to_right = 0.0
 size = Vector3(0.5, 0.5, 0.5)
 
 [node name="Wedge" type="StaticBody3D" unique_id=726135581]
-script = ExtResource("1_8fm6w")
+script = ExtResource("1_pm7gq")
 AssetId = 2
 AssetName = &"Wedge"
 Description = &"A right-angled ramp, for slopes."
@@ -25,13 +25,13 @@ Properties = Dictionary[StringName, Variant]({
 })
 MaxInstanceCount = 2000
 
-[node name="Collider" type="CollisionShape3D" parent="." unique_id=1483978510]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001, -0.001, 0)
-shape = SubResource("ConvexPolygonShape3D_bbrea")
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=2021438449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.001, -0.001, 0)
+shape = SubResource("ConvexPolygonShape3D_pm7gq")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=529259739]
 mesh = SubResource("PrismMesh_7fd65")
 
 [node name="Paintable" type="Node" parent="." unique_id=1788630954]
-script = ExtResource("2_bbrea")
+script = ExtResource("2_5siqm")
 metadata/_custom_type_script = "uid://ceyc15wgcmlmc"

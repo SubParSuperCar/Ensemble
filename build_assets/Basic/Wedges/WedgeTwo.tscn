@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cutd60dd56cho"]
+
+[ext_resource type="Script" uid="uid://chfhof1o4nmth" path="res://Scripts/Assets/AssetHandle.cs" id="1_qnxng"]
+[ext_resource type="Script" uid="uid://ceyc15wgcmlmc" path="res://Scripts/Assets/Components/Paintable.cs" id="2_vakda"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qnxng"]
+points = PackedVector3Array(-0.499, -0.249, -0.25, -0.499, 0.249, -0.25, 0.499, -0.249, -0.25, -0.499, -0.249, 0.25, -0.499, 0.249, 0.25, 0.499, -0.249, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bbrea"]
+shading_mode = 2
+
+[sub_resource type="PrismMesh" id="PrismMesh_7fd65"]
+material = SubResource("StandardMaterial3D_bbrea")
+left_to_right = 0.0
+size = Vector3(1, 0.5, 0.5)
+
+[node name="Wedge 2" type="StaticBody3D" unique_id=726135581]
+script = ExtResource("1_qnxng")
+AssetId = 25
+AssetName = &"Wedge x2"
+Description = &"A right-angled ramp, two long, for slopes."
+Properties = Dictionary[StringName, Variant]({
+&"_colorHex": "FFFFFF",
+&"_materialId": -1
+})
+MaxInstanceCount = 2000
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=1712299136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.249, -0.001, 0)
+shape = SubResource("ConvexPolygonShape3D_qnxng")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=529259739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, 0)
+mesh = SubResource("PrismMesh_7fd65")
+
+[node name="Paintable" type="Node" parent="." unique_id=1788630954]
+script = ExtResource("2_vakda")
+metadata/_custom_type_script = "uid://ceyc15wgcmlmc"

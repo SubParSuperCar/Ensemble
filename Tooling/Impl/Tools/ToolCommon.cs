@@ -23,6 +23,9 @@ internal static class ToolCommon
 	private static readonly NodePath SoundManagerPath = "SoundManager";
 	private static readonly StringName PlayMethod = "play";
 
+	private static readonly PhysicsRayQueryParameters3D CursorQuery = new() { CollisionMask = SelectableLayers };
+	private static readonly PhysicsIntersectRayResult3D CursorHit = new();
+
 	// Checks the local plot first, as a session's end frees the world before the tools hear of it
 	public static PlotHandle? LocalHandle => LocalPlot is null ? null : GPlotManager.LocalHandle;
 
@@ -56,15 +59,12 @@ internal static class ToolCommon
 		var origin = camera.ProjectRayOrigin(mouse);
 
 		// As far as the camera draws, so anything shown can be targeted
-		var end = origin + camera.ProjectRayNormal(mouse) * camera.Far;
+		CursorQuery.From = origin;
+		CursorQuery.To = origin + camera.ProjectRayNormal(mouse) * camera.Far;
 
-		using var query = PhysicsRayQueryParameters3D.Create(origin, end, SelectableLayers);
-		var result = viewport.GetWorld3D().DirectSpaceState.IntersectRay(query);
-
-		return result.Count is 0
-			? null
-			: new ToolRayHit(
-				result["position"].AsVector3(), result["normal"].AsVector3(), result["collider"].As<Node3D>());
+		return viewport.GetWorld3D().DirectSpaceState.IntersectRayInto(CursorQuery, CursorHit)
+			? new ToolRayHit(CursorHit.Position, CursorHit.Normal, (Node3D)CursorHit.Collider)
+			: null;
 	}
 
 	/// <summary>

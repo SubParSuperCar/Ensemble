@@ -179,12 +179,15 @@ public partial class PlayerHandle
 		query.Shape = collider.Shape;
 		query.CollisionMask = Body.CollisionMask;
 
+		using var overlaps = new PhysicsIntersectShapeResult3D();
+		overlaps.MaxIntersections = 1;
+
 		for (var height = seat.Y; height <= top; height += StandUpStep)
 		{
 			var position = seat with { Y = height };
 			query.Transform = new Transform3D(Body.GlobalBasis, position) * collider.Transform;
 
-			if (space.IntersectShape(query, 1).Count is 0)
+			if (!space.IntersectShapeInto(query, overlaps))
 				return position;
 		}
 

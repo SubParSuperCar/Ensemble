@@ -26,7 +26,7 @@ material = SubResource("StandardMaterial3D_seat")
 size = Vector3(0.05, 0.2, 0.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_touch"]
-size = Vector3(0.6, 0.8, 0.5)
+size = Vector3(0.625, 0.8, 0.375)
 
 [node name="Seat" type="StaticBody3D" unique_id=1022029290]
 script = ExtResource("1_handle")
@@ -41,33 +41,34 @@ Properties = Dictionary[StringName, Variant]({
 MaxInstanceCount = 100
 
 [node name="Cushion Collider" type="CollisionShape3D" parent="." unique_id=483904584]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, -0.001)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, -0.001)
 shape = SubResource("BoxShape3D_cushion")
 
 [node name="Cushion Mesh" type="MeshInstance3D" parent="." unique_id=944428852]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 mesh = SubResource("BoxMesh_cushion")
 
 [node name="Backrest Collider" type="CollisionShape3D" parent="." unique_id=643087035]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.2)
 shape = SubResource("BoxShape3D_back")
 
 [node name="Backrest Mesh" type="MeshInstance3D" parent="." unique_id=1749384292]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.2)
 mesh = SubResource("BoxMesh_back")
 
 [node name="Left Armrest" type="MeshInstance3D" parent="." unique_id=1919058008]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.225, -0.2, 0.05)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.225, 0, 0.05)
 mesh = SubResource("BoxMesh_opb3p")
 
 [node name="Right Armrest" type="MeshInstance3D" parent="." unique_id=1120289634]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.225, -0.2, 0.05)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.225, 0, 0.05)
 mesh = SubResource("BoxMesh_opb3p")
 
 [node name="Sit Area" type="Area3D" parent="." unique_id=1650976914]
-transform = Transform3D(1, 0, 0, 0, 0.9969173, 0.0784591, 0, -0.0784591, 0.9969173, 0, 0.1, 0.125)
+transform = Transform3D(1, 0, 0, 0, 0.99691725, 0.07845909, 0, -0.07845909, 0.99691725, 0, 0.4, 0.25)
 
 [node name="Touch" type="CollisionShape3D" parent="Sit Area" unique_id=683124591]
+transform = Transform3D(1, 0, 0, 0, 0.9969173, -0.0784591, 0, 0.0784591, 0.9969173, 0, -0.1, -0.125)
 shape = SubResource("BoxShape3D_touch")
 
 [node name="Paintable" type="Node" parent="." unique_id=1337784734]

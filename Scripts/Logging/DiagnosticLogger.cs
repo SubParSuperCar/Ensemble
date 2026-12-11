@@ -74,6 +74,10 @@ public partial class DiagnosticLogger : Node, IAutoload
 		Add(entries, "OS Arch.", RuntimeInformation.OSArchitecture.ToString().ToLowerInvariant());
 		Add(entries, ".NET", RuntimeInformation.FrameworkDescription);
 
+		var godot = Engine.GetVersionInfo();
+		Add(entries, "Godot", godot["string"].AsString());
+		Add(entries, "Godot Commit", godot["hash"].AsString());
+
 		Add(entries, "Build Config.", BuildInfo.Configuration);
 		Add(entries, "Build Comp.", BuildInfo.IsNativeAot ? "Native Ahead-Of-Time (AOT)" : "Just-In-Time (JIT)");
 		Add(entries, "Build Version", GameVersion);

@@ -79,7 +79,7 @@
 
         <TextBlock
             Name="SourceLabel"
-            Text="&#x2199; Game and Engine Logs"
+            Text="&#x2199; Game &amp; Engine Logs"
             ToolTip.Tip="The game's logs, plus everything the engine reports&#x0a;(its errors, its warnings, and its prints as verbose)."
             Background="#80000000" Foreground="Cyan"
             HorizontalAlignment="Right" VerticalAlignment="Top"

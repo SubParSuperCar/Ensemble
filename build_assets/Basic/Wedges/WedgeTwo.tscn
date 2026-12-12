@@ -18,7 +18,7 @@ size = Vector3(1, 0.5, 0.5)
 script = ExtResource("1_qnxng")
 AssetId = 25
 AssetName = &"Wedge x2"
-Description = &"A right-angled ramp, two long, for slopes."
+Description = &"A right-angled ramp, two cubes long, for slopes."
 Properties = Dictionary[StringName, Variant]({
 &"_colorHex": "FFFFFF",
 &"_materialId": -1

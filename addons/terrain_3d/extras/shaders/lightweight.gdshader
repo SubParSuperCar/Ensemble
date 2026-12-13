@@ -62,7 +62,7 @@ group_uniforms;
 
 // Public uniforms
 group_uniforms general_uniforms;
-uniform float ground_level : hint_range(- 1000., 1000.) = 0.0;
+uniform float ground_level : hint_range(-1000., 1000.) = 0.0;
 uniform float region_blend : hint_range(.001, 1., 0.001) = 0.25;
 uniform bool flat_terrain_normals = false;
 uniform bool textures_enabled = true;

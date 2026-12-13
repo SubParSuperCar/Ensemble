@@ -7,7 +7,7 @@ render_mode blend_mix, cull_front, unshaded, fog_disabled;
 
 uniform vec2 color_correction;
 
-uniform float sea_level : hint_range(- 2048, 2048, .01) = 0.0;
+uniform float sea_level : hint_range(-2048, 2048, .01) = 0.0;
 uniform float fog_density = .0001;
 uniform float fog_rayleigh_depth = .115;
 uniform float fog_mie_depth = 0.;

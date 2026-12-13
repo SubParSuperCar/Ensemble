@@ -14,7 +14,7 @@ config/name="Ensemble"
 config/description="Ensemble - A multiplayer, collaborative sandbox building game made with Godot 4, C#, .NET, and Avalonia 12.
 GitHub: https://github.com/SubParSuperCar/Ensemble
 itch.io: https://subparsupercar.itch.io/ensemble"
-config/version="0.62.3"
+config/version="0.62.4"
 run/main_scene="uid://ddgi4ajn3rnnq"
 config/use_custom_user_dir=true
 config/auto_accept_quit=false
@@ -43,6 +43,7 @@ MusicManager="*res://addons/resonate/music_manager/music_manager.gd"
 [debug]
 
 file_logging/log_path="user://godot_logs/godot.log"
+file_logging/max_log_files=10
 gdscript/warnings/directory_rules={
 "res://addons": 1
 }
@@ -54,6 +55,7 @@ settings/stdout/print_fps.editor=true
 window/size/viewport_width=1600
 window/size/viewport_height=900
 window/size/mode=2
+window/size/initial_position_type=4
 window/size/sharp_corners=true
 window/stretch/aspect="expand"
 window/stretch/scale_mode="integer"
@@ -69,6 +71,10 @@ project/assembly_reload_attempts=1
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/resonate/plugin.cfg", "res://addons/rider-plugin/plugin.cfg", "res://addons/sky_3d/plugin.cfg", "res://addons/terrain_3d/plugin.cfg")
+
+[gui]
+
+common/auto_focus_strategy=1
 
 [input]
 

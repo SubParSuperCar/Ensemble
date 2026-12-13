@@ -57,8 +57,10 @@ public partial class WorldHandle : Node3D
 			Log.Debug("{$Player}", player.ToDict());
 
 		Log.Debug("{Member} ({Count}):", nameof(GAssets), GAssets.Count);
+#if DEBUG
 		foreach (var asset in GAssets.GetAll().OrderBy(static asset => asset.Id))
 			Log.Debug("{$Asset}", asset.ToDict());
+#endif
 
 		Log.Debug("{Member} ({Count}):", nameof(GPlots), GPlots.Count);
 		foreach (var plot in GPlots.GetAll().OrderBy(static plot => plot.Id))
@@ -109,9 +111,9 @@ public partial class WorldHandle : Node3D
 			rowDepth = MathF.Max(rowDepth, size.Z);
 		}
 
-		GPlayers.Add(Guid.Empty.ToString(), "Test Client A (Foo)");
-		GPlayers.Add(Guid.AllBitsSet.ToString(), "Test Client B (Bar)");
-		GPlayers.Add(string.Empty, "Test Client C (Baz)");
+		GPlayers.Add(Guid.Empty.ToString(), "Test Client A, (Foo)");
+		GPlayers.Add(Guid.AllBitsSet.ToString(), "Test Client B, (Bar)");
+		GPlayers.Add(string.Empty, "Test Client C, (Baz)");
 	}
 #endif
 }

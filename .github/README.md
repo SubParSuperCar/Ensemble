@@ -307,6 +307,10 @@ has no Vulkan support.
 Minimum macOS version: **11.0 (Big Sur)** on Intel, **13.0 (Ventura)** on Apple Silicon. Linux needs **glibc 2.35** or
 newer (e.g., Ubuntu 22.04, Debian 12, or Raspberry Pi OS Bookworm).
 
+The in-game web browser works on Linux only, through WPE WebKit: install it with your package manager, along with
+GStreamer's good plugins, without which pages play no sound (`gst-plugins-good` on Arch, `gstreamer1.0-plugins-good`
+on Debian and Ubuntu, `gstreamer1-plugins-good` on Fedora).
+
 The `arm64` builds run on 64-bit Arm Linux with Vulkan, such as a Raspberry Pi 4 or 5 on a 64-bit OS, and on Windows on
 Arm. Native message boxes aren't available there. On modest hardware, `perf_mod()` in the console trades looks for frame
 rate, and `set_watchdog_on(false, "slow")` keeps a long load from tripping the hang watchdog until

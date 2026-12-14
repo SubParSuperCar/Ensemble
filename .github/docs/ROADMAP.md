@@ -241,6 +241,10 @@ Spawned plots become live creations: welded assemblies simulated by one peer and
   masses at their positions, so it can update as pieces are placed
 - [x] (M) Anchors - an asset that freezes its assembly while it holds it, switched by a key
 - [ ] (M) Flip button - lets a seated simulator right the assembly their seat is on, beside the Spawn / Despawn button
+- [ ] (S) Seat proximity prompt - a Seat option, off by default, to sit only by holding a key (or pressing an on-screen
+  prompt) within reach of the seat, like Roblox's ProximityPrompt, rather than on touching it, so brushing past or
+  building near a seat doesn't seat anyone; the host still validates the seating, and the prompt's layout waits for
+  the owner
 
 Known hard parts:
 

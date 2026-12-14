@@ -679,7 +679,10 @@ yields, and `print` and returned values show what tables hold.
   The in-game history keeps the console's colors as styled runs (`AnsiText` reads its escape codes), which the log view
   tracks as segments of its document, so they move with each edit. The engine's own output (Godot's and its addons'
   errors, warnings, and prints) reaches the files and the log view too, through a Godot `Logger` (`EngineLog`); the
-  console and the editor already show it, so their sinks skip it.
+  console and the editor already show it, so their sinks skip it. Avalonia's own warnings and errors arrive through an
+  `ILogSink` (`AvaloniaLog`), its binding failures as debug. What native libraries and child processes (e.g., WPE
+  WebKit's web process) write straight to the terminal stays there: capturing the process's own output would pass
+  crash backtraces through a thread that dies with it.
 - **Watchdog:** a background thread fails fast if the main thread stops responding for a while, instead of hanging
   silently. The game's own blocking dialogs hold it off, and `set_watchdog_on(false, token)` does too (e.g., on hardware
   slow enough to stall that long while loading), until `set_watchdog_on(true, token)` with the same token.

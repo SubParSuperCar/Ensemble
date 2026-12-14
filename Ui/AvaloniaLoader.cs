@@ -17,6 +17,7 @@ using Avalonia.Rendering.Composition;
 using Estragonia;
 using Fonts.Avalonia.JetBrainsMono;
 using Godot;
+using Logger = Avalonia.Logging.Logger;
 #if !NATIVE_AOT || GODOT_LINUXBSD
 using EnsembleRoot.Common.Interop;
 #endif
@@ -60,8 +61,9 @@ public partial class AvaloniaLoader : Node
 					UseRegionDirtyRectClipping = true
 				})
 				.With(new GodotPlatformOptions { ProcessInterval = Ui.ProcessInterval })
-				.LogToTrace()
 				.SetupWithGodot();
+
+			Logger.Sink = new AvaloniaLog();
 
 			stopwatch.Stop();
 			Console.WriteLine(string.Create(

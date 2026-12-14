@@ -25,7 +25,7 @@ public sealed partial class WebBrowserView : UserControl, IViewFor<WebBrowserVie
 		OperatingSystem.IsLinux() &&
 		NativeLibrary.TryLoad(WpeLibraryName, out var handle) &&
 		(NativeLibrary.TryGetExport(handle, WpeLegacyApiExport, out _) ||
-			NativeLibrary.TryGetExport(handle, WpePlatformApiExport, out _)));
+		 NativeLibrary.TryGetExport(handle, WpePlatformApiExport, out _)));
 
 	private WebBrowserViewModel? _viewModel;
 

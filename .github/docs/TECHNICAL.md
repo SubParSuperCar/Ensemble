@@ -725,11 +725,13 @@ content versions leave room to migrate old saves.
   in for a material a C# property or Terrain3D types exactly.
 - **Every export** leaves out what only development uses: each preset's exclude filter drops the Rider addon and
   Terrain3D's editor UI, and publishing skips the documentation beside referenced assemblies.
-- **CI** (GitHub Actions): `test.yml` runs the tests and builds the server on every push; `bin.yml` builds every tag (or
-  on demand, which publishes nothing unless asked to push to itch.io), smoke-tests every package by booting a headless
-  server, publishes a release with checksums, and pushes the builds to itch.io; a tag with a suffix (`v1.2.3-rc.1`) is
-  a pre-release instead, which skips itch.io and the game's update check. `src.yml` publishes source archives, and
-  `cloc.yml` tracks lines of code. Dependabot keeps packages and actions current.
+- **CI** (GitHub Actions): `test.yml` runs the tests, builds the server, and hosts and joins a session from source on
+  every push (`.github/scripts/session-smoke.sh`); `bin.yml` builds every tag (or on demand, which publishes nothing
+  unless asked to push to itch.io), smoke-tests every package with the same script (a server build hosts, the regular
+  build joins; Windows boots a headless server instead), publishes a release with checksums, and pushes the builds to
+  itch.io; a tag with a suffix (`v1.2.3-rc.1`) is a pre-release instead, which skips itch.io and the game's update
+  check. `src.yml` publishes source archives, and `cloc.yml` tracks lines of code. Dependabot keeps packages and
+  actions current.
 - **Updates:** the game checks GitHub for newer releases on startup and offers each one once.
 
 ---

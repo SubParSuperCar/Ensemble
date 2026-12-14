@@ -338,6 +338,8 @@ Avalonia + Estragonia. MVVM, NavigatorService, ViewLocatorService in place.
 - [ ] (S) Audit global using static (Globals / Constants / GContext / Sentinels) - keep only what must be global
 - [x] (S) Fold bin.yml's repeated steps (checkout, Godot version, build ID, .NET and Godot setup, smoke tests) into YAML
   anchors, which GitHub Actions accepts (shared steps run in bash on Windows too)
+- [x] (S) Session smoke test - CI hosts a session and joins it headless, from source on every push and with the
+  packages it builds, failing on any logged error
 
 ## Later / big
 

@@ -40,3 +40,45 @@ jobs:
       # Server builds leave out code and packages that nothing else would notice them still depending on
       - name: Build server
         run: dotnet build EnsembleGame.csproj -c ExportRelease -p:EnsembleServer=true
+
+  # Hosts and joins a session from source, which catches runtime failures that builds and tests miss
+  session:
+    name: Session smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read Godot version
+        run: |
+          set -euo pipefail
+          version="$(sh .github/scripts/godot-version.sh)"
+          echo "GODOT_VERSION=${version}" >> "${GITHUB_ENV}"
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Set up Godot
+        run: .github/scripts/setup-godot.sh
+
+      - name: Neuter Terrain3D editor plugin
+        run: mv addons/terrain_3d/plugin.cfg addons/terrain_3d/plugin.cfg.off
+
+      - name: Disable threaded import
+        run: printf '\n[editor]\n\nimport/use_multiple_threads=false\n' >> project.godot
+
+      - name: Import
+        run: |
+          set -euo pipefail
+          dotnet build EnsembleGame.csproj
+          "${GODOT}" --headless --path . --import || true
+          "${GODOT}" --headless --path . --import || true
+
+      - name: Smoke test
+        run: .github/scripts/session-smoke.sh "${GODOT}" "${GODOT}"

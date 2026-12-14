@@ -47,16 +47,13 @@ jobs:
         with:
           persist-credentials: false
 
-      # The Godot editor keeps the SDK line in step with itself, so it's the one place the version is written. Godot
-      # names a release without a zero patch (4.8, not 4.8.0).
       - &godot-version
         name: Read Godot version
         shell: bash
         run: |
           set -euo pipefail
-          version="$(sed -n 's|.*Sdk="Godot.NET.Sdk/\([^"]*\)".*|\1|p' EnsembleGame.csproj)"
-          [ -n "${version}" ] || { echo "No Godot.NET.Sdk version in EnsembleGame.csproj" >&2; exit 1; }
-          echo "GODOT_VERSION=${version%.0}" >> "${GITHUB_ENV}"
+          version="$(sh .github/scripts/godot-version.sh)"
+          echo "GODOT_VERSION=${version}" >> "${GITHUB_ENV}"
 
       - &build-id
         name: Identify build
@@ -76,30 +73,9 @@ jobs:
       - name: Install NativeAOT toolchain
         run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
 
-      # Godot names the runner's architecture as the kernel does, except Arm's
       - &godot-linux
         name: Set up Godot
-        run: |
-          set -euo pipefail
-          arch="$(uname -m | sed 's/aarch64/arm64/')"
-          base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
-          curl -fsSL -o godot.zip "${base}/Godot_v${GODOT_VERSION}-stable_mono_linux_${arch}.zip"
-          curl -fsSL -o templates.tpz "${base}/Godot_v${GODOT_VERSION}-stable_mono_export_templates.tpz"
-          curl -fsSL -o SHA512-SUMS.txt "${base}/SHA512-SUMS.txt"
-          verify() {
-            [ "$(grep " ${2}\$" SHA512-SUMS.txt | cut -d' ' -f1)" = "$(shasum -a 512 "${1}" | cut -d' ' -f1)" ] ||
-              { echo "Checksum mismatch: ${2}" >&2; exit 1; }
-          }
-          verify godot.zip "Godot_v${GODOT_VERSION}-stable_mono_linux_${arch}.zip"
-          verify templates.tpz "Godot_v${GODOT_VERSION}-stable_mono_export_templates.tpz"
-          unzip -q godot.zip -d "${HOME}/godot"
-          unzip -q templates.tpz -d "${HOME}/tpl"
-          mkdir -p "${HOME}/.local/share/godot/export_templates"
-          mv "${HOME}/tpl/templates" "${HOME}/.local/share/godot/export_templates/${GODOT_VERSION}.stable.mono"
-          name="Godot_v${GODOT_VERSION}-stable_mono_linux"
-          bin="${HOME}/godot/${name}_${arch}/${name}.${arch}"
-          chmod +x "${bin}"
-          echo "GODOT=${bin}" >> "${GITHUB_ENV}"
+        run: .github/scripts/setup-godot.sh templates
 
       - &terrain3d
         name: Neuter Terrain3D editor plugin
@@ -163,17 +139,15 @@ jobs:
           chmod +x Ensemble.x86_64 Ensemble.sh
           zip -6 -ry "../Ensemble-${ID}-linux-x86_64-server.zip" .
 
+      # A server build hosts where there is one, and the regular build joins it
       - &smoke-linux
         name: Smoke test
         run: |
           set -euo pipefail
-          exe="./Ensemble.$(uname -m | sed 's/aarch64/arm64/')"
-          for dir in out server; do
-            [ -d "${dir}" ] || continue
-            (cd "${dir}" && timeout 120 "${exe}" --headless --quit-after 900 -- --port=7777) \
-              > smoke.log 2>&1 || { tail -50 smoke.log; exit 1; }
-            grep -qE 'Instantiated and added "?WorldHandle' smoke.log || { tail -50 smoke.log; exit 1; }
-          done
+          exe="Ensemble.$(uname -m | sed 's/aarch64/arm64/')"
+          host=out
+          [ ! -d server ] || host=server
+          .github/scripts/session-smoke.sh "${host}/${exe}" "out/${exe}"
 
       - name: Upload
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -268,12 +242,8 @@ jobs:
 
       - name: Smoke test
         run: |
-          set -euo pipefail
-          for dir in out server; do
-            perl -e 'alarm shift; exec @ARGV' 120 "${dir}/Ensemble.app/Contents/MacOS/Ensemble" \
-              --headless --quit-after 900 -- --port=7777 > smoke.log 2>&1 || { tail -50 smoke.log; exit 1; }
-            grep -qE 'Instantiated and added "?WorldHandle' smoke.log || { tail -50 smoke.log; exit 1; }
-          done
+          .github/scripts/session-smoke.sh server/Ensemble.app/Contents/MacOS/Ensemble \
+            out/Ensemble.app/Contents/MacOS/Ensemble
 
       - name: Upload
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

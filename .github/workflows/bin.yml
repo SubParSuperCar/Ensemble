@@ -143,7 +143,7 @@ jobs:
         run: |
           set -euo pipefail
           cd out
-          rm -f ./*.pdb ./*.dbg ./*.xml
+          rm -f ./*.pdb ./*.dbg
           zip -6 -ry "../Ensemble-${ID}-linux-${ARCH}.zip" .
 
       - name: Export server
@@ -159,7 +159,7 @@ jobs:
           cd server
           shopt -s nullglob
           for d in data_*/; do cp -a "${d}." . && find "${d}" -mindepth 1 -delete; done
-          rm -f ./*.pdb ./*.dbg ./*.xml
+          rm -f ./*.pdb ./*.dbg
           chmod +x Ensemble.x86_64 Ensemble.sh
           zip -6 -ry "../Ensemble-${ID}-linux-x86_64-server.zip" .
 
@@ -380,7 +380,7 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $false
           Set-Location out
-          Remove-Item *.pdb, *.xml -Force -ErrorAction SilentlyContinue
+          Remove-Item *.pdb -Force -ErrorAction SilentlyContinue
           7z a -tzip -mx=5 -mmt=on "..\Ensemble-${env:ID}-windows-${env:ARCH}.zip" . > $null
 
       - name: Export server
@@ -401,7 +401,7 @@ jobs:
             Copy-Item "$($_.FullName)\*" . -Recurse -Force
             Remove-Item "$($_.FullName)\*" -Recurse -Force
           }
-          Remove-Item *.pdb, *.xml -Force -ErrorAction SilentlyContinue
+          Remove-Item *.pdb -Force -ErrorAction SilentlyContinue
           7z a -tzip -mx=5 -mmt=on "..\Ensemble-${env:ID}-windows-x86_64-server.zip" . > $null
 
       - &smoke-windows

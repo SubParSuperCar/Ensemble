@@ -109,19 +109,8 @@ public partial class Main : Node
 
 	public static void FailFast(Exception? exception = null)
 	{
-		try
-		{
-			TinyDialogs.Beep();
-
-			TinyDialogs.NotifyPopup(
-				NotificationIconType.Error, "Ensemble Crashed",
-				"Ensemble crashed. Please contact the developer(s) or review the logs. " +
-				"Run the game in a console (Command Prompt, PowerShell, Terminal, etc.) to view stdout/stderr.");
-		}
-		catch (Exception notifyException)
-		{
-			PCall(() => Log.Error(notifyException, "Failed to show crash popup"));
-		}
+		if (!IsHeadlessServer)
+			ShowCrashPopup();
 
 		PCall(Log.CloseAndFlush);
 		Environment.FailFast(null, exception);
@@ -129,6 +118,10 @@ public partial class Main : Node
 
 	public static bool AskUser(string title, string message)
 	{
+		// No one can answer a headless process, where tinyfd would wait on the console, so it answers No
+		if (IsHeadlessServer)
+			return false;
+
 		var token = new object();
 		Watchdog.Suspension.Acquire(token);
 
@@ -149,6 +142,23 @@ public partial class Main : Node
 
 	public static string FormatFailureMessage(string action, Exception exception, string consequence) =>
 		$"{action}:\n\n{exception}\n\nContinue anyway?\n{consequence}";
+
+	private static void ShowCrashPopup()
+	{
+		try
+		{
+			TinyDialogs.Beep();
+
+			TinyDialogs.NotifyPopup(
+				NotificationIconType.Error, "Ensemble Crashed",
+				"Ensemble crashed. Please contact the developer(s) or review the logs. " +
+				"Run the game in a console (Command Prompt, PowerShell, Terminal, etc.) to view stdout/stderr.");
+		}
+		catch (Exception exception)
+		{
+			PCall(() => Log.Error(exception, "Failed to show crash popup"));
+		}
+	}
 
 	private static void PCall(Action action)
 	{

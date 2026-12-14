@@ -15,6 +15,9 @@
 
     <LaunchScriptExt>sh</LaunchScriptExt>
     <LaunchScriptExt Condition="$([MSBuild]::IsOSPlatform('Windows'))">cmd</LaunchScriptExt>
+
+    <!-- Exports leave out the documentation beside referenced assemblies (Avalonia.Skia.xml), which only IDEs read -->
+    <PublishReferencesDocumentationFiles>false</PublishReferencesDocumentationFiles>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Debug' Or '$(Configuration)' == 'Release'">
@@ -78,7 +81,10 @@
     <PackageReference Include="Serilog.Sinks.File"/>
     <PackageReference Include="Serilog.Sinks.File.Header"/>
     <PackageReference Include="System.Threading.RateLimiting"/>
-    <PackageReference Include="TinyDialogsNet"/>
+    <PackageReference Include="TinyDialogsNet">
+      <!-- A server is always headless, where no dialog opens, so it ships without the native library -->
+      <ExcludeAssets Condition="'$(EnsembleServer)' == 'true'">native</ExcludeAssets>
+    </PackageReference>
     <PackageReference Include="ZstdSharp.Port"/>
   </ItemGroup>
 

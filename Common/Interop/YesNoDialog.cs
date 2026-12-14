@@ -8,7 +8,8 @@ namespace EnsembleRoot.Common.Interop;
 ///     TinyDialogsNet 2.0.0 passes tinyfd Yes as the default for <see cref="MessageBoxButton.No" /> in yes / no boxes,
 ///     so Enter answered Yes; this sets the default itself. Windows and macOS honor it, but tinyfd can't set one for
 ///     zenity or kdialog, which focus Yes. It blocks the calling thread until answered, and a box that can't open
-///     (e.g., without a dialog tool on Linux) answers No. tinyfd rejects quotes, so the message drops them.
+///     (e.g., without a dialog tool on Linux) asks in the terminal the game runs in, if any, or else answers No. tinyfd
+///     rejects quotes, so the message drops them.
 /// </remarks>
 internal static class YesNoDialog
 {

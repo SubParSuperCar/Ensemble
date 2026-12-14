@@ -14,7 +14,7 @@
         <Border Effect="{DynamicResource StrokeEffect}">
             <Border Effect="{DynamicResource StrokeEffect}">
                 <TextBlock
-                    Text="The web view is not rendering.&#x0a;It currently needs Linux and WPE WebKit 2.52 or older."
+                    Text="The web view is not rendering.&#x0a;It currently needs Linux and WPE WebKit."
                     Foreground="White"
                     HorizontalAlignment="Center" VerticalAlignment="Center"
                     FontSize="32" FontWeight="SemiBold"

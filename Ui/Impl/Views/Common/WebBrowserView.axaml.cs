@@ -15,14 +15,17 @@ public sealed partial class WebBrowserView : UserControl, IViewFor<WebBrowserVie
 	private const double NavigatingSpeedRatio = 2d;
 
 	private const string WpeLibraryName = "libWPEWebKit-2.0.so.1";
-	private const string WpeLegacyBackendExport = "webkit_web_view_backend_new";
+	private const string WpeLegacyApiExport = "webkit_web_view_backend_new";
+	private const string WpePlatformApiExport = "webkit_web_view_get_wpe_view";
 
 	// Estragonia has no native window to host web views in, so only WPE WebKit's offscreen adapter can render. That
-	// adapter (as of Avalonia 12.1.1) also needs WPE WebKit's legacy libwpe backend API, which 2.54 dropped.
+	// adapter drives either WPE WebKit's legacy libwpe API, which 2.54 dropped, or its WPEPlatform API, which it
+	// prefers from 2.54 on (as of Avalonia's WebView 12.1.2)
 	private static readonly Lazy<bool> IsSupported = new(static () =>
 		OperatingSystem.IsLinux() &&
 		NativeLibrary.TryLoad(WpeLibraryName, out var handle) &&
-		NativeLibrary.TryGetExport(handle, WpeLegacyBackendExport, out _));
+		(NativeLibrary.TryGetExport(handle, WpeLegacyApiExport, out _) ||
+			NativeLibrary.TryGetExport(handle, WpePlatformApiExport, out _)));
 
 	private WebBrowserViewModel? _viewModel;
 
@@ -38,7 +41,8 @@ public sealed partial class WebBrowserView : UserControl, IViewFor<WebBrowserVie
 
 		// Never attached, it never starts an adapter, which leaves the explanation beneath it showing
 		Log.Information(
-			"Web view unsupported: needs Linux and {Library} with {Export}", WpeLibraryName, WpeLegacyBackendExport);
+			"Web view unsupported: needs Linux and {Library} with {LegacyExport} or {PlatformExport}", WpeLibraryName,
+			WpeLegacyApiExport, WpePlatformApiExport);
 
 		((Panel)WebView.Parent!).Children.Remove(WebView);
 	}

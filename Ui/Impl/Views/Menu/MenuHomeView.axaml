@@ -110,7 +110,7 @@
                 <Button
                     Content="Web Browser"
                     Command="{Binding GoToWebBrowserCommand}"
-                    ToolTip.Tip="Opens the web browser.&#x0a;It currently needs Linux and WPE WebKit 2.52 or older (install it via your package manager)." />
+                    ToolTip.Tip="Opens the web browser.&#x0a;It currently needs Linux and WPE WebKit (install it via your package manager)." />
 
                 <Border Classes="danger">
                     <Button

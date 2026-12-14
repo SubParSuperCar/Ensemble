@@ -11,6 +11,15 @@
         <Setter Property="Background" Value="{DynamicResource HighlightBrush}" />
     </Style>
 
+    <!-- SimpleTheme turns a visited link a fixed purple, apart from the accent -->
+    <Style Selector="HyperlinkButton:visited /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Foreground" Value="{DynamicResource ThemeAccentBrush}" />
+    </Style>
+
+    <Style Selector="HyperlinkButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Foreground" Value="{DynamicResource HighlightBrush}" />
+    </Style>
+
     <!-- The flyouts' gap from what opens them, which SimpleTheme's drop-down lists lack -->
     <Style Selector="ComboBox /template/ Popup#PART_Popup">
         <Setter Property="Placement" Value="Top" />

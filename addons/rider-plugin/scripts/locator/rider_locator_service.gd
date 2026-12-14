@@ -75,7 +75,8 @@ func _apply_installation(index: int) -> bool:
 
 func find_installation(path: String) -> int:
 	for index in _installations_found.size():
-		if EditorSettingsUtil.resolve_app_bundle_path(_installations_found[index].get("path", "")) == EditorSettingsUtil.resolve_app_bundle_path(path):
+		if EditorSettingsUtil.resolve_app_bundle_path(
+			_installations_found[index].get("path", "")) == EditorSettingsUtil.resolve_app_bundle_path(path):
 			return index
 	return -1
 
@@ -116,7 +117,8 @@ func _on_selection_changed() -> void:
 	_apply_installation(selected_index - 1)
 
 func _convert_exec_path_to_app_bundle(path: String) -> String:
-	_last_exec_path = EditorSettingsUtil.resolve_app_bundle_path(path) if EditorSettingsUtil.is_rider_path(path) else path
+	_last_exec_path = EditorSettingsUtil.resolve_app_bundle_path(path) if EditorSettingsUtil.is_rider_path(
+		path) else path
 	if _last_exec_path != path:
 		EditorInterface.get_editor_settings().set_setting(EditorSettingsUtil.EXEC_PATH_SETTING, _last_exec_path)
 	return _last_exec_path

@@ -12,7 +12,8 @@ static func resolve_loadable_gdextension(gdextension_path: String) -> String:
 	var cached_dir := _cached_rd_dir(source_dir)
 	var sync_error := _sync_dir(source_dir, cached_dir)
 	if sync_error != OK:
-		push_warning("[RIDER RD] Failed to sync godot-rd to the editor cache (%s): %s. Trying the original path." % [error_string(sync_error), gdextension_path])
+		push_warning("[RIDER RD] Failed to sync godot-rd to the editor cache (%s): %s. Trying the original path." % [
+			error_string(sync_error), gdextension_path])
 		return gdextension_path
 	var cached_gdextension_path := cached_dir.path_join(gdextension_path.get_file())
 	print_verbose("[RIDER RD] Using cached godot-rd extension: " + cached_gdextension_path)
@@ -27,13 +28,15 @@ static func _is_dir_writable(dir: String) -> bool:
 	probe_file.close()
 	var remove_error := DirAccess.remove_absolute(probe_path)
 	if remove_error != OK:
-		print_verbose("[RIDER RD] Failed to remove writable probe from godot-rd directory: " + error_string(remove_error))
+		print_verbose(
+			"[RIDER RD] Failed to remove writable probe from godot-rd directory: " + error_string(remove_error))
 		return false
 	return true
 
 static func _cached_rd_dir(source_dir: String) -> String:
 	var source_dir_hash := source_dir.simplify_path().md5_text()
-	return EditorInterface.get_editor_paths().get_cache_dir().path_join("rider-godot").path_join(source_dir_hash).path_join("godot-rd")
+	return EditorInterface.get_editor_paths().get_cache_dir().path_join("rider-godot").path_join(
+		source_dir_hash).path_join("godot-rd")
 
 static func _sync_dir(src: String, dst: String) -> Error:
 	var make_dir_error := DirAccess.make_dir_recursive_absolute(dst)

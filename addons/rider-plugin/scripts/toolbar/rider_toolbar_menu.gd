@@ -1,6 +1,6 @@
 @tool
 extends MenuButton
-class_name RiderToolbarMenu # do not rename - it is used from godot-rd
+class_name RiderToolbarMenu  # do not rename - it is used from godot-rd
 
 enum MenuItemId {
 	START_RIDER,
@@ -25,7 +25,7 @@ var _popup_menu: PopupMenu
 var _installation_menu: PopupMenu
 
 func setup(plugin_dir: String, plugin_cfg_path: String, preset_applier: PresetApplier, is_active: bool,
-		locator_service: RiderLocatorService, rd_loader: RdLoader) -> void:
+	locator_service: RiderLocatorService, rd_loader: RdLoader) -> void:
 	_editor_settings = EditorInterface.get_editor_settings()
 	_plugin_cfg_path = plugin_cfg_path
 	_preset_applier = preset_applier
@@ -34,7 +34,8 @@ func setup(plugin_dir: String, plugin_cfg_path: String, preset_applier: PresetAp
 	_is_active = is_active
 
 	# DPITexture processes the SVG source for the current editor scale, the same way the built-in editor icons do.
-	icon = DPITexture.create_from_string(FileAccess.get_file_as_string(plugin_dir.path_join("icons/RiderRobot.svg")), EditorInterface.get_editor_scale())
+	icon = DPITexture.create_from_string(FileAccess.get_file_as_string(plugin_dir.path_join("icons/RiderRobot.svg")),
+		EditorInterface.get_editor_scale())
 	add_theme_color_override("icon_normal_color", Color.WHITE)
 	add_theme_color_override("icon_hover_color", Color.WHITE)
 	add_theme_color_override("icon_pressed_color", Color.WHITE)

@@ -65,6 +65,11 @@ public partial class Main : Node
 
 		if (ReferenceEquals(Instance, this))
 			Instance = null;
+
+		// Finalizers release Godot objects, and one running while the engine tears down segfaults the process, so the
+		// pending ones run while it still stands
+		GC.Collect();
+		GC.WaitForPendingFinalizers();
 	}
 
 	public override void _Notification(int what)

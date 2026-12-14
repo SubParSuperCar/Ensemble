@@ -378,6 +378,12 @@ Avalonia + Estragonia. MVVM, NavigatorService, ViewLocatorService in place.
       milliseconds
     - Full access cuts both ways: a snippet can corrupt state or crash the game. Lua's `io` and `os` are unrestricted
       already, so the trust model is the same: it's your own console
+- [ ] (M) GDScript mode for the Code Editor - Godot compiles GDScript at runtime (a `GDScript` with its `source_code`
+  set, `reload()`, then a method called on an instance), which, unlike C#, needs no JIT, so it would work in every
+  build, releases included (to verify in an export first). A snippet reaches the whole engine API (the scene tree,
+  nodes, servers) and the game's C# nodes through what Godot sees of them (their methods, properties, and signals), but
+  not plain C# types (Core, services) without a binding. It runs on the main thread, its errors come back through the
+  engine log, and it shares Lua's and C#'s trust model
 - [ ] (L) Logic - components that plug into assets like motors (buttons, levers, AND / OR / NAND gates, arithmetic),
   so signals drive creations at variable speeds (Mechanica and Benchwork on Roblox), a large expansion of the game
 - [ ] (L) In-world screens (low priority) - Avalonia UI rendered onto 3D meshes, e.g., a "monitor" asset showing the

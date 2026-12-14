@@ -220,6 +220,11 @@ Spawned plots become live creations: welded assemblies simulated by one peer and
 - [ ] (S) Wide detection - a Hover Thruster option to sense with a shape cast as wide as its face instead of one ray
 - [ ] (M) More assets - rope, conveyors, control surfaces, ballast and helium, a magnet (poles that attract and repel,
   maybe metal materials), lights, a gyro, text blocks, and later a camera
+- [ ] (M) Light blocks - a point light and a spot light (headlights) with color, brightness, range, and cone
+  properties, and a key that toggles them as an asset state, so every peer sees it. Performance first, for older
+  laptops as much as fast desktops: the Mobile renderer caps the lights that reach each mesh and renders every
+  shadowed light into its shadow atlas, so shadows start off, lights fade out with distance, and a budget (per plot,
+  capped by the host) and a quality setting (honored by `perf_mod()`) bound the cost; measure before choosing limits
 - [ ] (M) Offsetter - two sides held at a fixed offset, by default retracted half a cube like Plane Crazy's Motor Lock
   (so what's built flush stops touching), with properties for any linear and angular offset. Design:
     - It's a jointed asset like the Suspension: each side is a piece that welds to its own neighbors, so welding
@@ -326,6 +331,10 @@ Avalonia + Estragonia. MVVM, NavigatorService, ViewLocatorService in place.
       (2,000 instances: 453 KB to 277 KB)
     - [x] Magic values: the envelope's `ENSV` stays, but a save without compression, encryption, or a checksum is its
       bare payload, so a plain JSON save is a JSON file and a plain binary one starts with its own `ENSB`
+- [ ] (S) Euler rotations in saves? - degrees would read and hand-edit better in the JSON format than quaternions, but
+  quaternions stay exact and unambiguous for any orientation, need no axis order, and cost little (rotations repeat,
+  so compression takes most of their size). Worth it, if at all, as the JSON format's form only (a fixed axis order,
+  values rounded to the rotation steps), with the binary format and the game keeping quaternions
 - [ ] (M) Save migrations - each save records the game version that wrote it, beside its content `Version`, and loading
   passes older saves through a translation layer, one step per change, so renamed or re-meant properties (the Piston's
   `targetLength` becoming `maxLength`, measured from fully in), moved origins (the Seat's) or faces (the Hover

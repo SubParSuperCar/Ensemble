@@ -16,6 +16,7 @@ namespace EnsembleRoot.Sessions.Transports;
 /// <remarks>
 ///     Closing waits briefly for queued reliable packets (e.g., a session-ended notice) to be acknowledged.
 /// </remarks>
+#pragma warning disable CA1001
 public sealed class EnetSession(SceneMultiplayer multiplayer, ISessionConfig config, string version)
 	: ISession, IPortMappingSession
 {
@@ -267,3 +268,4 @@ public sealed class EnetSession(SceneMultiplayer multiplayer, ISessionConfig con
 
 	private void OnFailed(string reason) => Failed?.Invoke(reason);
 }
+#pragma warning restore CA1001

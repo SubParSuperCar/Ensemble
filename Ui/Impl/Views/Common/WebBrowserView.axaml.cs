@@ -20,7 +20,7 @@ public sealed partial class WebBrowserView : UserControl, IViewFor<WebBrowserVie
 
 	// Estragonia has no native window to host web views in, so only WPE WebKit's offscreen adapter can render. That
 	// adapter drives either WPE WebKit's legacy libwpe API, which 2.54 dropped, or its WPEPlatform API, which it
-	// prefers from 2.54 on (as of Avalonia's WebView 12.1.2)
+	// prefers from 2.54 on (as of Avalonia's WebView 12.1.2).
 	private static readonly Lazy<bool> IsSupported = new(static () =>
 		OperatingSystem.IsLinux() &&
 		NativeLibrary.TryLoad(WpeLibraryName, out var handle) &&
@@ -58,6 +58,10 @@ public sealed partial class WebBrowserView : UserControl, IViewFor<WebBrowserVie
 
 	protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
 	{
+		// The web view's own teardown leaves the page's process running until the game quits, playing what it played
+		if (WebView.TryGetPlatformHandle() is ILinuxWpePlatformHandle { WebKitWebView: not 0 and var webView })
+			TerminateWebProcess(webView);
+
 		base.OnDetachedFromVisualTree(e);
 		InputSink.Sink.Release(this);
 	}
@@ -112,4 +116,9 @@ public sealed partial class WebBrowserView : UserControl, IViewFor<WebBrowserVie
 
 	private void OnWebViewAdapterDestroyed(object? sender, WebViewAdapterEventArgs e) =>
 		Log.Debug("WebView adapter destroyed");
+
+#pragma warning disable SYSLIB1054
+	[DllImport(WpeLibraryName, EntryPoint = "webkit_web_view_terminate_web_process")]
+	private static extern void TerminateWebProcess(nint webView);
+#pragma warning restore SYSLIB1054
 }

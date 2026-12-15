@@ -75,7 +75,8 @@ public partial class SessionManager
 			return;
 
 		for (var i = 0; i < peerIds.Length; i++)
-			GetPeer(peerIds[i])?.SetStats(pings[i], packetLosses[i], idleSeconds[i]);
+			if (GetPeer(peerIds[i]) is { } peer)
+				SetPeerStats(peer, pings[i], packetLosses[i], idleSeconds[i]);
 	}
 
 	private bool IsPeerConnected(int peerId) => Multiplayer.GetPeers().Contains(peerId);
@@ -187,9 +188,9 @@ public partial class SessionManager
 			var idleSeconds = (int)Stopwatch.GetElapsedTime(peer.LastActiveTimestamp).TotalSeconds;
 
 			if (peer.IsHost)
-				peer.SetStats(0, 0, idleSeconds);
+				SetPeerStats(peer, 0, 0, idleSeconds);
 			else
-				peer.SetStats(session.GetPing(peer.Id), session.GetPacketLoss(peer.Id), idleSeconds);
+				SetPeerStats(peer, session.GetPing(peer.Id), session.GetPacketLoss(peer.Id), idleSeconds);
 		}
 
 		RpcRegistered(

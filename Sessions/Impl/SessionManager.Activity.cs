@@ -59,6 +59,20 @@ public partial class SessionManager
 		EnqueueRpc(senderId, 1, () => GetPeer(senderId)?.LastActiveTimestamp = Stopwatch.GetTimestamp());
 	}
 
+	private static void SetPeerStats(Peer peer, int pingMs, int packetLossPercent, int idleSeconds)
+	{
+		var wasIdle = peer.IsIdle;
+		peer.SetStats(pingMs, packetLossPercent, idleSeconds);
+
+		if (peer.IsIdle == wasIdle)
+			return;
+
+		if (peer.IsIdle)
+			Log.Debug("Peer {PeerId} went idle, without input for {IdleSeconds} s", peer.Id, peer.IdleSeconds);
+		else
+			Log.Debug("Peer {PeerId} is active again", peer.Id);
+	}
+
 	private void KickIdlePeers()
 	{
 		if (Config is not HostConfig { IdleTimeout: { } timeout })

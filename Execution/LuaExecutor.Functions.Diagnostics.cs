@@ -3,7 +3,6 @@ using System.Globalization;
 using System.Text;
 using EnsembleRoot.Common.Logging;
 using EnsembleRoot.Common.Utils;
-using EnsembleRoot.Scripts.Watchdog;
 using Godot;
 using Lua;
 using Serilog;
@@ -86,8 +85,8 @@ public static partial class LuaExecutor
 		GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, true, true);
 		GC.WaitForPendingFinalizers();
 		GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, true, true);
-
 		stopwatch.Stop();
+
 		var after = GC.GetTotalMemory(false);
 		var reclaimed = Math.Max(0, before - after);
 
@@ -141,9 +140,9 @@ public static partial class LuaExecutor
 
 		// Holds are told apart by reference, and each call brings its own copy of the token
 		var token = string.Intern(context.GetArgument<string>(1));
-		var hasChanged = isOn ? Watchdog.Suspension.Release(token) : Watchdog.Suspension.Acquire(token);
+		var hasChanged = isOn ? HangDetection.Suspension.Release(token) : HangDetection.Suspension.Acquire(token);
 
-		var count = Watchdog.Suspension.Count;
+		var count = HangDetection.Suspension.Count;
 
 		if (count is 0)
 			Log.Information("Watchdog on");
@@ -165,6 +164,7 @@ public static partial class LuaExecutor
 		}
 
 		Log.Information("Tracing frames for {Seconds} s...", seconds);
+
 		FrameTrace trace;
 
 		PauseBudget();

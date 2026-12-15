@@ -78,6 +78,21 @@
   <!-- Globals -->
   <Disallowed From="EnsembleRoot.Globals.*" To="EnsembleRoot.Execution.*"/>
 
+  <!-- Main: loads autoloads through their registry, so it needs no layer above Sessions -->
+  <Disallowed From="EnsembleRoot" To="EnsembleRoot.GdCore.*"/>
+  <Disallowed From="EnsembleRoot" To="EnsembleRoot.Replication.*"/>
+  <Disallowed From="EnsembleRoot" To="EnsembleRoot.Scripts.*"/>
+  <Disallowed From="EnsembleRoot" To="EnsembleRoot.Tooling.*"/>
+  <Disallowed From="EnsembleRoot" To="EnsembleRoot.Execution.*"/>
+  <Disallowed From="EnsembleRoot" To="EnsembleRoot.Globals.*"/>
+
+  <!-- Children may use their parent namespace, Main's, implicitly; the foundation, GdCore, and Sessions may not -->
+  <Disallowed From="EnsembleRoot.Autoloading.*" To="EnsembleRoot"/>
+  <Disallowed From="EnsembleRoot.Common.*" To="EnsembleRoot"/>
+  <Disallowed From="EnsembleRoot.Saving.*" To="EnsembleRoot"/>
+  <Disallowed From="EnsembleRoot.GdCore.*" To="EnsembleRoot"/>
+  <Disallowed From="EnsembleRoot.Sessions.*" To="EnsembleRoot"/>
+
   <!-- Only Ui may depend on Ui or its frameworks -->
   <Disallowed From="EnsembleRoot" To="EnsembleRoot.Ui.*"/>
   <Disallowed From="EnsembleRoot" To="Avalonia.*"/>

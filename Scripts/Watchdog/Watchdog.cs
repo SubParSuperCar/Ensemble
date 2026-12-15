@@ -10,7 +10,8 @@ namespace EnsembleRoot.Scripts.Watchdog;
 /// <summary>Fails fast when the main thread stops sending heartbeats for too long, i.e., when it hangs.</summary>
 /// <remarks>
 ///     Heartbeats come from <see cref="_Process" />, which keeps running while the scene tree is paused. To block the
-///     main thread on purpose, hold <see cref="Suspension" /> for the duration. An attached debugger also suspends it.
+///     main thread on purpose, hold <see cref="HangDetection.Suspension" /> for the duration. An attached debugger
+///     also suspends it.
 /// </remarks>
 [GlobalClass]
 [Autoload(Order = AutoloadOrder.Last, FailurePolicy = AutoloadFailurePolicy.AskUser)]
@@ -29,9 +30,6 @@ public partial class Watchdog : Node, IAutoload
 
 	private readonly CancellationTokenSource _cts = new();
 	private Thread? _pollThread;
-
-	/// <summary>Suspends hang detection while held by any owner. Thread-safe.</summary>
-	public static OwnershipFlag Suspension { get; } = new();
 
 	public void Initialize()
 	{
@@ -87,7 +85,9 @@ public partial class Watchdog : Node, IAutoload
 			var missCount = 0;
 
 			while (!_cts.Token.WaitHandle.WaitOne(PollInterval))
-				if (Interlocked.Exchange(ref _heartbeatFlag, 0) is 1 || Suspension.IsSet || Debugger.IsAttached)
+				if (
+					Interlocked.Exchange(ref _heartbeatFlag, 0) is 1 || HangDetection.IsSuspended ||
+					Debugger.IsAttached)
 					missCount = 0;
 				else
 					OnMissed(++missCount);

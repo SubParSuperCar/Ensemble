@@ -5,7 +5,6 @@ using EnsembleRoot.Common.Audio;
 using EnsembleRoot.Common.Interop;
 using EnsembleRoot.Common.Text;
 using EnsembleRoot.Common.Utils;
-using EnsembleRoot.Scripts.Watchdog;
 using EnsembleRoot.Sessions;
 using Godot;
 using Serilog;
@@ -128,7 +127,7 @@ public partial class Main : Node
 			return false;
 
 		var token = new object();
-		Watchdog.Suspension.Acquire(token);
+		HangDetection.Suspension.Acquire(token);
 
 		try
 		{
@@ -141,7 +140,7 @@ public partial class Main : Node
 		}
 		finally
 		{
-			Watchdog.Suspension.Release(token);
+			HangDetection.Suspension.Release(token);
 		}
 	}
 
@@ -341,6 +340,7 @@ public partial class Main : Node
 	private void LoadAutoloads()
 	{
 		var stopwatch = Stopwatch.StartNew();
+
 		var definitions = AutoloadRegistry.GetAll()
 			.Where(static definition => (definition.Attribute.Scope & RuntimeScope) is not AutoloadScope.None)
 			.OrderBy(static definition => definition.Attribute.Order);
@@ -369,8 +369,8 @@ public partial class Main : Node
 		try
 		{
 			var stopwatch = Stopwatch.StartNew();
-			instance = definition.Factory();
 
+			instance = definition.Factory();
 			instance.Name = fullName[(fullName.IndexOf('.', StringComparison.Ordinal) + 1)..].Replace('.', '-');
 
 			stage = AutoloadLoadStage.AddChild;

@@ -19,6 +19,7 @@ public sealed partial class LuaEditorView : UserControl, IViewFor<LuaEditorViewM
 	private const ThemeName SyntaxTheme = ThemeName.OneDark;
 	private const int IndentationSize = 2;
 	private const int RulerPosition = 60;
+
 	private TextMate.Installation? _textMate;
 
 	public LuaEditorView()

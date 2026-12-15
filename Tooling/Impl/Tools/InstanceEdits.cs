@@ -25,13 +25,13 @@ internal static class InstanceEdits
 
 		public void Remove(IEnumerable<GdInstance> instances)
 		{
-			InstanceSpec[] specs = [.. instances.Select(Capture)];
+			var specs = instances.Select(Capture).ToArray();
 			history.Do(() => SubmitRemove(specs), () => SubmitAdd(specs));
 		}
 
 		public void Clear(GdInstances instances)
 		{
-			InstanceSpec[] specs = [.. instances.Source.All.Select(GdInstance.From).Select(Capture)];
+			var specs = instances.Source.All.Select(GdInstance.From).Select(Capture).ToArray();
 			history.Do(static () => new ClearInstancesAction().Submit(), () => SubmitAdd(specs));
 		}
 
@@ -65,7 +65,7 @@ internal static class InstanceEdits
 
 	private static void SubmitRemove(IReadOnlyList<InstanceSpec> specs)
 	{
-		InstanceReference[] references = [.. Find(specs).Select(static match => match.Reference)];
+		var references = Find(specs).Select(static match => match.Reference).ToArray();
 
 		foreach (var chunk in references.Chunk(RemoveInstancesAction.MaxCount))
 			new RemoveInstancesAction(chunk).Submit();

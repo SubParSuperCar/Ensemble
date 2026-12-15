@@ -1,9 +1,6 @@
 using System.Runtime.InteropServices;
 using Godot;
 
-// ReSharper disable ForeachCanBeConvertedToQueryUsingAnotherGetEnumerator
-// ReSharper disable ForeachCanBePartlyConvertedToQueryUsingAnotherGetEnumerator
-
 namespace EnsembleRoot.Scripts.Plots.Placement;
 
 /// <summary>A uniform spatial hash of boxes, so placement and welding only test the boxes near one.</summary>
@@ -58,6 +55,7 @@ public sealed class ObbGrid
 	{
 		Query(box, _candidates);
 
+		// ReSharper disable once ForeachCanBeConvertedToQueryUsingAnotherGetEnumerator
 		foreach (var candidate in _candidates)
 			if (box.Overlaps(candidate))
 				return true;
@@ -97,6 +95,7 @@ public sealed class ObbGrid
 					if (!_cells.TryGetValue(new Vector3I(x, y, z), out var ids))
 						continue;
 
+					// ReSharper disable once ForeachCanBePartlyConvertedToQueryUsingAnotherGetEnumerator
 					foreach (var id in ids)
 						if (_visited.Add(id))
 							results.Add(id);

@@ -39,7 +39,7 @@ public partial class PlotManager
 		if (_sinceArbitrationReview < ArbitrationReviewInterval)
 			return;
 
-		_sinceArbitrationReview = 0;
+		_sinceArbitrationReview = 0d;
 
 		_creations.Clear();
 

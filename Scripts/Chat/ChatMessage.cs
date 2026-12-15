@@ -1,4 +1,5 @@
 using EnsembleRoot.Common.Text;
+using EnsembleRoot.Common.Utils;
 using Godot;
 using Godot.Collections;
 
@@ -17,7 +18,7 @@ public partial class ChatMessage : RefCounted
 	public string Text { get; init; } = string.Empty;
 
 	public DateTimeOffset UtcPostedAt { get; init; } = GTimeProvider.GetUtcNow();
-	public double UtcPostedAtUnix => UtcPostedAt.ToUnixTimeMilliseconds() / 1000d;
+	public double UtcPostedAtUnix => UtcPostedAt.ToUnixSeconds();
 
 	public bool IsNotice => SenderId.Length is 0;
 	public Color SenderColor => NametagColors.For(SenderName);

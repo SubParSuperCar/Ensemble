@@ -62,6 +62,7 @@ public readonly record struct AddInstancesAction(IReadOnlyList<InstanceSpec> Ins
 	{
 		var plot = source.Plot!;
 		var handle = GPlotManager.GetHandle(plot.Id);
+
 		var skippedCount = 0;
 
 		// Each one is placed against those before it, so overlaps and quotas within the batch hold too

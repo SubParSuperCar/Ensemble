@@ -134,7 +134,8 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
 
-                                <!-- The reset button's room is kept while it's hidden, so no editor moves when it shows -->
+                                <!-- The reset button's room is kept while it's hidden,
+                                     so no editor moves when it shows -->
                                 <DockPanel
                                     HorizontalSpacing="2"
                                     MinWidth="{DynamicResource NameMinWidth}" MaxWidth="{DynamicResource NameMaxWidth}"
@@ -157,7 +158,7 @@
                                     <PathIcon
                                         DockPanel.Dock="Right"
                                         Data="{StaticResource WarningIcon}"
-                                        ToolTip.Tip="The selected assets differ in this property. Setting it sets it on all of them."
+                                        ToolTip.Tip="The selected assets differ in this property.&#x0a;Setting it sets it on all of them."
                                         Background="Transparent"
                                         VerticalAlignment="Center"
                                         Width="16" Height="16"

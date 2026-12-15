@@ -202,7 +202,7 @@ public partial class AssetHandle : StaticBody3D
 
 	/// <summary>
 	///     Reads a length property as meters, clamped like <see cref="GetNumberProperty" />: properties hold lengths in
-	///     grid units, the ones ConstructTool snaps to, so players set them in the units they build with.
+	///     grid units, the ones placement snaps to, so players set them in the units they build with.
 	/// </summary>
 	protected float GetLengthProperty(string key, float min, float max) =>
 		GridToWorldScale * GetNumberProperty(key, min / GridToWorldScale, max / GridToWorldScale);

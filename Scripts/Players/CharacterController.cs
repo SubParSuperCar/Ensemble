@@ -2,7 +2,6 @@ using EnsembleRoot.Common.Input;
 using EnsembleRoot.Common.Utils;
 using Godot;
 
-// ReSharper disable ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
 // ReSharper disable MemberCanBePrivate.Global
 
 namespace EnsembleRoot.Scripts.Players;
@@ -55,6 +54,7 @@ public partial class CharacterController : CharacterBody3D
 
 		// Terrain3D centers its mesh on its camera, and stops looking for one if there is none when it first looks
 		// (e.g., while a client joins), so it is handed the view camera
+		// ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
 		if (Terrain?.IsClass("Terrain3D") is true)
 			Terrain.Call("set_camera", Camera);
 	}

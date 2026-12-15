@@ -77,7 +77,7 @@ public partial class PlotHandle
 			return;
 
 		_sentInput = input;
-		_sinceInputSent = 0;
+		_sinceInputSent = 0d;
 
 		RouteInput(creation, input);
 	}
@@ -88,7 +88,7 @@ public partial class PlotHandle
 		if (IsSimulatedLocally)
 		{
 			creation.Input = input;
-			_sinceInputHeard = 0;
+			_sinceInputHeard = 0d;
 		}
 		else if (GSessionManager.IsServer)
 			RpcId(SimulatorPeerId, MethodName.RpcReceiveInput, (long)input.Mask);

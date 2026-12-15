@@ -90,7 +90,7 @@
                 <ToggleButton
                     Command="{Binding TogglePaintToolCommand}"
                     IsChecked="{Binding IsPaintToolEnabled}"
-                    ToolTip.Tip="Toggles the painting (paint) tool. (Bound to 4 / Four)&#x0a;&#x0a;Click an asset to paint it, or drag across assets to paint each one.&#x0a;Ctrl-drag to paint a box, or tap Ctrl for the eyedropper to pick up an asset's paint; Esc cancels.">
+                    ToolTip.Tip="Toggles the painting (paint) tool. (Bound to 4 / Four)&#x0a;&#x0a;Click an asset to paint it, or drag across assets to paint each one.&#x0a;Ctrl-drag to paint a box; Esc cancels.&#x0a;Tap Ctrl for the eyedropper to pick up an asset's paint; Esc stops it.">
 
                     <TextBlock>
                         <Run Text="Paint" /><Run Classes="shortcut" Text=" 4" />

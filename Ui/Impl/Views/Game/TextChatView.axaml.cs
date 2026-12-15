@@ -18,6 +18,7 @@ namespace EnsembleRoot.Ui.Views;
 public sealed partial class TextChatView : UserControl, IViewFor<TextChatViewModel>
 {
 	private const double ScrollBarGap = 2d;
+
 	private TextChatViewModel? _viewModel;
 
 	public TextChatView()

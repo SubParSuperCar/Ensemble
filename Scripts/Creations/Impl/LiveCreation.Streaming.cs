@@ -162,6 +162,7 @@ public partial class LiveCreation
 	private void GatherStreamedStates()
 	{
 		var toLocal = Origin.AffineInverse();
+
 		_streamedStates.Clear();
 		_awakeAssemblies.Clear();
 		_restingAssemblies.Clear();

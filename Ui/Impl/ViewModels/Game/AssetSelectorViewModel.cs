@@ -32,8 +32,9 @@ public sealed partial class AssetSelectorViewModel : ViewModelBase, IWidget
 		Filter();
 
 		OnAssetIdChanged(Construct.AssetId);
-		SelectedItems.CollectionChanged += OnSelectedItemsChanged;
 		Construct.AssetIdChanged += OnAssetIdChanged;
+
+		SelectedItems.CollectionChanged += OnSelectedItemsChanged;
 		Construct.Rotated += OnRotated;
 
 		OnLocalPlotChanged(LocalPlot);
@@ -68,8 +69,9 @@ public sealed partial class AssetSelectorViewModel : ViewModelBase, IWidget
 
 	protected override void OnDispose()
 	{
-		SelectedItems.CollectionChanged -= OnSelectedItemsChanged;
 		Construct.AssetIdChanged -= OnAssetIdChanged;
+
+		SelectedItems.CollectionChanged -= OnSelectedItemsChanged;
 		Construct.Rotated -= OnRotated;
 
 		LocalPlotChanged -= OnLocalPlotChanged;

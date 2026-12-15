@@ -27,7 +27,7 @@
 
         <Grid RowDefinitions="*,Auto" RowSpacing="2">
             <!-- Filled in code-behind, which styles the names. Shows the lines in view alone, as laying out the whole
-                 chat again for each message stalled frames -->
+                 chat again for each message stalled frames. -->
             <ae:TextEditor
                 Name="ChatLog"
                 TemplateApplied="OnChatLogTemplateApplied"

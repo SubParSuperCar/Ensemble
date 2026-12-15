@@ -3,7 +3,7 @@ using Avalonia.Media;
 
 namespace EnsembleRoot.Ui.ViewModels.Utils;
 
-public enum ColorEntryMode
+public enum ColorEntryMode : byte
 {
 	Rgb,
 	Hsv,

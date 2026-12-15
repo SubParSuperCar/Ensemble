@@ -25,7 +25,6 @@ public partial class PaintTool : ToolBase
 	private static readonly Vector2 EyedropperHotspot = new(4, 27);
 
 	private readonly SelectionHighlights _highlights = new() { Name = "Highlights" };
-
 	private readonly MultiSelector _stroke = new();
 
 	private bool _isMarqueeKeyTapped;

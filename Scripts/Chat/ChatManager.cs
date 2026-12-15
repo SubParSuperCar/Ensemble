@@ -34,7 +34,7 @@ public partial class ChatManager : Node, IAutoload
 
 	private const long MaxLogFileBytes = 4 * 1024 * 1024;
 
-	// A month of daily logs, like the game log's retainedFileCountLimit (appsettings.json)
+	// As many files as the game log keeps (retainedFileCountLimit in appsettings.json), one per session
 	private const int MaxLogFileCount = 30;
 	private const string LogFilePattern = "chat_*.log";
 
@@ -43,6 +43,7 @@ public partial class ChatManager : Node, IAutoload
 	private const string IsTtsEnabledKey = "tts_enabled";
 
 	private readonly Queue<ChatMessage> _messages = [];
+
 	private bool _isFileLoggingEnabled;
 	private bool _isLogStopped;
 	private bool _isTtsEnabled;

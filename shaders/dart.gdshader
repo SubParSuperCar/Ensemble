@@ -12,6 +12,7 @@ uniform float size = 4.0;
 
 // Halfway between the plot grid's cell and major lines, a step above the cells
 uniform float width = 0.0234375;
+
 uniform float opacity = 1.0;
 
 varying vec3 local_position;

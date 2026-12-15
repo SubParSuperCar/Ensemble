@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using EnsembleRoot.Autoloading;
 using EnsembleRoot.Common.Input;
+using EnsembleRoot.Common.Utils;
 using EnsembleRoot.Sessions.Api;
 using EnsembleRoot.Sessions.Transports;
 using Godot;
@@ -77,7 +78,7 @@ public partial class SessionManager : Node
 	public bool IsActive { get; private set; }
 
 	public DateTimeOffset UtcStartedAt { get; private set; }
-	public double UtcStartedAtUnix => UtcStartedAt.ToUnixTimeMilliseconds() / 1000d;
+	public double UtcStartedAtUnix => UtcStartedAt.ToUnixSeconds();
 
 	public int LocalPeerId { get; private set; }
 
@@ -170,6 +171,7 @@ public partial class SessionManager : Node
 	public void StartSession(ISession session, string? displayName = null)
 	{
 		StopSession();
+
 		var stopwatch = Stopwatch.StartNew();
 
 		_session = session;

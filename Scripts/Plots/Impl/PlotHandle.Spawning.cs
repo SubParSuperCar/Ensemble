@@ -51,7 +51,7 @@ public partial class PlotHandle
 		Creation.Build(_plot.Instances.GetAll());
 
 		MoveLocalCharacterClear();
-		_sinceSimulatorHeard = 0;
+		_sinceSimulatorHeard = 0d;
 
 		stopwatch.Stop();
 		Log.Debug(

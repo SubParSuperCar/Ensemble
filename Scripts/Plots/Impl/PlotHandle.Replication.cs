@@ -100,7 +100,7 @@ public partial class PlotHandle
 		if (!creation.TryReceive(data, isServer, out var sequence) || !isServer)
 			return;
 
-		_sinceSimulatorHeard = 0;
+		_sinceSimulatorHeard = 0d;
 		Send(data, sequence, senderId);
 	}
 

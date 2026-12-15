@@ -23,17 +23,16 @@ public partial class DestructTool : ToolBase
 			return;
 
 		var targets = Selector.Trigger(_highlights.HoveredId, Input.IsActionPressed(ToolCommon.SelectionToggleAction));
-
-		GdInstance[] instances = [.. targets.Select(plot.Instances.GetInstance).OfType<GdInstance>()];
+		var instances = targets.Select(plot.Instances.GetInstance).OfType<GdInstance>().ToArray();
 
 		if (instances.Length is 0)
 			return;
 
 		UndoRedo.Remove(instances);
 		ToolCommon.PlaySound(ToolCommon.AffirmSound);
+		_highlights.ClearHover();
 
 		Log.Verbose("Submitted removal of {Count} instance(s)", instances.Length);
-		_highlights.ClearHover();
 	}
 
 	/// <summary>Removes every instance from the local plot, as one edit.</summary>

@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using EnsembleCoreRoot.Api.Players;
+using EnsembleRoot.Common.Utils;
 using Godot;
 using Godot.Collections;
 
@@ -18,7 +19,7 @@ public partial class GdPlayer : RefCounted
 	public string Id => Source.Id.ToString();
 	public string Name => Source.Name;
 
-	public double UtcCreatedAtUnix => Source.UtcCreatedAt.ToUnixTimeMilliseconds() / 1000d;
+	public double UtcCreatedAtUnix => Source.UtcCreatedAt.ToUnixSeconds();
 
 	public static GdPlayer From(IPlayer player) =>
 		Wrappers.GetValue(player, static source => new GdPlayer { Source = source });

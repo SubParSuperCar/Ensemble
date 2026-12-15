@@ -28,7 +28,7 @@ public sealed class UndoRedo : IDisposable
 	public event Action? Undone;
 	public event Action? Redone;
 
-	public void Initialize()
+	internal void Initialize()
 	{
 		LocalPlotChanged += OnLocalPlotChanged;
 		IsLocalPlotSpawnedChanged += OnIsLocalPlotSpawnedChanged;

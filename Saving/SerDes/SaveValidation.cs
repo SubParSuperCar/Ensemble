@@ -32,7 +32,7 @@ internal static class SaveValidation
 	/// <summary>Checks a save from a deserializer that can't enforce the limits while reading, e.g., JSON.</summary>
 	public static void Validate(CreationSaveData data)
 	{
-		// STJ doesn't enforce nullable annotations, and an omitted rotation reads as zero
+		// STJ doesn't enforce nullable annotations
 		if (data.Instances is not { Count: <= IInstances.MaxPossibleCount } instances)
 			throw new InvalidDataException("Invalid instance count.");
 
@@ -40,6 +40,7 @@ internal static class SaveValidation
 
 		foreach (var instance in instances)
 		{
+			// An omitted rotation reads as zero, which has no direction
 			// ReSharper disable once ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
 			if (instance is null || !TryNormalize(instance.Rotation, out _))
 				throw new InvalidDataException("Invalid instance.");

@@ -157,7 +157,6 @@ public partial class LiveCreation
 		if (handle is ISimulationTicked ticked)
 			_ticked.Add((handle, ticked));
 
-		// ReSharper disable once SuspiciousTypeConversion.Global
 		foreach (var component in handle.Components.OfType<ISimulationTicked>())
 			_ticked.Add((handle, component));
 	}

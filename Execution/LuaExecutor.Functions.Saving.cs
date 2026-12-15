@@ -147,6 +147,7 @@ public static partial class LuaExecutor
 		var options = request.ToOptions(plot.Instances.Count);
 
 		var stopwatch = Stopwatch.StartNew();
+
 		(int Count, string? BackupPath) saved;
 
 		PauseBudget();

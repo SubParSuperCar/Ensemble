@@ -28,7 +28,7 @@ public partial class PlotManager
 		foreach (var handle in _handlesById.Values)
 			_streamingHandles.Add((handle, handle.TakeRelayRate(_sinceRelayBudget)));
 
-		_sinceRelayBudget = 0;
+		_sinceRelayBudget = 0d;
 
 		foreach (var (peerId, peer) in GSessionManager.Peers)
 			if (GSessionManager.IsPeerSynced(peerId) && GPlayerManager.GetHandleOrNull(peer.PlayerId) is { } player)

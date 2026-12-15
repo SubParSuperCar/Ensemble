@@ -26,7 +26,7 @@ public sealed class MultiSelector : IDisposable
 	public event Action<IReadOnlyList<int>>? Added;
 	public event Action<IReadOnlyList<int>>? Removed;
 
-	public void Initialize()
+	internal void Initialize()
 	{
 		OnLocalPlotChanged(LocalPlot);
 		LocalPlotChanged += OnLocalPlotChanged;
@@ -35,7 +35,6 @@ public sealed class MultiSelector : IDisposable
 	public bool Contains(int instanceId) => _instanceIds.Contains(instanceId);
 
 	public void Add(IEnumerable<int> instanceIds) => Select([.. instanceIds.Distinct().Where(IsSelectable)]);
-
 	public void Remove(IEnumerable<int> instanceIds) => Deselect([.. instanceIds.Distinct().Where(Contains)]);
 	public void Clear() => Deselect([.. _instanceIds]);
 
@@ -50,8 +49,8 @@ public sealed class MultiSelector : IDisposable
 	public void Toggle(IEnumerable<int> instanceIds)
 	{
 		var distinct = instanceIds.Distinct().ToArray();
-		int[] removed = [.. distinct.Where(Contains)];
-		int[] added = [.. distinct.Where(IsSelectable)];
+		var removed = distinct.Where(Contains).ToArray();
+		var added = distinct.Where(IsSelectable).ToArray();
 
 		Deselect(removed);
 		Select(added);

@@ -110,7 +110,7 @@
                 <Button
                     Content="Web Browser"
                     Command="{Binding GoToWebBrowserCommand}"
-                    ToolTip.Tip="Opens the web browser.&#x0a;It currently needs Linux and WPE WebKit, plus GStreamer's good plugins for sound&#x0a;(install them via your package manager)." />
+                    ToolTip.Tip="Opens the web browser.&#x0a;It currently needs Linux and WPE WebKit,&#x0a;plus GStreamer's good plugins for sound&#x0a;(install them via your package manager)." />
 
                 <Border Classes="danger">
                     <Button

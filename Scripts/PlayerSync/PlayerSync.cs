@@ -41,6 +41,7 @@ public partial class PlayerSync : Node, IAutoload
 	{
 		GPlots.SetPlot(peer.PlayerId, None, true, false);
 		GPlayers.Remove(peer.PlayerId);
+
 		Log.Debug("Removed synced {Class} {PlayerId} for peer {PeerId}", nameof(GdPlayer), peer.PlayerId, peer.Id);
 	}
 }

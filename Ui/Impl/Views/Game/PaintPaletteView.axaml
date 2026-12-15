@@ -32,8 +32,8 @@
             <Setter Property="Padding" Value="6,1" />
         </Style>
 
-        <!-- Rounded like the number boxes (in HSV only). Setting it also places the thumb, which a slider otherwise skips
-             while its color, component, and model all keep their defaults (white, the first, and RGB) -->
+        <!-- Rounded like the number boxes (in HSV only). Setting it also places the thumb, which a slider otherwise
+             skips while its color, component, and model all keep their defaults (white, the first, and RGB). -->
         <Style Selector="cp|ColorSlider.component">
             <Setter Property="IsRoundingEnabled" Value="True" />
             <Setter Property="VerticalAlignment" Value="Center" />
@@ -59,7 +59,7 @@
             <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="2">
                 <TextBox
                     Text="{Binding ColorText, UpdateSourceTrigger=LostFocus}"
-                    ToolTip.Tip="The brush's color as text. Type hex (#RRGGBB or #RRGGBBAA) or values separated by&#x0a;commas (R, G, B, A, or H, S, V, A in HSV mode), then press Enter."
+                    ToolTip.Tip="The brush's color as text.&#x0a;Type hex (#RRGGBB or #RRGGBBAA) or values separated by commas&#x0a;(R, G, B, A, or H, S, V, A in HSV mode), then press Enter."
                     VerticalContentAlignment="Center" />
 
                 <ComboBox
@@ -114,8 +114,8 @@
                     RowSpacing="2">
 
                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="2" MinHeight="64">
-                        <!-- A strip shaped like the brightness slider across from it; the theme fixes its height. Dark and
-                             light rings set it off from any background -->
+                        <!-- A strip shaped like the brightness slider across from it; the theme fixes its height.
+                             Dark and light rings set it off from any background. -->
                         <Border
                             BorderBrush="Black" BorderThickness="{StaticResource BorderThickness}"
                             CornerRadius="13">

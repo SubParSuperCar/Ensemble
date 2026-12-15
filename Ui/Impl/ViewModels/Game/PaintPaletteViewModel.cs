@@ -101,7 +101,6 @@ public sealed partial class PaintPaletteViewModel : ViewModelBase, IWidget
 
 	public static WidgetDescriptor Descriptor { get; } = new(WidgetDescriptor.Cells(0, 20, 8, 12))
 	{
-		Title = "Paint Palette",
 		Description = "Lets you choose the paint tool's color and material.",
 		MinSize = new Size(448, 352)
 	};

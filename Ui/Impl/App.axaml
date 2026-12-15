@@ -48,7 +48,9 @@
                     </PageSlide.SlideOutEasing>
                 </PageSlide>
 
-                <CrossFade Duration="{x:Static cm:Constants.AnimationDuration}" FadeInEasing="{StaticResource EaseOut}" />
+                <CrossFade
+                    Duration="{x:Static cm:Constants.AnimationDuration}"
+                    FadeInEasing="{StaticResource EaseOut}" />
             </CompositePageTransition>
 
             <DropShadowEffect

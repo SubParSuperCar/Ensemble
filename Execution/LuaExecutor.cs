@@ -30,6 +30,7 @@ public static partial class LuaExecutor
 		Budget.Value = budget;
 
 		var stopwatch = Stopwatch.StartNew();
+
 		LuaValue[] results;
 
 		try

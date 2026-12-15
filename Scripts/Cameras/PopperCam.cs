@@ -6,7 +6,6 @@ using Serilog;
 using MouseButton = Godot.MouseButton;
 
 // ReSharper disable MemberCanBePrivate.Global
-// ReSharper disable SwitchStatementMissingSomeEnumCasesNoDefault
 
 namespace EnsembleRoot.Scripts.Cameras;
 
@@ -123,6 +122,7 @@ public partial class PopperCam : SpringArm3D
 					// Precise scrolling (e.g., trackpads) sends many events with fractions of a notch; 0 is unsupported
 					var notches = button.Factor > 0 ? button.Factor : 1;
 
+					// ReSharper disable once SwitchStatementMissingSomeEnumCasesNoDefault
 					switch (button.ButtonIndex)
 					{
 						case MouseButton.WheelUp:

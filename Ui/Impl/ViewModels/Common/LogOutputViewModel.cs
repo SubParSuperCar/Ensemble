@@ -100,6 +100,7 @@ public sealed partial class LogOutputViewModel : ViewModelBase, IWidget
 	private void UpdateOutput()
 	{
 		VolatileLogHistorySink.CopyHistory(_history, MinimumLevel);
+
 		var kept = 0;
 		var offset = 0;
 

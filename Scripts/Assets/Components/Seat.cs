@@ -6,8 +6,8 @@ using Godot;
 namespace EnsembleRoot.Scripts.Assets.Components;
 
 /// <summary>
-///     While live, a character touching <see cref="Area" /> sits at its origin. Sitting and leaving are actions, which
-///     Replication submits for these events.
+///     While live, a character touching <see cref="Area" /> sits at its origin. Sitting and leaving are only requested
+///     through its events.
 /// </summary>
 [GlobalClass]
 public partial class Seat : AssetComponent

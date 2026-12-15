@@ -64,7 +64,10 @@
 
                 <TreeView.DataTemplates>
                     <TreeDataTemplate DataType="vm:FolderNode" ItemsSource="{Binding Children}">
-                        <TextBlock Text="{Binding Name}" ToolTip.Tip="{Binding Path}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock
+                            Text="{Binding Name}"
+                            ToolTip.Tip="{Binding Path}"
+                            TextTrimming="CharacterEllipsis" />
                     </TreeDataTemplate>
 
                     <!-- Lighter than the folders' text, so assets stand apart from them at a glance -->

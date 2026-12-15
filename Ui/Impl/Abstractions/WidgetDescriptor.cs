@@ -16,7 +16,6 @@ public sealed record WidgetDescriptor(Rect InitialBounds)
 
 	public Size MinSize { get; init; } = new(192, 128);
 
-	// ReSharper disable once UnusedAutoPropertyAccessor.Global
 	public bool IsResizable { get; init; } = true;
 
 	/// <summary>Converts cells of a <see cref="GridSize" />-square grid over the widget area to bounds.</summary>

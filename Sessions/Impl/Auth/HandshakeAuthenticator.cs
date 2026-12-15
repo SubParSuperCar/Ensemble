@@ -23,6 +23,7 @@ public sealed class HandshakeAuthenticator(SceneMultiplayer multiplayer, string 
 	private const int SaltSize = 16;
 	private const int NonceSize = 16;
 	private const int KeySize = 32;
+
 	private const int MaxShownVersionLength = 32;
 	private const int MaxPendingPerAddress = 4;
 

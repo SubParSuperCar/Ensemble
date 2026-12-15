@@ -114,8 +114,9 @@ public static class ProfanityFilter
 			return Failed;
 		}
 
-		List<(int Start, int End)> ranges;
 		var (folded, origins) = Fold(text);
+
+		List<(int Start, int End)> ranges;
 
 		try
 		{

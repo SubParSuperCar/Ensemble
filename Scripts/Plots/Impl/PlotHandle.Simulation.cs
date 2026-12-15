@@ -123,8 +123,8 @@ public partial class PlotHandle
 	private void SetSimulator(int peerId)
 	{
 		SimulatorPeerId = peerId;
-		_sinceSimulatorHeard = 0;
-		_sinceInputHeard = 0;
+		_sinceSimulatorHeard = 0d;
+		_sinceInputHeard = 0d;
 
 		if (Creation is null)
 			return;
@@ -150,7 +150,7 @@ public partial class PlotHandle
 			"Plot {PlotId}'s simulator, peer {PeerId}, was silent for {Seconds} s; the host takes over",
 			Id, SimulatorPeerId, SimulatorTimeout);
 
-		_sinceSimulatorHeard = 0;
+		_sinceSimulatorHeard = 0d;
 		SetSimulatorOverride(HostPeerId);
 	}
 }

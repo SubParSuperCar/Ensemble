@@ -81,7 +81,7 @@ public sealed partial class PlayerListViewModel : ViewModelBase
 				? string.Create(
 					CultureInfo.InvariantCulture,
 					$"UDP port {port} forwarded, but the router did not report its address.")
-				: "Share the join code with players outside your network. It's hidden, since it contains your IP.",
+				: "Share the join code with players outside your network.\nIt's hidden, since it contains your IP.",
 			PortMappingState.Failed => string.Create(
 				CultureInfo.InvariantCulture,
 				$"{manager.PortMappingError}\nForward UDP port {port} manually to host over the internet."),

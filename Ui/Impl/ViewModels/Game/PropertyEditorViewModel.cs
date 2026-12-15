@@ -30,6 +30,7 @@ public sealed partial class PropertyEditorViewModel : ViewModelBase, IWidget
 
 		OnPropertiesChanged();
 		Property.PropertiesChanged += OnPropertiesChanged;
+
 		Property.Clipboard.ContentChanged += OnClipboardContentChanged;
 		Property.Copied += OnCopied;
 		Property.Pasted += OnPasted;
@@ -65,6 +66,7 @@ public sealed partial class PropertyEditorViewModel : ViewModelBase, IWidget
 		_dispatcher.Input -= OnInput;
 
 		Property.PropertiesChanged -= OnPropertiesChanged;
+
 		Property.Clipboard.ContentChanged -= OnClipboardContentChanged;
 		Property.Copied -= OnCopied;
 		Property.Pasted -= OnPasted;

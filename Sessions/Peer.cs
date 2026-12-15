@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using EnsembleRoot.Common.Utils;
 using Godot;
 using Godot.Collections;
 
@@ -27,7 +28,7 @@ public partial class Peer : RefCounted
 	public bool IsLocal { get; internal init; }
 	public bool IsHost => Id == MultiplayerPeer.TargetPeerServer;
 
-	public double UtcJoinedAtUnix { get; } = GTimeProvider.GetUtcNow().ToUnixTimeMilliseconds() / 1000d;
+	public double UtcJoinedAtUnix { get; } = GTimeProvider.GetUtcNow().ToUnixSeconds();
 
 	public int PingMs { get; private set; }
 	public int PacketLossPercent { get; private set; }

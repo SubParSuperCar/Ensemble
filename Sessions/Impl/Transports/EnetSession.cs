@@ -8,8 +8,6 @@ using EnsembleRoot.Sessions.Nat;
 using Godot;
 using Serilog;
 
-#pragma warning disable CA1001
-
 namespace EnsembleRoot.Sessions.Transports;
 
 /// <summary>

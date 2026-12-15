@@ -180,7 +180,7 @@ public partial class PlayerHandle : Node3D
 	{
 		if (InputSink.IsSunk || !Input.IsActionPressed(ResetAction) || IsActionTaken(ResetAction))
 		{
-			_resetHeldFor = 0;
+			_resetHeldFor = 0d;
 			return;
 		}
 

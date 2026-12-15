@@ -25,7 +25,7 @@ var _popup_menu: PopupMenu
 var _installation_menu: PopupMenu
 
 func setup(plugin_dir: String, plugin_cfg_path: String, preset_applier: PresetApplier, is_active: bool,
-	locator_service: RiderLocatorService, rd_loader: RdLoader) -> void:
+		locator_service: RiderLocatorService, rd_loader: RdLoader) -> void:
 	_editor_settings = EditorInterface.get_editor_settings()
 	_plugin_cfg_path = plugin_cfg_path
 	_preset_applier = preset_applier

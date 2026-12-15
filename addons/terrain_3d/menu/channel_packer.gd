@@ -285,7 +285,7 @@ func _init_texture_picker(p_parent: Node, p_image_index: int) -> void:
 
 	if p_image_index == IMAGE_HEIGHT:
 		var lumin_fn: Callable = func() -> void:
-			if ! images[IMAGE_ALBEDO]:
+			if !images[IMAGE_ALBEDO]:
 				_show_message(ERROR, "Albedo Image Required for Operation")
 			else:
 				line_edit.text = "Generated Height"
@@ -431,7 +431,7 @@ func _set_normal_vector(source: Image, quiet: bool=false) -> void:
 	sum *= 2.0
 	sum -= Color(1.0, 1.0, 1.0)
 	normal_vector = Vector3(sum.r, sum.g, sum.b).normalized()
-	if normal_vector.dot(Vector3(0.0, 0.0, 1.0)) < 0.999 && ! quiet:
+	if normal_vector.dot(Vector3(0.0, 0.0, 1.0)) < 0.999 && !quiet:
 		_show_message(WARN,
 			"Normal Texture Not Orthoganol to UV plane.\nFor Compatability with Detiling and Rotation, Select Orthoganolize Normals")
 
@@ -454,19 +454,19 @@ func _align_normals(source: Image, iteration: int=0) -> void:
 			source.set_pixel(x, y, new_pixel)
 	_set_normal_vector(source, true)
 	if normal_vector.dot(Vector3(0.0, 0.0, 1.0)) < 0.999 && iteration < 3:
-		++ iteration
-	_align_normals(source, iteration)
+		++iteration
+		_align_normals(source, iteration)
 
 
 func _pack_textures(p_rgb_image: Image, p_a_image: Image, p_ao_image: Image, p_dst_path: String, p_invert_green: bool,
 	p_invert_smooth: bool, p_align_normals: bool, p_normalize_height: bool, p_alpha_channel: int,
 	p_occlusion_channel: int=0) -> Error:
 	if p_rgb_image and p_a_image:
-		if p_rgb_image.get_size() != p_a_image.get_size() and ! resize_toggle_checkbox.button_pressed:
+		if p_rgb_image.get_size() != p_a_image.get_size() and !resize_toggle_checkbox.button_pressed:
 			_show_message(ERROR, "Textures must be the same size.\nEnable resize to override image dimensions")
 			return FAILED
 		if p_ao_image:
-			if p_rgb_image.get_size() != p_ao_image.get_size() and ! resize_toggle_checkbox.button_pressed:
+			if p_rgb_image.get_size() != p_ao_image.get_size() and !resize_toggle_checkbox.button_pressed:
 				_show_message(ERROR, "Textures must be the same size.\nEnable resize to override image dimensions")
 				return FAILED
 

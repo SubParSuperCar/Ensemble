@@ -56,7 +56,7 @@ func _show_restart_dialog(has_rd_available: bool) -> void:
 	_restart_dialog.popup_exclusive_centered(self)
 
 func _on_restart_dialog_visibility_changed() -> void:
-	if _restart_dialog != null && ! _restart_dialog.visible:
+	if _restart_dialog != null && !_restart_dialog.visible:
 		_restart_dialog.queue_free()
 		_restart_dialog = null
 
@@ -111,7 +111,7 @@ func load_rd_extension(rider_path: String) -> void:
 	if not EditorSettingsUtil.is_rider_path(rider_path):
 		return
 	var rider_executable_path := EditorSettingsUtil.resolve_rider_executable(rider_path)
-	if ! FileAccess.file_exists(rider_executable_path):
+	if !FileAccess.file_exists(rider_executable_path):
 		print_verbose(
 			"[RIDER RD] load rd extension called on non existing path " + rider_executable_path + ", perhaps the rider installation got deleted?")
 		return
@@ -133,7 +133,7 @@ func load_rd_extension(rider_path: String) -> void:
 		_show_restart_dialog(true)
 		return
 	var version_check := check_gdextension_version(gdextension_path)
-	if ! version_check.met_requirement:
+	if !version_check.met_requirement:
 		if version_check.minimum_version.is_empty():
 			push_warning(
 				"[RIDER RD] Failed to initialize communication between Godot and Rider, some features will not be available.")

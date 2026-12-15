@@ -215,7 +215,7 @@ func _notification(p_what) -> void:
 			# Hide spacer if icons are crowding small textures
 			spacer.visible = size.x > 94. or type == Terrain3DAssets.TYPE_TEXTURE
 			var rect: Rect2 = Rect2(Vector2.ZERO, get_size())
-			if ! resource:
+			if !resource:
 				button_row.visible = false
 				draw_style_box(background, rect)
 				draw_texture(add_icon, (get_size() / 2) - (add_icon.get_size() / 2))
@@ -230,7 +230,7 @@ func _notification(p_what) -> void:
 				if resource is Terrain3DTextureAsset:
 					self_modulate = resource.get_highlight_color() if highlighted else resource.get_albedo_color()
 				else:
-					button_enabled.set_pressed_no_signal(! resource.is_enabled())
+					button_enabled.set_pressed_no_signal(!resource.is_enabled())
 					self_modulate = resource.get_highlight_color()
 				button_highlight.self_modulate = Color("FC7F7F") if highlighted else Color.WHITE
 			if drop_data:
@@ -262,7 +262,7 @@ func _gui_input(p_event: InputEvent) -> void:
 			match p_event.get_button_index():
 				MOUSE_BUTTON_LEFT:
 					# If `Add new` is clicked
-					if ! resource:
+					if !resource:
 						if type == Terrain3DAssets.TYPE_TEXTURE:
 							set_edited_resource(Terrain3DTextureAsset.new(), false)
 						else:
@@ -383,7 +383,7 @@ func _on_enable_clicked() -> void:
 
 
 func toggle_enabled() -> void:
-	enabled = ! enabled
+	enabled = !enabled
 
 
 func set_enabled(value: bool) -> void:
@@ -398,7 +398,7 @@ func _on_highlight_clicked() -> void:
 
 
 func toggle_highlighted() -> void:
-	highlighted = ! highlighted
+	highlighted = !highlighted
 
 
 func set_highlighted(value: bool) -> void:

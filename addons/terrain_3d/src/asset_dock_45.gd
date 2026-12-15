@@ -324,9 +324,9 @@ func set_dock_mode(tool: Terrain3DEditor.Tool) -> void:
 	_updating_list = true
 	current_list = list_to_set
 	mesh_list.visible = mesh_mode
-	texture_list.visible = ! mesh_mode
+	texture_list.visible = !mesh_mode
 	meshes_btn.set_pressed_no_signal(mesh_mode)
-	textures_btn.set_pressed_no_signal(! mesh_mode)
+	textures_btn.set_pressed_no_signal(!mesh_mode)
 	current_list.update_asset_list()
 	if plugin.is_terrain_valid():
 		EditorInterface.edit_node(plugin.terrain)

@@ -73,7 +73,7 @@ func _on_menu_pressed(p_id: int) -> void:
 		MENU_BRUSH_DIRECTORY:
 			OS.shell_show_in_file_manager(ProjectSettings.globalize_path("res://addons/terrain_3d/brushes"))
 		MENU_VIEW_LIVE_INFO_PANEL:
-			plugin.ui.live_info_panel.enabled = ! plugin.ui.live_info_panel.enabled
+			plugin.ui.live_info_panel.enabled = !plugin.ui.live_info_panel.enabled
 			menu_button.get_popup().set_item_checked(MENU_VIEW_LIVE_INFO_PANEL, plugin.ui.live_info_panel.enabled)
 			# Reopen the popup since it is closed automatically
 			menu_button.show_popup()

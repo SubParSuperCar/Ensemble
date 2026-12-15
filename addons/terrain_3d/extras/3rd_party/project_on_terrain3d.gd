@@ -35,7 +35,7 @@
 #use_global_space_by_default()
 #
 #documentation.add_paragraph(
-#"This is a modified version of `Project on Colliders` that queries Terrain3D
+		#"This is a modified version of `Project on Colliders` that queries Terrain3D
 #for heights without using collision. It constrains placement by slope or texture.
 #
 #This modifier must have terrain_node set to a Terrain3D node.")
@@ -47,23 +47,23 @@
 #p = documentation.add_parameter("Align with collision normal")
 #p.set_type("bool")
 #p.set_description(
-#"Rotate the transform to align it with the collision normal in case
+		#"Rotate the transform to align it with the collision normal in case
 #the ray cast hit a collider.")
 #
 #p = documentation.add_parameter("Enable Texture Filtering")
 #p.set_type("bool")
 #p.set_description(
-#"If enabled, objects will only be placed based on the ground texture specified.")
+		#"If enabled, objects will only be placed based on the ground texture specified.")
 #
 #p = documentation.add_parameter("Target Texture ID")
 #p.set_type("int")
 #p.set_description(
-#"The ID of the texture to place objects on (0-31). Objects will only be placed on this texture.")
+		#"The ID of the texture to place objects on (0-31). Objects will only be placed on this texture.")
 #
 #p = documentation.add_parameter("Not Target Texture")
 #p.set_type("bool") 
 #p.set_description(
-#"If true, objects will be placed on all textures EXCEPT the target texture.")
+		#"If true, objects will be placed on all textures EXCEPT the target texture.")
 #
 #p = documentation.add_parameter("Texture Threshold")
 #p.set_type("float") 
@@ -109,7 +109,7 @@
 #var blend_value: float = texture_info.z
 ## Skip if overlay or blend != target texture, unless inverted
 #if ((overlay_id != target_texture_id or blend_value < texture_threshold) and \
-#(base_id != target_texture_id or blend_value >= texture_threshold)) != not_target_texture:
+				#(base_id != target_texture_id or blend_value >= texture_threshold)) != not_target_texture:
 #continue
 #
 #if align_with_collision_normal and not is_nan(normal.x):

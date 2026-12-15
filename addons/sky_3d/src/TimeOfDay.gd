@@ -65,7 +65,7 @@ func resume() -> void:
 		# Assume resuming from a pause, so timer only gets one tick
 		_last_update = Time.get_ticks_msec() - update_interval
 		if (Engine.is_editor_hint() and editor_time_enabled) or \
-			(not Engine.is_editor_hint() and game_time_enabled):
+				(not Engine.is_editor_hint() and game_time_enabled):
 			_update_timer.start()
 
 
@@ -145,7 +145,7 @@ var game_date: String = "":
 var game_time: String = "":
 	get():
 		return "%02d:%02d:%02d" % [ floor(current_time), floor(fmod(current_time, 1.0) * 60.0),
-floor(fmod(current_time * 60.0, 1.0) * 60.0) ]
+			floor(fmod(current_time * 60.0, 1.0) * 60.0) ]
 
 
 ## The current in-game time in hours, in the range [0.0 .. 23.9998]

@@ -176,7 +176,7 @@ func _on_entry_clicked(p_entry_idx: int) -> void:
 			modifier_ctrl = Input.is_key_pressed(KEY_META) || plugin.ui.inverted_input
 		else:
 			modifier_ctrl = Input.is_key_pressed(KEY_CTRL) || plugin.ui.inverted_input
-		add_entry_to_selection(entry_arr, ! modifier_ctrl)
+		add_entry_to_selection(entry_arr, !modifier_ctrl)
 
 
 func add_entry_to_selection(p_entry_idx_array: Array, p_clear: bool) -> void:
@@ -225,7 +225,7 @@ func _on_highlight_clicked(p_entry: Terrain3DListEntry) -> void:
 			if not entry.resource:
 				continue
 			if entry.resource.id in selected_list:
-				entry.set_highlighted(! highlight_state)
+				entry.set_highlighted(!highlight_state)
 	else:
 		# Highlight only this asset
 		p_entry.toggle_highlighted()
@@ -252,7 +252,7 @@ func _on_enable_clicked(p_entry: Terrain3DListEntry) -> void:
 			if not entry.resource:
 				continue
 			if entry.resource.id in selected_list:
-				entry.set_enabled(! enable_state)
+				entry.set_enabled(!enable_state)
 	else:
 		# Toggle enabled for only this asset
 		p_entry.toggle_enabled()

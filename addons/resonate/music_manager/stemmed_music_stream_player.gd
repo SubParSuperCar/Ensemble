@@ -123,9 +123,9 @@ func start_stems(p_stems: Array, p_crossfade_time: float) -> void:
 
 	_fade_tween = create_tween()
 	_fade_tween \
-		.tween_property(self, "volume_db", _max_volume, p_crossfade_time) \
-		.set_trans(_START_TRANS) \
-		.set_ease(_START_EASE)
+			.tween_property(self, "volume_db", _max_volume, p_crossfade_time) \
+			.set_trans(_START_TRANS) \
+			.set_ease(_START_EASE)
 
 
 ## Toggle (enable or disable) the specified stem associated with the track on this player.
@@ -153,9 +153,9 @@ func toggle_stem(p_name: String, p_enabled: bool, p_fade_time: float) -> void:
 	var easing = _START_EASE if p_enabled else _STOP_EASE
 
 	new_tween \
-		.tween_method(_tween_stem_volume.bind(p_name), stem.volume, target_volume, p_fade_time) \
-		.set_trans(transition) \
-		.set_ease(easing)
+			.tween_method(_tween_stem_volume.bind(p_name), stem.volume, target_volume, p_fade_time) \
+			.set_trans(transition) \
+			.set_ease(easing)
 
 
 ## Set the volume of this player.[br][br]
@@ -194,9 +194,9 @@ func stop_stems(p_fade_time: float) -> void:
 
 	var tween = create_tween()
 	tween \
-		.tween_property(self, "volume_db", _DISABLED_VOLUME, p_fade_time) \
-		.set_trans(_STOP_TRANS) \
-		.set_ease(_STOP_EASE)
+			.tween_property(self, "volume_db", _DISABLED_VOLUME, p_fade_time) \
+			.set_trans(_STOP_TRANS) \
+			.set_ease(_STOP_EASE)
 
 	tween.finished.connect(_on_stop_stems_tween_finished)
 

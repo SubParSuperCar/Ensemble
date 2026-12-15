@@ -55,7 +55,7 @@ var settings: Dictionary = {}
 func _ready() -> void:
 	# Remove old editor settings, newer first so oldest can be removed
 	for setting in ["jitter", "lift_floor", "flatten_peaks", "lift_flatten", "automatic_regions",
-		"show_cursor_while_painting", "crosshair_threshold"]:
+			"show_cursor_while_painting", "crosshair_threshold"]:
 		plugin.erase_setting(ES_TOOL_SETTINGS + setting)
 
 	# Setup buttons	
@@ -291,7 +291,7 @@ func add_brushes(p_parent: Control) -> void:
 		dir.list_dir_begin()
 		var file_name = dir.get_next()
 		while file_name != "":
-			if ! dir.current_is_dir() and file_name.ends_with(".exr"):
+			if !dir.current_is_dir() and file_name.ends_with(".exr"):
 				var img: Image = Image.load_from_file(BRUSH_PATH + "/" + file_name)
 				if img:
 					var value_range: Vector2 = Terrain3DUtil.get_min_max(img)
@@ -441,7 +441,7 @@ func add_setting(p_args: Dictionary) -> void:
 
 		SettingType.CHECKBOX:
 			var checkbox := CheckBox.new()
-			if ! (p_flags & NO_SAVE):
+			if !(p_flags & NO_SAVE):
 				checkbox.set_pressed_no_signal(plugin.get_setting(ES_TOOL_SETTINGS + p_name, p_default))
 				checkbox.toggled.connect((
 					func(value, path):
@@ -458,7 +458,7 @@ func add_setting(p_args: Dictionary) -> void:
 			picker.set_custom_minimum_size(Vector2(100, 25))
 			picker.edit_alpha = false
 			picker.get_picker().set_color_mode(ColorPicker.MODE_HSV)
-			if ! (p_flags & NO_SAVE):
+			if !(p_flags & NO_SAVE):
 				picker.set_pick_color(plugin.get_setting(ES_TOOL_SETTINGS + p_name, p_default))
 				picker.color_changed.connect((
 					func(value, path):
@@ -540,7 +540,7 @@ func add_setting(p_args: Dictionary) -> void:
 			slider.set_v_size_flags(SIZE_SHRINK_CENTER)
 			slider.set_custom_minimum_size(Vector2(50, 10))
 
-			if ! (p_flags & NO_SAVE):
+			if !(p_flags & NO_SAVE):
 				slider.set_value(plugin.get_setting(ES_TOOL_SETTINGS + p_name, p_default))
 				slider.value_changed.connect((
 					func(value, path):
@@ -589,7 +589,7 @@ func _on_label_pressed(p_name: String, p_default: Variant) -> void:
 	if not control:
 		return
 	if control is CheckBox:
-		set_setting(p_name, ! control.button_pressed)
+		set_setting(p_name, !control.button_pressed)
 	elif p_default != null:
 		set_setting(p_name, p_default)
 
@@ -694,7 +694,7 @@ func _on_drawable_toggled(p_button_pressed: bool) -> void:
 
 
 func _get_brush_preview_material() -> ShaderMaterial:
-	if ! brush_preview_material:
+	if !brush_preview_material:
 		brush_preview_material = ShaderMaterial.new()
 		var shader: Shader = Shader.new()
 		var code: String = "shader_type canvas_item;\n"

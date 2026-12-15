@@ -5,10 +5,10 @@ compatibility_minimum = "4.6.0"
 
 [libraries]
 
-macos.single.debug = "./macos/librider-gdextension.macos.editor.dylib"
+macos.single.debug.editor = "./macos/librider-gdextension.macos.editor.dylib"
 
-windows.x86_64.single.debug = "./windows/rider-gdextension.windows.editor.x86_64.dll"
+windows.x86_64.single.debug.editor = "./windows/rider-gdextension.windows.editor.x86_64.dll"
 
-linux.x86_64.single.debug = "./linux/librider-gdextension.linux.editor.x86_64.so"
+linux.x86_64.single.debug.editor = "./linux/librider-gdextension.linux.editor.x86_64.so"
 
-linux.arm64.single.debug = "./linux/librider-gdextension.linux.editor.arm64.so"
+linux.arm64.single.debug.editor = "./linux/librider-gdextension.linux.editor.arm64.so"

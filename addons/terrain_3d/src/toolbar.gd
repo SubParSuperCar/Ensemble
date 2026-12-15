@@ -142,7 +142,7 @@ func show_add_buttons(p_enable: bool) -> void:
 	for button in add_tool_group.get_buttons():
 		button.visible = p_enable
 	for button in sub_tool_group.get_buttons():
-		button.visible = ! p_enable
+		button.visible = !p_enable
 
 
 func _on_tool_selected(p_button: BaseButton) -> void:

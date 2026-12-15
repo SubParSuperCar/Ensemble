@@ -50,19 +50,19 @@ func _init():
 
 func _ready() -> void:
 	_initialise_pool(ProjectSettings.get_setting(
-		_settings.POOL_1D_SIZE_SETTING_NAME,
-		_settings.POOL_1D_SIZE_SETTING_DEFAULT),
-		_create_player_1d)
+			_settings.POOL_1D_SIZE_SETTING_NAME,
+			_settings.POOL_1D_SIZE_SETTING_DEFAULT),
+			_create_player_1d)
 
 	_initialise_pool(ProjectSettings.get_setting(
-		_settings.POOL_2D_SIZE_SETTING_NAME,
-		_settings.POOL_2D_SIZE_SETTING_DEFAULT),
-		_create_player_2d)
+			_settings.POOL_2D_SIZE_SETTING_NAME,
+			_settings.POOL_2D_SIZE_SETTING_DEFAULT),
+			_create_player_2d)
 
 	_initialise_pool(ProjectSettings.get_setting(
-		_settings.POOL_3D_SIZE_SETTING_NAME,
-		_settings.POOL_3D_SIZE_SETTING_DEFAULT),
-		_create_player_3d)
+			_settings.POOL_3D_SIZE_SETTING_NAME,
+			_settings.POOL_3D_SIZE_SETTING_DEFAULT),
+			_create_player_3d)
 
 	_auto_add_events()
 
@@ -328,7 +328,7 @@ func _auto_add_events() -> void:
 func _add_bank(p_bank: SoundBank) -> void:
 	if _event_table.has(p_bank.label):
 		_event_table[p_bank.label]["ref_count"] = \
-			_event_table[p_bank.label]["ref_count"] + 1
+				_event_table[p_bank.label]["ref_count"] + 1
 
 		return
 
@@ -350,7 +350,7 @@ func _remove_bank(p_bank: SoundBank) -> void:
 		return
 
 	_event_table[p_bank.label]["ref_count"] = \
-		_event_table[p_bank.label]["ref_count"] - 1
+			_event_table[p_bank.label]["ref_count"] - 1
 
 
 func _create_events(p_events: Array[SoundEventResource]) -> Dictionary:

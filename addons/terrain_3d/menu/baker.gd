@@ -54,7 +54,7 @@ func _bake_mesh() -> void:
 		push_error("Terrain3D has no active regions to bake")
 		return
 	var mesh: Mesh = plugin.terrain.bake_mesh(bake_lod_dialog.lod, Terrain3DData.HEIGHT_FILTER_NEAREST)
-	if ! mesh:
+	if !mesh:
 		push_error("Failed to bake mesh from Terrain3D")
 		return
 
@@ -62,7 +62,7 @@ func _bake_mesh() -> void:
 	undo.create_action("Terrain3D Bake ArrayMesh")
 
 	var mesh_instance := plugin.terrain.get_node_or_null(^"MeshInstance3D") as MeshInstance3D
-	if ! mesh_instance:
+	if !mesh_instance:
 		mesh_instance = MeshInstance3D.new()
 		mesh_instance.name = &"MeshInstance3D"
 		mesh_instance.set_skeleton_path(NodePath())
@@ -99,7 +99,7 @@ func _bake_occluder() -> void:
 		push_error("Terrain3D has no active regions to bake")
 		return
 	var mesh: Mesh = plugin.terrain.bake_mesh(bake_lod_dialog.lod, Terrain3DData.HEIGHT_FILTER_MINIMUM)
-	if ! mesh:
+	if !mesh:
 		push_error("Failed to bake mesh from Terrain3D")
 		return
 	assert(mesh.get_surface_count() == 1)
@@ -114,7 +114,7 @@ func _bake_occluder() -> void:
 	occluder.set_arrays(arrays[Mesh.ARRAY_VERTEX], arrays[Mesh.ARRAY_INDEX])
 
 	var occluder_instance := plugin.terrain.get_node_or_null(^"OccluderInstance3D") as OccluderInstance3D
-	if ! occluder_instance:
+	if !occluder_instance:
 		occluder_instance = OccluderInstance3D.new()
 		occluder_instance.name = &"OccluderInstance3D"
 		occluder_instance.occluder = occluder
@@ -318,7 +318,7 @@ func _postprocess_nav_mesh_remove_overlapping_polygons(p_nav_mesh: NavigationMes
 			var edge_key: Array = [Vector3i(vertex / cell_size), Vector3i(next_vertex / cell_size)]
 			edge_key.sort()
 
-			if ! edges.has(edge_key):
+			if !edges.has(edge_key):
 				edges[edge_key] = []
 			edges[edge_key].push_back(polygon_index)
 

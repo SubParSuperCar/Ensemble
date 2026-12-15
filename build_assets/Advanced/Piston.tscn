@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bgwxebeganofo"]
 
-[ext_resource type="Script" uid="uid://y5iswmhwnde0" path="res://build_assets/Advanced/Piston.cs" id="1_2mr3x"]
+[ext_resource type="Script" uid="uid://y5iswmhwndez" path="res://build_assets/Advanced/Piston.cs" id="1_2mr3x"]
 [ext_resource type="Script" uid="uid://df6a4m2i61bg5" path="res://Scripts/Assets/AssetPiece.cs" id="2_03uev"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2mr3x"]

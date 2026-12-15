@@ -128,7 +128,7 @@ func _handles(p_object: Object) -> bool:
 
 
 func _edit(p_object: Object) -> void:
-	if ! p_object:
+	if !p_object:
 		_clear()
 
 	if p_object is Terrain3D:
@@ -330,9 +330,9 @@ func _read_input(p_event: InputEvent=null) -> AfterGUIInput:
 
 	## Process Hotkeys
 	if p_event is InputEventKey and \
-		current_mods == 0 and \
-		p_event.is_pressed() and \
-		consume_hotkey(p_event):
+			current_mods == 0 and \
+			p_event.is_pressed() and \
+			consume_hotkey(p_event):
 		# Hotkey found, consume event, and stop input processing
 		EditorInterface.get_editor_viewport_3d().set_input_as_handled()
 		return AFTER_GUI_INPUT_STOP
@@ -373,15 +373,15 @@ func consume_hotkey(p_event: InputEventKey) -> bool:
 	# Handle non-repeatable keys
 	match p_event.keycode:
 		KEY_1, KEY_KP_1:
-			terrain.set_show_region_grid(! terrain.get_show_region_grid())
+			terrain.set_show_region_grid(!terrain.get_show_region_grid())
 		KEY_2, KEY_KP_2:
 			terrain.label_distance = 4096.0 if is_zero_approx(terrain.label_distance) else 0.0
 		KEY_3, KEY_KP_3:
-			terrain.material.set_show_contours(! terrain.get_show_contours())
+			terrain.material.set_show_contours(!terrain.get_show_contours())
 		KEY_4, KEY_KP_4:
-			terrain.set_show_slope(! terrain.get_show_slope())
+			terrain.set_show_slope(!terrain.get_show_slope())
 		KEY_5, KEY_KP_5:
-			terrain.set_show_vertex_grid(! terrain.get_show_vertex_grid())
+			terrain.set_show_vertex_grid(!terrain.get_show_vertex_grid())
 		KEY_E:
 			ui.toolbar.get_button("AddRegion").set_pressed(true)
 		KEY_R:

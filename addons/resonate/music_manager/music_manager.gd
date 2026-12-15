@@ -288,7 +288,7 @@ func _auto_add_music() -> void:
 func _add_bank(p_bank: MusicBank) -> void:
 	if _music_table.has(p_bank.label):
 		_music_table[p_bank.label]["ref_count"] = \
-			_music_table[p_bank.label]["ref_count"] + 1
+				_music_table[p_bank.label]["ref_count"] + 1
 
 		return
 
@@ -310,7 +310,7 @@ func _remove_bank(p_bank: MusicBank) -> void:
 		return
 
 	_music_table[p_bank.label]["ref_count"] = \
-		_music_table[p_bank.label]["ref_count"] - 1
+			_music_table[p_bank.label]["ref_count"] - 1
 
 
 func _create_tracks(p_tracks: Array[MusicTrackResource]) -> Dictionary:

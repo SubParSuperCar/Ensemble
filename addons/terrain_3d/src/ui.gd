@@ -320,7 +320,7 @@ func set_active_operation() -> void:
 	if plugin.modifier_shift and not inverted:
 		match _selected_tool:
 			Terrain3DEditor.SCULPT, Terrain3DEditor.HEIGHT, Terrain3DEditor.HOLES, \
-				Terrain3DEditor.INSTANCER:
+			Terrain3DEditor.INSTANCER:
 				active_tool = Terrain3DEditor.SCULPT
 				active_operation = Terrain3DEditor.AVERAGE
 			Terrain3DEditor.TEXTURE:
@@ -402,7 +402,7 @@ func update_decal() -> void:
 
 		var loc: Vector2i = plugin.terrain.data.get_region_location(plugin.mouse_global_position)
 		loc += Vector2i(map_size / 2, map_size / 2)
-		if ! (loc.x < 0 or loc.x > map_size - 1 or loc.y < 0 or loc.y > map_size - 1):
+		if !(loc.x < 0 or loc.x > map_size - 1 or loc.y < 0 or loc.y > map_size - 1):
 			var index: int = clampi(loc.y * map_size + loc.x, 0, map_size * map_size - 1)
 			if plugin.terrain.material.get_world_background() == Terrain3DMaterial.WorldBackground.NONE:
 				if r_map[index] == 0 and active_operation == Terrain3DEditor.ADD:

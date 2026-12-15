@@ -231,7 +231,7 @@ func _set_day_state(v: float, threshold: float=DAY_NIGHT_TRANSITION_ANGLE) -> vo
 
 ## Updates sun position and lighting calculations
 func _update_sun_coords() -> void:
-	if ! is_scene_built:
+	if !is_scene_built:
 		return
 
 	if _sun_light_node:
@@ -389,7 +389,7 @@ var moon_light_enabled: bool = true:
 
 ## Updates moon position and lighting calculations
 func update_moon_coords() -> void:
-	if ! is_scene_built:
+	if !is_scene_built:
 		return
 
 	if _moon_light_node:

@@ -90,16 +90,16 @@ func migrate_old_bus_settings():
 
 	if ProjectSettings.has_setting("audio/manager/sound/bank"):
 		var value = ProjectSettings.get_setting(
-			"audio/manager/sound/bank",
-			_settings.SOUND_BANK_BUS_SETTING_ACTUAL)
+				"audio/manager/sound/bank",
+				_settings.SOUND_BANK_BUS_SETTING_ACTUAL)
 
 		ProjectSettings.set_setting(_settings.SOUND_BANK_BUS_SETTING_NAME, value)
 		ProjectSettings.clear("audio/manager/sound/bank")
 
 	if ProjectSettings.has_setting("audio/manager/music/bank"):
 		var value = ProjectSettings.get_setting(
-			"audio/manager/music/bank",
-			_settings.MUSIC_BANK_BUS_SETTING_ACTUAL)
+				"audio/manager/music/bank",
+				_settings.MUSIC_BANK_BUS_SETTING_ACTUAL)
 
 		ProjectSettings.set_setting(_settings.MUSIC_BANK_BUS_SETTING_NAME, value)
 		ProjectSettings.clear("audio/manager/music/bank")

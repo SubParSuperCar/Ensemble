@@ -45,6 +45,7 @@ public sealed partial class DocFileViewModel : ViewModelBase
 	public IReadOnlyList<DocFile> Files { get; } =
 	[
 		new("README.md", ".github/README.md"),
+		new("GUIDE.md", ".github/docs/GUIDE.md"),
 		new("CONTRIBUTING.md", ".github/CONTRIBUTING.md"),
 		new("ASSETS.md", ".github/docs/ASSETS.md"),
 		new("TECHNICAL.md", ".github/docs/TECHNICAL.md"),

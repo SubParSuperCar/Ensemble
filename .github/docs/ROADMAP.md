@@ -296,6 +296,12 @@ Avalonia + Estragonia. MVVM, NavigatorService, ViewLocatorService in place.
 - [ ] (M) Data between widgets - a widget opened by another with a payload (e.g., a Creation Info widget for the plot
   picked in the Plot Selector): `WidgetManagerService.Open` taking an argument the new view model receives, keyed by
   its type, rather than a shared service every widget polls
+- [ ] (M) Minimize for cacheable widgets - a widget whose descriptor opts in gets a Minimize button beside Maximize
+  and Close. Minimizing hides it but keeps its view model and view alive, so reopening it (from the drawer, a tool, or
+  a key) brings it back as it was, without a rebuild; Close still disposes it, so widgets stay fresh by default. The
+  Web Browser would keep its pages (and, like a minimized window, keep playing), and heavier widgets such as the Paint
+  Palette would skip the hitch of building again on every tool switch. Open: how the drawer marks a minimized widget,
+  and whether its view stays in the visual tree, hidden, or detaches
 - [ ] (S) Tray icon menu - Avalonia's `TrayIcon`, which supports KDE and other Linux desktops where Godot's doesn't,
   with actions such as quitting, and a shorter tooltip
 - [x] (M) Developer console - Lua functions for sessions (`start_sp`, `host_mp`, `join_mp`, and `host_server` for a
@@ -348,6 +354,14 @@ Avalonia + Estragonia. MVVM, NavigatorService, ViewLocatorService in place.
 - [ ] (S) Feature flags - a `user://` JSON file (e.g., `{ "features": { "widgetCaching": true, "discordRpc": false } }`)
   read once at startup, for switches that need a restart: optional autoloads (an `AutoloadAttribute` flag name the
   loader checks), experiments, and workarounds, like Roblox's FFlags. Unknown names are logged, not fatal
+- [ ] (M) Log source locations - each log line names where it came from, as Roblox's output does
+  (`[Main.LoadAutoloads]`, maybe with the line). Resolved at compile time: capturing a stack trace per event costs too
+  much, loses inlined frames, names lambdas and async methods by their generated names, and has no line numbers in
+  NativeAOT builds. Either an interceptor source generator beside AutoloadGenerator redirects each Serilog call to one
+  that adds the enclosing type, member, and line as properties, with no call site changing, or caller-info attributes
+  reach them through a wrapper at every call site (`Log.Here().Debug(...)`). Both name a lambda's or local function's
+  enclosing member, and an async method by its own name. Files would carry it as a property; the Log Output could show
+  it on hover, so lines stay short
 - [ ] (S) I/O resilience audit - corrupt or failing files and network I/O never take the game down
 - [ ] (S) Audit global using static (Globals / Constants / GContext / Sentinels) - keep only what must be global
 - [x] (S) Fold bin.yml's repeated steps (checkout, Godot version, build ID, .NET and Godot setup, smoke tests) into YAML
@@ -387,5 +401,13 @@ Avalonia + Estragonia. MVVM, NavigatorService, ViewLocatorService in place.
 - [ ] (L) Logic - components that plug into assets like motors (buttons, levers, AND / OR / NAND gates, arithmetic),
   so signals drive creations at variable speeds (Mechanica and Benchwork on Roblox), a large expansion of the game
 - [ ] (L) In-world screens (low priority) - Avalonia UI rendered onto 3D meshes, e.g., a "monitor" asset showing the
-  console, Lua editor, chat, or system terminal, for whole in-game workstations (with speakers). Estragonia is
-  brittle about when Avalonia controls get instantiated, so the timing needs care first
+  console, Lua editor, chat, or system terminal, for whole in-game workstations (with speakers). Feasible: Estragonia
+  already runs several top levels at once, sharing one compositor, render tick, and Skia context (Ensemble's native
+  windows are such top levels), so a second `AvaloniaControl` in a `SubViewport`, whose texture a mesh's material
+  shows, needs no change there. The work is Ensemble's: a screen node in `Scripts` for assets, with a `Ui` service
+  attaching the control (only `Ui` may touch Avalonia); a 3D input bridge (a raycast to a pixel,
+  `SubViewport.PushInput`, keys to the focused screen, hover exit, and dropping focus when a press misses);
+  `DispatcherService.UiProcess` raised by any top level; screens torn down with the real UI; and an unshaded material,
+  checked for color. Estragonia would gain idling (Avalonia's `StopRendering` while hidden) and a way to opt out of
+  the root window's file drops. A new top level shows nothing for its first few frames, which is the timing to mind.
+  Spike first: a quad showing a button

@@ -1,8 +1,9 @@
 # Ensemble: Technical Overview
 
-How Ensemble is built: its stack, architecture, subsystems, and repository layout. For playing and downloading, see the
-[**README**](../README.md); for setting up a development environment, see [**CONTRIBUTING.md**](../CONTRIBUTING.md); for
-spawned creations in depth, see [**LIVE-CREATIONS.md**](./LIVE-CREATIONS.md).
+How Ensemble is built: its stack, architecture, subsystems, and repository layout. For playing and hosting, see the
+[**README**](../README.md) and the [**Player and Host Guide**](./GUIDE.md); for setting up a development environment,
+see [**CONTRIBUTING.md**](../CONTRIBUTING.md); for spawned creations in depth, see
+[**LIVE-CREATIONS.md**](./LIVE-CREATIONS.md).
 
 > [!NOTE]
 > Ensemble moves fast, and this document may trail the code. Where they disagree, the code is right, and the document is
@@ -127,6 +128,8 @@ graph TD
   nothing in the engine may depend on a concrete asset.
 - `Sessions` knows nothing of the game: not `GdCore`, `Scripts`, or Core's domain (only its shared `Guids` and
   `Sentinels`), so the network layer could carry any game.
+- `Main.cs` loads autoloads through their registry, so it needs no layer above `Sessions`, and the foundation,
+  `GdCore`, and `Sessions` never use it (NsDepCop would otherwise let child namespaces use their parent's implicitly).
 - `Globals` is cross-cutting. It is imported everywhere through `global using static`, except by the foundation modules:
 
 | Accessor                                          | Returns                                  |
@@ -587,7 +590,8 @@ device (Vulkan, or native Metal on macOS) and forwards input, focus, clipboard, 
 - **Theming** follows the OS's light or dark mode and accent color (unless `set_ui_accent` overrides it), adjusting
   colors in the Oklab color space to keep text readable.
 - **Rich tools:** a Markdown document viewer (with Mermaid diagrams) for these docs, a Lua editor with syntax
-  highlighting, a native web view, and a pseudo-terminal.
+  highlighting, a native web view (closing it ends its page's web process, which WebKit would otherwise keep running,
+  media and all, until the game quits), and a pseudo-terminal.
 - **Messages.** Code outside `Ui` reaches it only through messages (`Common/Messages/`), such as the Lua console
   changing the UI's scale, theme, or anti-aliasing.
 
@@ -603,7 +607,8 @@ device (Vulkan, or native Metal on macOS) and forwards input, focus, clipboard, 
   fullwidth and look-alike Cyrillic or Greek letters as Latin) and catches words spelled out a letter at a time.
   Fully masked messages become `<Redacted>`, and only the sender is told when the filter changed theirs.
 - The host samples each peer's ping and packet loss, and how long it has gone without input (clients report input now
-  and then, and the host times their silence), and broadcasts them. ENet's peer timeout is pinned rather than left to
+  and then, and the host times their silence), and broadcasts them; every peer logs players going idle and coming back
+  at debug level. ENet's peer timeout is pinned rather than left to
   its adaptive range, and both it and an optional idle kick are host options (`HostConfig`).
 - The host can kick peers and ban IP addresses (from the player list or the console). A ban lasts until the session
   ends, kicks every peer connected from the address, and turns it away on reconnect; IPv6 bans cover the whole /64,
@@ -653,8 +658,9 @@ yields, and `print` and returned values show what tables hold.
   window; servers stop with `stop_servers()` or when the game quits, and log to the usual files.
   `set_tool_on("construct", true)` and the `set_construct_` functions drive the tools as the tool bar does (mutex
   included), and `undo` / `redo` walk the same history; headless servers have no tools. `restart()` relaunches with
-  the game's own command-line args, or without any, with those of a session like the current one (`--single-player`,
-  `--port=...`, or `--join=...`, which `CommandLineSession` reads in a regular window too), so it comes back to play.
+  the command-line args of a session like the current one (`--single-player`, `--port=...` with the host's settings,
+  or `--join=...`, which `CommandLineSession` reads in a regular window too) in place of the launch's own, which may
+  describe a session that has ended, so it comes back to play, or to the menu outside a session.
 - **Scripts:** files in `user://scripts/` run with `run_script("name")` (in the calling script's environment) and load
   as modules with `require("name")`, so setups and helpers can be kept and shared. Each console run still starts a fresh
   Lua state, so globals don't carry over between runs.

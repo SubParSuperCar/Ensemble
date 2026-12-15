@@ -32,7 +32,8 @@ Layers, low to high, enforced by NsDepCop (`config.nsdepcop`):
   uses Replication.
 - **Asset scripts** (`EnsembleRoot.BuildAssets`, beside their scenes in `build_assets/`) build on Scripts and below;
   nothing depends on a concrete asset.
-- **`Tooling`**, then **`Globals`**, **`Execution`** (the Lua console), and `Main.cs`.
+- **`Tooling`**, then **`Globals`**, **`Execution`** (the Lua console), and `Main.cs`, which loads autoloads through
+  their registry, so it needs no layer above Sessions; the foundation, GdCore, and Sessions never use it.
 - **`Ui`** (Avalonia), the only layer that may touch Avalonia or Estragonia.
 
 Rules that carry the design:
@@ -92,7 +93,7 @@ Decided during the 2026-10 refinement campaign; they apply everywhere.
 - **Competing forms:** count them codebase-wide and take the majority unless this file decides. Settled: a `foreach`
   whose body is one `if` has no braces; a wrapped condition opens with `if (` alone on its line; a one-statement
   constructor keeps its block body; locals are `var x = new List<T>();` (collection expressions are for fields,
-  properties, and target-typed returns);
+  properties, and target-typed returns); enums declare `: byte` (interop mirrors keep their C type);
   rounding names its `MidpointRounding`; a measured duration is `Stopwatch.StartNew()`, with `Stop()` before it's logged
   (`Stopwatch.GetTimestamp()` is for instants kept in fields); removing from a dictionary while scanning it is in place,
   unless the loop raises events whose handlers may change it; a lone extension method takes `this`, and extension blocks
@@ -116,19 +117,23 @@ Decided during the 2026-10 refinement campaign; they apply everywhere.
   the API has an overload, and `Task.Delay` passes `GTimeProvider`.
 - **Godot:** lifecycle overrides live in the class's main file; `IsHost` means a peer hosts, `IsServer` that this
   machine does; native yes / no dialogs go through `Common/Interop/YesNoDialog`; relaunching passes
-  `[.. OS.GetCmdlineArgs(), "--", .. OS.GetCmdlineUserArgs()]`.
+  `[.. OS.GetCmdlineArgs(), "--", .. userArgs]`, as Godot's own list drops the user args, and a restart's user args are
+  `CommandLineSession.FormatCurrentSession()`, so it comes back to the current session rather than the launch's.
 - **Logging and Lua:** a plot is `plot {PlotId}`, and `with ID {Id}` is only for registry lookups. A Lua function's
   documentation is its `Functions` entry, not an XML doc.
 - **Ui:** Godot reaches view models through `DispatcherService`; `WeakReferenceMessenger` is only for the layers below
-  Ui; DI registers `AsSelf`; AXAML imports with `using:`; designer sizes are never added for uniformity.
+  Ui; DI registers `AsSelf`; AXAML imports with `using:`; designer sizes are never added for uniformity. Long tooltips
+  break by hand at natural seams (`&#x0a;` / `\n`), into lines of about 50 to 70 characters (one sentence up to about
+  80 stays whole), never by script.
 - **Build:** the SDK's symbols (`DEBUG`, `GODOT_LINUXBSD` / `GODOT_MACOS` / `GODOT_WINDOWS`), custom ones only for
   `EXPORT`, `NATIVE_AOT`, and `DEDICATED_SERVER`; what a running build is comes from `BuildInfo`. XML files indent 2
   spaces with `"/>`; scripts use tabs and `#!/bin/sh`; CI names each tool by its full path.
 
 ## Working Agreements
 
-- **Docs move with the code:** `.github/README.md` (players), `.github/docs/TECHNICAL.md` (developers),
-  `.github/docs/ROADMAP.md` (plans). Markdown wraps at 120 columns and links with `./` paths.
+- **Docs move with the code:** `.github/README.md` (the front page, for players), `.github/docs/GUIDE.md` (players and
+  hosts in depth), `.github/docs/TECHNICAL.md` (developers), `.github/docs/ROADMAP.md` (plans). Markdown wraps at 120
+  columns and links with `./` paths.
 - **Docs describe, code specifies.** Docs explain behavior and design, never the code's exact values (rates, durations,
   sizes, limits): the code owns those, and a copy in prose only goes stale. Name a value only when the reader needs it
   to use the game (the README's controls) or it is the design itself. Existing over-specific passages get trimmed when

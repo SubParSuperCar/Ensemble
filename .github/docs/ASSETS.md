@@ -7,7 +7,7 @@ set up the project first, see [**CONTRIBUTING.md**](../CONTRIBUTING.md).
 ## The Scene
 
 Each asset is one scene under `build_assets/`, named in PascalCase (`Wedge.tscn`). Its folder is its category in the
-Asset Selector. Copy the closest existing asset and change it; `build_assets/Basic/Wedge.tscn` is a good start.
+Asset Selector. Copy the closest existing asset and change it; `build_assets/Basic/Wedges/Wedge.tscn` is a good start.
 
 The root is a `StaticBody3D` with the `AssetHandle` script, whose inspector holds the asset's settings:
 

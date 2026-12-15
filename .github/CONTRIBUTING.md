@@ -1,5 +1,10 @@
 # Contributing
 
+[![Build Binaries (CI/CD)](https://github.com/SubParSuperCar/Ensemble/actions/workflows/bin.yml/badge.svg)](https://github.com/SubParSuperCar/Ensemble/actions/workflows/bin.yml)
+[![Test and Build Server](https://github.com/SubParSuperCar/Ensemble/actions/workflows/test.yml/badge.svg)](https://github.com/SubParSuperCar/Ensemble/actions/workflows/test.yml)
+[![Create Source Release](https://github.com/SubParSuperCar/Ensemble/actions/workflows/src.yml/badge.svg)](https://github.com/SubParSuperCar/Ensemble/actions/workflows/src.yml)
+[![Upload Source Lines of Code](https://github.com/SubParSuperCar/Ensemble/actions/workflows/cloc.yml/badge.svg)](https://github.com/SubParSuperCar/Ensemble/actions/workflows/cloc.yml)
+
 Thanks for your interest in Ensemble. This page covers setting up a development environment, the everyday workflow, and
 the conventions the codebase follows. For a map of the code, see [**TECHNICAL.md**](/.github/docs/TECHNICAL.md).
 

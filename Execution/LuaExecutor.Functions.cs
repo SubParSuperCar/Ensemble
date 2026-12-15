@@ -76,7 +76,7 @@ public static partial class LuaExecutor
 		(new LuaFunction(nameof(quit), quit), "force?", "Quits game (force skips shutdown sequence)"),
 		(new LuaFunction(nameof(redo), redo), "", "Redoes last undone tool edit"),
 		(new LuaFunction(nameof(restart), restart), "",
-			"Restarts game with same arguments, or into session like this one if given none"),
+			"Restarts game into session like this one, or to menu outside one"),
 		(new LuaFunction(nameof(restart_ui), restart_ui), "",
 			"Rebuilds UI (e.g., if stuck), closing widgets and console"),
 		(new LuaFunction(nameof(rm_creation), rm_creation), "name, permanently?",

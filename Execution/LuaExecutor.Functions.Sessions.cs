@@ -77,9 +77,9 @@ public static partial class LuaExecutor
 		}
 
 		var process = StartServer(port, options);
-		var stopwatch = Stopwatch.StartNew();
 
 		Log.Information("Starting a headless server on port {Port} (PID {ProcessId})...", port, process.Id);
+		var stopwatch = Stopwatch.StartNew();
 
 		for (bool? isBound; (isBound = IsUdpPortBound(port)) is not true;)
 		{
@@ -189,7 +189,7 @@ public static partial class LuaExecutor
 			info.ArgumentList.Add(FormatArg(PasswordArg, password));
 
 		if (options.IsProfanityFilterEnabled is { } isEnabled)
-			info.ArgumentList.Add(FormatArg(ProfanityFilterArg, isEnabled ? "true" : "false"));
+			info.ArgumentList.Add(FormatArg(ProfanityFilterArg, isEnabled));
 
 		var process = Process.Start(info) ?? throw new InvalidOperationException("Failed to start the server.");
 

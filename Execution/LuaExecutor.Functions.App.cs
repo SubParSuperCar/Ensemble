@@ -69,14 +69,10 @@ public static partial class LuaExecutor
 
 	private static ValueTask<int> restart(LuaFunctionExecutionContext context, CancellationToken cancellationToken)
 	{
-		// The engine's arguments leave out the game's own, which follow "--". Without any of its own, the game comes
-		// back to a session like the current one.
-		string[] userArgs = OS.GetCmdlineUserArgs() is { Length: > 0 } given
-			? given
-			: [.. CommandLineSession.FormatCurrentSession()];
-
+		// The game's own args (after "--") describe the session it launched into, which may have ended since, so the
+		// current one's replace them
 		Log.Information("Restarting...");
-		OS.SetRestartOnExit(true, [.. OS.GetCmdlineArgs(), "--", .. userArgs]);
+		OS.SetRestartOnExit(true, [.. OS.GetCmdlineArgs(), "--", .. CommandLineSession.FormatCurrentSession()]);
 		GMain.Quit();
 
 		return context.ReturnNothing();

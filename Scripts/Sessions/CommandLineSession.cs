@@ -112,6 +112,8 @@ public partial class CommandLineSession : Node, IAutoload
 	public static string FormatArg(string name, string? value = null) =>
 		value is null ? $"--{name}" : $"--{name}={value}";
 
+	public static string FormatArg(string name, bool value) => FormatArg(name, value ? "true" : "false");
+
 	// Whole seconds, as the timeout args take them
 	private static string FormatSeconds(TimeSpan duration) =>
 		((long)duration.TotalSeconds).ToString(CultureInfo.InvariantCulture);
@@ -136,7 +138,7 @@ public partial class CommandLineSession : Node, IAutoload
 
 	/// <summary>
 	///     Formats the user args that start a session like the current one: the same kind, port or address, password,
-	///     and name. None outside a session.
+	///     name, and profanity filter. None outside a session.
 	/// </summary>
 	public static IReadOnlyList<string> FormatCurrentSession()
 	{
@@ -146,6 +148,12 @@ public partial class CommandLineSession : Node, IAutoload
 		{
 			case HostConfig host:
 				args.AddRange(FormatHost(host));
+
+				if (
+					ProfanityFilterManager.Instance is { IsEnabled: var isFilterEnabled } &&
+					isFilterEnabled != ProfanityFilterManager.IsPreferred)
+					args.Add(FormatArg(ProfanityFilterArg, isFilterEnabled));
+
 				break;
 
 			case JoinConfig join:

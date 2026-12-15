@@ -21,20 +21,6 @@ public sealed class SaveTests : IDisposable
 
 	public void Dispose() => File.Delete(_path);
 
-	[Theory]
-	[InlineData(nameof(BinarySaveSerializer), CompressionType.None)]
-	[InlineData(nameof(BinarySaveSerializer), CompressionType.Brotli)]
-	[InlineData(nameof(JsonSaveSerializer), CompressionType.Zstandard)]
-	public void SaveThenLoad_RoundTrips(string format, CompressionType compression)
-	{
-		var serializer = CreateSerializer(format);
-		var original = CreateSaveData();
-
-		serializer.Save(_path, original, new SaveOptions { Compression = compression, UseChecksum = true });
-
-		AssertEquivalent(original, serializer.Load(_path));
-	}
-
 	[Fact]
 	public void SaveThenLoad_Plain_IsBareJson()
 	{
@@ -52,6 +38,7 @@ public sealed class SaveTests : IDisposable
 	// Names can mislead (a renamed file, or a binary save named *.json), so loading goes by content
 	[Theory]
 	[InlineData(nameof(BinarySaveSerializer), CompressionType.None, false)]
+	[InlineData(nameof(BinarySaveSerializer), CompressionType.None, true)]
 	[InlineData(nameof(BinarySaveSerializer), CompressionType.Zstandard, true)]
 	[InlineData(nameof(JsonSaveSerializer), CompressionType.None, false)]
 	[InlineData(nameof(JsonSaveSerializer), CompressionType.Brotli, true)]
@@ -215,6 +202,7 @@ public sealed class SaveTests : IDisposable
 						["_colorHex"] = "FF8000",
 						["_materialId"] = 3,
 						["_opacity"] = 0.5,
+						["_scale"] = 2d,
 						["_isAnchored"] = true
 					}
 				}

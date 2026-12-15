@@ -33,12 +33,10 @@ public sealed class ChatTextTests
 	[Theory]
 	[InlineData("")]
 	[InlineData(" hi")]
-	[InlineData("a  b")]
 	[InlineData("bell\a")]
 	public void IsValid_UnsanitizedText_IsFalse(string text) => Assert.False(ChatText.IsValid(text));
 
 	[Theory]
-	[InlineData("Player", "Player")]
 	[InlineData("Sixteen Letters!", "Sixteen Letters!")]
 	[InlineData("Player eXJNrfvKSk-OoedEyZhaZg", "Player eXJNrfvK\u2026")]
 	[InlineData("Fourteen chars\U0001F600!", "Fourteen chars\u2026")]

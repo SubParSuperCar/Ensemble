@@ -6,20 +6,13 @@ namespace EnsembleRoot.Tests;
 public sealed class RelayBudgetTests
 {
 	[Fact]
-	public void Take_WithinBudget_RelaysEveryStream()
-	{
-		var remaining = 100d;
-
-		Assert.Equal(1, RelayBudget.Take(ref remaining, 60));
-		Assert.Equal(40d, remaining);
-	}
-
-	[Fact]
 	public void Take_NearestFirst_ThinsOutFarOnes()
 	{
 		var remaining = 100d;
 
 		Assert.Equal(1, RelayBudget.Take(ref remaining, 60));
+		Assert.Equal(40d, remaining);
+
 		Assert.Equal(2, RelayBudget.Take(ref remaining, 60));
 		Assert.Equal(4, RelayBudget.Take(ref remaining, 60));
 	}

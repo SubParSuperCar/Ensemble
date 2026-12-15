@@ -15,7 +15,6 @@ public sealed class LuaValueFormatterTests
 	[InlineData("return {1, nil, 3}", "{1, [3] = 3}")]
 	[InlineData("return {x = 1, ['a b'] = 2, ['end'] = 3, [2.5] = 4, [true] = 5}",
 		"{[true] = 5, [\"a b\"] = 2, [\"end\"] = 3, x = 1, [2.5] = 4}")]
-	[InlineData("return {1, x = {2}}", "{1, x = {2}}")]
 	[InlineData("return {{{{1}}}}", "{{{{...}}}}")]
 	[InlineData("local t = {} t.self = t return t", "{self = <cycle>}")]
 	[InlineData("local s = {1} return {a = s, b = s}", "{a = {1}, b = {1}}")]

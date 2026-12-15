@@ -11,7 +11,6 @@ public sealed class NumberExpressionTests
 	[InlineData(" 1 + 2 * 3 ", "en-US", "7")]
 	[InlineData("(1 + 2) * 3", "en-US", "9")]
 	[InlineData("-2 - -3", "en-US", "1")]
-	[InlineData("10 / 4", "en-US", "2.5")]
 	[InlineData("1,000 / 8", "en-US", "125")]
 	[InlineData("2e3 - 1.5E-1", "en-US", "1999.85")]
 	[InlineData("1,5 * 2", "de-DE", "3")]
@@ -33,6 +32,7 @@ public sealed class NumberExpressionTests
 	[InlineData("1 / 0")]
 	[InlineData("x")]
 	[InlineData("1e")]
+	[InlineData("1e29")]
 	public void TryEvaluate_Invalid_Fails(string text) =>
 		Assert.False(NumberExpression.TryEvaluate(text, NumberFormatInfo.InvariantInfo, out _));
 

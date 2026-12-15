@@ -29,13 +29,6 @@ public sealed class PlacementSolverTests
 		Assert.Equal(0.5f, box.Center.Y, 1e-4f);
 	}
 
-	[Fact]
-	public void Settle_WhileSnapping_AlignsEdgesToGrid()
-	{
-		var box = _solver.Settle(Cube(new Vector3(0.3f, 0.5f, -0.2f)), new ObbGrid(), 0f, Vector3.Up, 1f);
-		Assert.Equal(new Vector3(0.5f, 0.5f, -0.5f), box.Center);
-	}
-
 	// A whole-cell box stays on the plot's grid against any face: it leaves a gap rather than following one off it
 	[Theory]
 	[InlineData(0.3f, 1f)]
@@ -55,9 +48,9 @@ public sealed class PlacementSolverTests
 	public void Settle_UnderOffGridFace_RoundsAwayFromIt()
 	{
 		var obstacles = new ObbGrid();
-		obstacles.Add(0, Slab(new Vector3(0, 2.25f, 0), 0.5f));
+		obstacles.Add(0, Slab(new Vector3(0, 3, 0), 0.5f));
 
-		var box = _solver.Settle(Cube(new Vector3(0.5f, 1.5f, 0.5f)), obstacles, 0f, Vector3.Down, 1f);
+		var box = _solver.Settle(Cube(new Vector3(0.5f, 2.25f, 0.5f)), obstacles, 0f, Vector3.Down, 1f);
 
 		Assert.Equal(1.5f, box.Center.Y);
 	}

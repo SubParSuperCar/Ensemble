@@ -29,8 +29,9 @@ public static class Constants
 	public const string ScenesDir = ResourceScheme + "scenes/";
 	public const string ShadersDir = ResourceScheme + "shaders/";
 
-	public const string GameIconPath = AssetsDir + "images/ensemble_icon.png";
-	public const string EyedropperCursorPath = AssetsDir + "images/eyedropper_cursor.svg";
+	public const string ImagesDir = AssetsDir + "images/";
+	public const string GameIconPath = ImagesDir + "ensemble_icon.png";
+	public const string EyedropperCursorPath = ImagesDir + "eyedropper_cursor.svg";
 
 	public const string GitHubRepoPath = "SubParSuperCar/Ensemble";
 	public const string GitHubRepoUrl = HttpsScheme + "github.com/" + GitHubRepoPath;

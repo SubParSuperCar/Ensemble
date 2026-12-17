@@ -1,4 +1,4 @@
-namespace EnsembleRoot.Common.Utils;
+namespace EnsembleRoot.Common.Time;
 
 public static class UnixTime
 {

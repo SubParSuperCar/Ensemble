@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 using EnsembleCoreRoot.Api.Players;
-using EnsembleRoot.Common.Utils;
+using EnsembleRoot.Common.Time;
 using Godot;
 using Godot.Collections;
 

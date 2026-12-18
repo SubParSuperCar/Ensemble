@@ -84,6 +84,7 @@ public partial class DiagnosticLogger : Node, IAutoload
 		Add(entries, "Build Commit", GameCommit);
 		Add(entries, "Build Time", BuildInfo.BuildTime);
 		Add(entries, "Run Context", Main.IsHeadlessServer ? "Headless Server" : "Regular Client");
+		Add(entries, "Cmdline Args", string.Join(", ", [.. OS.GetCmdlineArgs(), .. OS.GetCmdlineUserArgs()]));
 
 		if (OperatingSystem.IsLinux())
 		{

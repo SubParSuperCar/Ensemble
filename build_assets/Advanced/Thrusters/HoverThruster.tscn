@@ -94,28 +94,34 @@ shape = SubResource("CylinderShape3D_yi3qk")
 mesh = SubResource("TubeTrailMesh_yi3qk")
 
 [node name="Casing Interior Mesh" type="MeshInstance3D" parent="." unique_id=35595074]
+cast_shadow = 0
 mesh = SubResource("TubeTrailMesh_t61f8")
 
 [node name="Nozzle Surface Mesh" type="MeshInstance3D" parent="." unique_id=866250768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0375, 0)
+cast_shadow = 0
 mesh = SubResource("CylinderMesh_t6gdr")
 
 [node name="Nozzle Meshes" type="Node3D" parent="." unique_id=2116176536]
 
 [node name="-X -Z" type="MeshInstance3D" parent="Nozzle Meshes" unique_id=46986606]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.056, -0.1)
+cast_shadow = 0
 mesh = SubResource("CylinderMesh_y30lf")
 
 [node name="+X -Z" type="MeshInstance3D" parent="Nozzle Meshes" unique_id=1514569261]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.056, -0.1)
+cast_shadow = 0
 mesh = SubResource("CylinderMesh_y30lf")
 
 [node name="-X +Z" type="MeshInstance3D" parent="Nozzle Meshes" unique_id=2147179572]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.056, 0.1)
+cast_shadow = 0
 mesh = SubResource("CylinderMesh_y30lf")
 
 [node name="+X +Z" type="MeshInstance3D" parent="Nozzle Meshes" unique_id=14528042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.056, 0.1)
+cast_shadow = 0
 mesh = SubResource("CylinderMesh_y30lf")
 
 [node name="Ray" type="RayCast3D" parent="." unique_id=1633458572]

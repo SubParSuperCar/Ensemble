@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://ceyc15wgcmlmc" path="res://Scripts/Assets/Components/Paintable.cs" id="2_3ul3a"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_gflwd"]
-height = 0.375
+height = 0.5
 radius = 1.249
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_puxdk"]
@@ -14,7 +14,7 @@ shading_mode = 2
 material = SubResource("StandardMaterial3D_puxdk")
 top_radius = 1.25
 bottom_radius = 1.25
-height = 0.375
+height = 0.5
 radial_segments = 32
 rings = 0
 
@@ -22,7 +22,7 @@ rings = 0
 script = ExtResource("1_icwqq")
 AssetId = 24
 AssetName = &"Cylinder 5x5 (Wheel)"
-Description = &"A wider disc five cubes across and three quarters\nof a cube thick, like a wheel, in grippy rubber."
+Description = &"A wider disc five cubes across, like a wheel, in grippy rubber."
 Properties = Dictionary[StringName, Variant]({
 &"_colorHex": "404040",
 &"_materialId": 1

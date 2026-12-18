@@ -10,7 +10,6 @@ height = 1.375
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dqkch"]
 render_priority = 4
-transparency = 1
 no_depth_test = true
 shading_mode = 0
 grow = true
@@ -24,8 +23,9 @@ render_priority = 3
 next_pass = SubResource("StandardMaterial3D_dqkch")
 transparency = 4
 cull_mode = 2
-shading_mode = 0
-albedo_color = Color(0.2509804, 0.627451, 1, 0.1882353)
+shading_mode = 2
+albedo_color = Color(0.2509804, 0.627451, 1, 0.5019608)
+disable_receive_shadows = true
 stencil_mode = 3
 stencil_flags = 6
 

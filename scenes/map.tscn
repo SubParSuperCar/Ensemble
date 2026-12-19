@@ -10,6 +10,7 @@
 [ext_resource type="Material" uid="uid://cso4f2iyuxpmc" path="res://assets/map/materials/crystal_purple.tres" id="8_purple"]
 [ext_resource type="Material" uid="uid://ickkffutwcvo" path="res://assets/map/materials/crystal_red.tres" id="9_red"]
 [ext_resource type="PackedScene" uid="uid://d3sr0a7dxfkr8" path="res://addons/terrain_3d/extras/particle_example/Terrain3DParticles.tscn" id="10_grass"]
+[ext_resource type="Material" uid="uid://bbcelt17dhao0" path="res://assets/map/materials/grass_process.tres" id="11_grass_process"]
 
 [sub_resource type="Gradient" id="Gradient_vr1m7"]
 offsets = PackedFloat32Array(0.2, 1)
@@ -113,7 +114,9 @@ metadata/_edit_lock_ = true
 
 [node name="Grass" parent="." unique_id=1442380716 node_paths=PackedStringArray("terrain") instance=ExtResource("10_grass")]
 terrain = NodePath("../Terrain")
-instance_spacing = 0.375
+instance_spacing = 0.5
+cell_width = 48.0
+process_material = ExtResource("11_grass_process")
 
 [node name="Cave" type="Node3D" parent="." unique_id=885369472]
 

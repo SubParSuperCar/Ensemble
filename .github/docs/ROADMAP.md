@@ -319,9 +319,9 @@ Avalonia + Estragonia. MVVM, NavigatorService, ViewLocatorService in place.
       height above ground is one ray down. A HUD element rather than a widget, as it appears and goes with the seat;
       the backend comes first, and the layout waits for the owner
 - [ ] (S) Main menu personality - community links (e.g., Discord) and randomized flavor text
-- [ ] (S) Web browser on WPE WebKit 2.54+ - Avalonia's WPE adapter drives the WPEPlatform API since WebView 12.1.2,
-  which the browser now accepts (it rendered through it on 2.52); confirm on 2.54. It renders on Linux only (other
-  engines need native windows Estragonia doesn't have)
+- [x] (S) Web browser on WPE WebKit 2.54+ - Avalonia's WPE adapter drives the WPEPlatform API since WebView 12.1.2,
+  which the browser accepts alongside the legacy API. It renders on Linux only (other engines need native windows
+  Estragonia doesn't have)
 
 ## Housekeeping / infra
 

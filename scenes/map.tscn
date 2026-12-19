@@ -1,0 +1,273 @@
+[gd_scene format=3 uid="uid://cpjdka33c6ypj"]
+
+[ext_resource type="Terrain3DAssets" uid="uid://dal3jhw6241qg" path="res://assets/map/terrain_assets.tres" id="1_assets"]
+[ext_resource type="Material" uid="uid://cgk4glwmc4vk2" path="res://addons/terrain_3d/extras/shaders/M_ocean.tres" id="2_ocean"]
+[ext_resource type="PackedScene" uid="uid://be6nrf0b8j4l0" path="res://assets/map/models/rock_a.tscn" id="3_rocka"]
+[ext_resource type="PackedScene" uid="uid://bwvtgwartxt0g" path="res://assets/map/models/rock_b.tscn" id="4_rockb"]
+[ext_resource type="PackedScene" uid="uid://lsvs8a7urkca" path="res://assets/map/models/rock_c.tscn" id="5_rockc"]
+[ext_resource type="PackedScene" uid="uid://vvayjv3rbx1d" path="res://assets/map/models/tunnel.tscn" id="6_tunnel"]
+[ext_resource type="PackedScene" uid="uid://cribhhvg03u8g" path="res://assets/map/models/crystal.tscn" id="7_crystal"]
+[ext_resource type="Material" uid="uid://cso4f2iyuxpmc" path="res://assets/map/materials/crystal_purple.tres" id="8_purple"]
+[ext_resource type="Material" uid="uid://ickkffutwcvo" path="res://assets/map/materials/crystal_red.tres" id="9_red"]
+[ext_resource type="PackedScene" uid="uid://d3sr0a7dxfkr8" path="res://addons/terrain_3d/extras/particle_example/Terrain3DParticles.tscn" id="10_grass"]
+
+[sub_resource type="Gradient" id="Gradient_vr1m7"]
+offsets = PackedFloat32Array(0.2, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_d8lcj"]
+noise_type = 2
+frequency = 0.03
+cellular_jitter = 3.0
+cellular_return_type = 0
+domain_warp_enabled = true
+domain_warp_type = 1
+domain_warp_amplitude = 50.0
+domain_warp_fractal_type = 2
+domain_warp_fractal_lacunarity = 1.5
+domain_warp_fractal_gain = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bov7h"]
+noise = SubResource("FastNoiseLite_d8lcj")
+color_ramp = SubResource("Gradient_vr1m7")
+seamless = true
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_map"]
+_shader_parameters = {
+"_mouse_layer": 2147483648,
+"auto_base_texture": 0,
+"auto_height_reduction": 0.05,
+"auto_overlay_texture": 1,
+&"auto_shader": null,
+"auto_slope": 0.45,
+"bias_distance": 512.0,
+"blend_sharpness": 0.5,
+&"contour_color": Color(0, 0, 0, 0.8),
+&"contour_far_opacity": 0.0800000038,
+&"contour_half_dist": 512.0,
+&"contour_half_thickness": 1.2,
+&"contour_index_dist": null,
+&"contour_index_interval": null,
+&"contour_index_thickness": 2.0,
+&"contour_inter_dist": 1536.0,
+&"contour_inter_thickness": 1.2,
+&"contour_lines": null,
+&"contour_thermal_color": true,
+&"contour_thermal_heights": Vector2(-200, 200),
+"depth_blur": 0.0,
+&"displacement": null,
+&"distant_normal_scale": 2.0,
+"dual_scale_far": 170.0,
+"dual_scale_near": 100.0,
+"dual_scale_reduction": 0.3,
+"dual_scale_texture": 0,
+&"dual_scaling": null,
+"flat_terrain_normals": false,
+&"general_uniforms": null,
+"ground_level": -199.999962,
+&"macro_variation": null,
+"macro_variation1": Color(0.855, 0.8625, 0.9, 1),
+"macro_variation2": Color(0.9, 0.885, 0.81, 1),
+"macro_variation_slope": 0.333,
+"mipmap_bias": 1.0,
+&"mipmaps": null,
+"noise1_angle": 0.1,
+"noise1_offset": Vector2(0.5, 0.5),
+"noise1_scale": 0.04,
+"noise2_scale": 0.076,
+"noise_texture": SubResource("NoiseTexture2D_bov7h"),
+&"private": null,
+"region_blend": 0.9600000456,
+"tri_scale_reduction": 0.3,
+&"world_background_noise": null,
+"world_noise_fragment_normals": false,
+"world_noise_height": 64.00001585487689,
+"world_noise_lod_distance": 7500.0,
+"world_noise_max_octaves": 4,
+"world_noise_min_octaves": 2,
+"world_noise_offset": Vector3(-0.67, -4, -2.61),
+"world_noise_scale": 5.0
+}
+world_background = 2
+auto_shader_enabled = true
+dual_scaling_enabled = true
+macro_variation_enabled = true
+projection_enabled = true
+displacement_sharpness = 0.25
+
+[node name="Map" type="Node3D" unique_id=1930571466]
+
+[node name="Terrain" type="Terrain3D" parent="." unique_id=1117092641]
+data_directory = "res://assets/map/terrain"
+material = SubResource("Terrain3DMaterial_map")
+assets = ExtResource("1_assets")
+collision_mode = 3
+cull_margin = 450.0
+cast_shadows = 0
+ocean_enabled = true
+ocean_mesh_lods = 4
+ocean_vertex_spacing = 10.0
+ocean_material = ExtResource("2_ocean")
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="Grass" parent="." unique_id=1442380716 node_paths=PackedStringArray("terrain") instance=ExtResource("10_grass")]
+terrain = NodePath("../Terrain")
+instance_spacing = 0.375
+
+[node name="Cave" type="Node3D" parent="." unique_id=885369472]
+
+[node name="East Entrance" type="Node3D" parent="Cave" unique_id=325381225]
+
+[node name="Rock A1" parent="Cave/East Entrance" unique_id=279694218 instance=ExtResource("3_rocka")]
+transform = Transform3D(5.82988, -5.4374, -4.00004, 6.04396, 6.55839, -0.106264, 3.00604, -2.64109, 7.9713, 807.937, 137.298, 467.411)
+
+[node name="Rock A2" parent="Cave/East Entrance" unique_id=381058845 instance=ExtResource("3_rocka")]
+transform = Transform3D(4.67905, 4.22076, -5.5926, 6.98724, -3.31022, 3.34764, -0.52024, -6.49718, -5.3387, 766.019, 104.95, 452.605)
+
+[node name="Rock A3" parent="Cave/East Entrance" unique_id=504341686 instance=ExtResource("3_rocka")]
+transform = Transform3D(1.19782, 11.0889, 4.42738, -11.9291, 0.921057, 0.9205, 0.510788, -4.49312, 11.1153, 793.166, 76.9378, 454.834)
+
+[node name="Rock B1" parent="Cave/East Entrance" unique_id=629827281 instance=ExtResource("4_rockb")]
+transform = Transform3D(-2.10522, -4.25988, 3.15298, 3.05166, -3.74811, -3.02637, 4.33304, 0.570028, 3.66329, 824.574, 112.54, 446.946)
+
+[node name="Rock B2" parent="Cave/East Entrance" unique_id=1294797419 instance=ExtResource("4_rockb")]
+transform = Transform3D(4.29222, 4.57142, 1.24961, -2.49948, 3.61605, -4.6432, -4.02641, 2.62846, 4.21447, 773.937, 140.911, 469.972)
+
+[node name="Rock C1" parent="Cave/East Entrance" unique_id=458990982 instance=ExtResource("5_rockc")]
+transform = Transform3D(-1.86839, -3.85072, -1.99813, -0.0474326, -2.1573, 4.20181, -4.33801, 1.6821, 0.814656, 786.081, 135.376, 453.531)
+
+[node name="Rock C2" parent="Cave/East Entrance" unique_id=903230815 instance=ExtResource("5_rockc")]
+transform = Transform3D(-3.90856, -4.56077, 3.35866, 3.81036, 0.902037, 5.65911, -4.19074, 5.07383, 2.01294, 791.859, 164.408, 508.107)
+
+[node name="West Entrance" type="Node3D" parent="Cave" unique_id=108659880]
+
+[node name="Rock A1" parent="Cave/West Entrance" unique_id=56944070 instance=ExtResource("3_rocka")]
+transform = Transform3D(-0.271255, 1.28607, -2.97471, -1.25761, 2.70942, 1.28605, 2.98685, 1.25759, 0.271335, 299.644, 127.203, 424.309)
+
+[node name="Rock A2" parent="Cave/West Entrance" unique_id=1015124359 instance=ExtResource("3_rocka")]
+transform = Transform3D(2.29164, -2.44454, 3.0731, 3.84134, 0.657286, -2.34167, 0.814771, 3.77671, 2.39666, 318.179, 95.8599, 421.731)
+
+[node name="Rock A3" parent="Cave/West Entrance" unique_id=1416148199 instance=ExtResource("3_rocka")]
+transform = Transform3D(1.09929, -4.37397, 0.575562, 3.84134, 0.657286, -2.34167, 2.16957, 1.05247, 3.85443, 321.814, 95.8599, 436.931)
+
+[node name="Rock A4" parent="Cave/West Entrance" unique_id=554196982 instance=ExtResource("3_rocka")]
+transform = Transform3D(3.70822, 1.86229, 1.85804, 2.19079, -0.408409, -3.96295, -1.45634, 4.12752, -1.23046, 338.177, 116.66, 430.367)
+
+[node name="Rock A5" parent="Cave/West Entrance" unique_id=581398676 instance=ExtResource("3_rocka")]
+transform = Transform3D(1.9779, 0.270409, 4.08487, -4.00125, 1.0869, 1.86547, -0.865577, -4.40646, 0.710812, 320.977, 134.583, 441.012)
+
+[node name="Rock B1" parent="Cave/West Entrance" unique_id=970891589 instance=ExtResource("4_rockb")]
+transform = Transform3D(-1.64956, -1.63286, 1.75857, 0.196316, 2.03499, 2.07367, -2.39171, 1.29322, -1.04267, 295.848, 109.828, 419.45)
+
+[node name="Rock B2" parent="Cave/West Entrance" unique_id=505125893 instance=ExtResource("4_rockb")]
+transform = Transform3D(-2.03718, 1.29729, 2.88404, -2.82928, 0.784888, -2.35156, -1.41272, -3.44263, 0.550663, 306.288, 128.712, 434.042)
+
+[node name="Rock B3" parent="Cave/West Entrance" unique_id=637715008 instance=ExtResource("4_rockb")]
+transform = Transform3D(1.97436, 2.87133, -1.41708, -2.82928, 0.784888, -2.35156, -1.49926, 2.30004, 2.57153, 328.686, 129.709, 427.63)
+
+[node name="Rock B4" parent="Cave/West Entrance" unique_id=807117445 instance=ExtResource("4_rockb")]
+transform = Transform3D(-2.17746, 0.476253, -1.87396, -1.61495, 1.104, 2.15708, 1.06324, 2.65221, -0.561397, 303.461, 107.797, 428.826)
+
+[node name="Rock C1" parent="Cave/West Entrance" unique_id=1422789271 instance=ExtResource("5_rockc")]
+transform = Transform3D(1.74949, 1.15588, 0.576742, -1.01213, 1.82987, -0.597152, -0.802676, 0.21197, 2.01002, 335.27, 110.419, 418.362)
+
+[node name="Rock C2" parent="Cave/West Entrance" unique_id=2102122926 instance=ExtResource("5_rockc")]
+transform = Transform3D(4.31956, 5.88829, -1.29353, -3.67086, 1.30662, -6.31041, -4.78226, 4.31561, 3.67549, 345.465, 146.581, 480.747)
+
+[node name="Tunnel" parent="Cave" unique_id=2069504838 instance=ExtResource("6_tunnel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 546.733, 112.043, 468.686)
+
+[node name="Crystals 1" type="Node3D" parent="Cave" unique_id=1754896001]
+transform = Transform3D(0.567756, 0.0788585, -0.00345403, 0.0729824, -0.514888, 0.241124, 0.0300693, -0.239266, -0.520024, 415.722, 122.719, 611.385)
+
+[node name="Crystal 1" parent="Cave/Crystals 1" unique_id=794559615 instance=ExtResource("7_crystal")]
+transform = Transform3D(0.990472, -0.134216, 0.0307963, 0.132893, 0.873058, -0.469155, 0.0360812, 0.468779, 0.882577, 0.050354, 1.72128, 4.54956)
+
+[node name="Crystal 2" parent="Cave/Crystals 1" unique_id=334910946 instance=ExtResource("7_crystal")]
+transform = Transform3D(0.999999, 2.98023e-08, 0, 1.40402e-08, 0.999999, 1.19209e-07, 6.89635e-09, -1.49012e-07, 0.999999, 4.00897, 3.69431, -0.617554)
+
+[node name="Crystal 3" parent="Cave/Crystals 1" unique_id=367589669 instance=ExtResource("7_crystal")]
+transform = Transform3D(-0.513116, -0.374576, 0.95887, -0.130632, 1.08641, 0.354495, -1.02111, 0.0492404, -0.527189, -1.70374, 4.03528, -0.568237)
+
+[node name="Light" type="OmniLight3D" parent="Cave/Crystals 1" unique_id=1646039187]
+transform = Transform3D(1, 3.21278e-08, -1.96807e-08, -3.21278e-08, 1, 1.02499e-07, 1.96807e-08, -1.02499e-07, 1, 1.11737, 4.79865, 1.8949)
+light_color = Color(0.4, 0.760784, 1, 1)
+light_energy = 16.0
+shadow_enabled = true
+distance_fade_enabled = true
+distance_fade_begin = 120.0
+distance_fade_shadow = 60.0
+distance_fade_length = 40.0
+omni_range = 83.054
+
+[node name="Crystals 2" type="Node3D" parent="Cave" unique_id=1487694880]
+transform = Transform3D(-0.536793, -0.0213862, -0.199931, -0.116106, 0.498308, 0.25843, 0.164163, 0.282504, -0.470976, 553.318, 103.571, 647.425)
+
+[node name="Crystal 1" parent="Cave/Crystals 2" unique_id=631961765 instance=ExtResource("7_crystal")]
+transform = Transform3D(0.704558, -0.579782, 0.130258, 0.554941, 0.56972, -0.465804, 0.212495, 0.434496, 0.784585, 0.815979, 1.24854, 2.5437)
+
+[node name="Rock3" parent="Cave/Crystals 2/Crystal 1" index="0" unique_id=88054796]
+surface_material_override/0 = ExtResource("8_purple")
+
+[node name="Crystal 2" parent="Cave/Crystals 2" unique_id=1650014142 instance=ExtResource("7_crystal")]
+transform = Transform3D(0.127208, -0.0568556, -1.06836, -0.317718, 1.02534, -0.0923969, 1.02161, 0.32596, 0.104294, 4.00861, 3.69458, -0.617188)
+
+[node name="Rock3" parent="Cave/Crystals 2/Crystal 2" index="0" unique_id=88054796]
+surface_material_override/0 = ExtResource("8_purple")
+
+[node name="Crystal 3" parent="Cave/Crystals 2" unique_id=380220058 instance=ExtResource("7_crystal")]
+transform = Transform3D(-0.642172, -0.213226, 0.774009, 0.484154, 0.687794, 0.591163, -0.640428, 0.733767, -0.329203, 7.28876, 1.71277, 4.52783)
+
+[node name="Rock3" parent="Cave/Crystals 2/Crystal 3" index="0" unique_id=88054796]
+surface_material_override/0 = ExtResource("8_purple")
+
+[node name="Light" type="OmniLight3D" parent="Cave/Crystals 2" unique_id=438303560]
+transform = Transform3D(1.74454, 2.98023e-08, -2.98023e-08, -5.60482e-08, 1.74454, 1.49012e-07, 3.43338e-08, -1.78814e-07, 1.74454, 1.11737, 4.79865, 1.8949)
+light_color = Color(0.396078, 0.333333, 0.878431, 1)
+light_energy = 16.0
+shadow_enabled = true
+distance_fade_enabled = true
+distance_fade_begin = 120.0
+distance_fade_shadow = 60.0
+distance_fade_length = 40.0
+omni_range = 83.054
+
+[node name="Crystals 3" type="Node3D" parent="Cave" unique_id=1183268382]
+transform = Transform3D(-0.536793, -0.0213862, -0.199931, 0.0789312, -0.546626, -0.153451, -0.184932, -0.17123, 0.514837, 711.291, 124.136, 579.252)
+
+[node name="Crystal 1" parent="Cave/Crystals 3" unique_id=589530733 instance=ExtResource("7_crystal")]
+transform = Transform3D(0.898105, -0.188271, 0.0864646, 0.196692, 0.654036, -0.618921, 0.0650697, 0.621535, 0.677476, 0.589844, 2.22089, 3.04785)
+
+[node name="Rock3" parent="Cave/Crystals 3/Crystal 1" index="0" unique_id=88054796]
+surface_material_override/0 = ExtResource("9_red")
+
+[node name="Crystal 2" parent="Cave/Crystals 3" unique_id=396357464 instance=ExtResource("7_crystal")]
+transform = Transform3D(0.15544, 0.0752453, -1.06348, -0.370935, 1.01139, 0.0173435, 0.999527, 0.363637, 0.171821, 4.00867, 3.69458, -0.617432)
+
+[node name="Rock3" parent="Cave/Crystals 3/Crystal 2" index="0" unique_id=88054796]
+surface_material_override/0 = ExtResource("9_red")
+
+[node name="Crystal 3" parent="Cave/Crystals 3" unique_id=1921211486 instance=ExtResource("7_crystal")]
+transform = Transform3D(-0.573134, -0.100696, 0.847536, 0.285048, 0.939695, 0.304405, -0.804489, 0.404691, -0.495942, 7.2887, 1.71283, 4.52771)
+
+[node name="Rock3" parent="Cave/Crystals 3/Crystal 3" index="0" unique_id=88054796]
+surface_material_override/0 = ExtResource("9_red")
+
+[node name="Light" type="OmniLight3D" parent="Cave/Crystals 3" unique_id=44945220]
+transform = Transform3D(1.74454, 2.98023e-08, -2.98023e-08, -5.60482e-08, 1.74454, 1.49012e-07, 3.43338e-08, -1.78814e-07, 1.74454, 1.11737, 4.79865, 1.8949)
+light_color = Color(0.388235, 0.101961, 0.2, 1)
+light_energy = 16.0
+shadow_enabled = true
+distance_fade_enabled = true
+distance_fade_begin = 120.0
+distance_fade_shadow = 60.0
+distance_fade_length = 40.0
+omni_range = 83.054
+
+[editable path="Cave/Crystals 2/Crystal 1"]
+[editable path="Cave/Crystals 2/Crystal 2"]
+[editable path="Cave/Crystals 2/Crystal 3"]
+[editable path="Cave/Crystals 3/Crystal 1"]
+[editable path="Cave/Crystals 3/Crystal 2"]
+[editable path="Cave/Crystals 3/Crystal 3"]

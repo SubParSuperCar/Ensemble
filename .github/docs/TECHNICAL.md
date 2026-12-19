@@ -231,9 +231,9 @@ Main                                main.tscn, Main.cs
          |     |- Instances/Static  build mode: one AssetHandle per instance
          |     |- Instances/Dynamic live mode: the LiveCreation while spawned
          |     '- Floor             the plot's grid floor, whose surface is its origin
+         |- Plots Base              the platform beneath the plots
          |- Sky                     Sky3D: sun, moon, and the day-night cycle
-         |- Terrain                 Terrain3D
-         '- Map                     the base beneath the plots
+         '- Map                     map.tscn: the terrain (Terrain3D, with the ocean), grass, and scenery
 ```
 
 ---
@@ -730,8 +730,8 @@ content versions leave room to migrate old saves.
   environment and a `Server` preset defines `DEDICATED_SERVER`, which leaves out the UI, tools, Lua console, and the
   packages only they use, as well as the native dialog library (a headless process never opens a dialog), and Godot's
   dedicated-server mode strips textures and meshes and starts headless. `Ui.cs` and `AvaloniaLoader.cs` stay as empty
-  stand-ins, since Godot resources name them. `resources/` and `world.tscn` aren't stripped: a placeholder can't stand
-  in for a material a C# property or Terrain3D types exactly.
+  stand-ins, since Godot resources name them. `resources/`, `world.tscn`, and the map's textures aren't stripped: a
+  placeholder can't stand in for a material a C# property types exactly, nor for a texture Terrain3D validates.
 - **Every export** leaves out what only development uses: each preset's exclude filter drops the Rider addon and
   Terrain3D's editor UI, and publishing skips the documentation beside referenced assemblies.
 - **CI** (GitHub Actions): `test.yml` runs the tests, builds the server, and hosts and joins a session from source on
@@ -766,9 +766,9 @@ content versions leave room to migrate old saves.
 | `AutoloadGenerator/`    | The source generator behind `AutoloadRegistry`                                           |
 | `Estragonia/`           | The Avalonia-in-Godot bridge (forked and maintained here)                                |
 | `Tests/`                | Unit tests for Core, saving, geometry, welds, placement, chat text, and more             |
-| `scenes/`               | The main, world, plot, player, and camera scenes                                         |
+| `scenes/`               | The main, world, map, plot, player, and camera scenes                                    |
 | `shaders/`              | Highlight, plot grid, forward-indicator, helix, and static-effect shaders                |
-| `assets/`, `resources/` | Meshes, images, audio, materials, and terrain data                                       |
+| `assets/`, `resources/` | Meshes, images, audio, materials, and the map's terrain, models, and textures            |
 | `addons/`               | Third-party Godot addons: Terrain3D, Sky3D, Resonate, and the Rider plugin               |
 | `GdIgnore/`             | Build-only code kept from Godot (`PatchExport`)                                          |
 | `Properties/`           | Launch settings and the launch / side-by-side scripts                                    |

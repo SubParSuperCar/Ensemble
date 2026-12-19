@@ -267,6 +267,8 @@ Known hard parts:
   and grid come from its node, and placement checks a box. Rectangles of any size fit as they are (a `Size` per plot
   node, used by the grid shader, the outlines, and `PlotPlacement`); irregular shapes would need the boundary as a
   set of boxes and the same SAT checks the instances use
+- [x] (M) A holdover map - Terrain3D's demo, ported as `map.tscn` (its terrain, grass, rocks, and a crystal-lit tunnel,
+  under Sky3D and the ocean) in place of the flat test terrain; the plots sit on its central meadow
 - [ ] (L) A real map, built with Unibuilder
 - [ ] (L) Speaker asset (and/or a music player widget) - plays audio to nearby players. Open problems: moderating
   inappropriate audio, replicating playback, and storing / fetching the audio in the first place

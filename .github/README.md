@@ -289,13 +289,15 @@ play-tests every release. The models, icons, sounds, and map are made by people,
 All `OBJ` files under `/assets/meshes/`, except for `plots_base.obj`, were created by **"Shrimp Fried Koishi."** Other
 third-party resources, including NuGet packages and files under `/addons/` (Terrain3D, Sky3D, Resonate, and the Rider
 plugin) and `/Estragonia/`, are distributed under their respective licenses and are subject to their respective authors'
-or copyright holders' terms. The chat's profanity filter uses David Sojevic's
-[profanity-list](https://github.com/dsojevic/profanity-list) (MIT; see `/Common/Text/ProfanityList.LICENSE.txt`), with
-`allow_partial` set on entries that misfire inside ordinary words. It's stored compressed, so its terms aren't readable
-in the source; see `/.github/scripts/profanity-list.sh`. UI icons are from Microsoft's [Fluent UI System
-Icons](https://github.com/microsoft/fluentui-system-icons) (MIT; see `/Ui/Impl/Icons.LICENSE.txt`), and the GitHub and
-itch.io logos from [Simple Icons](https://simpleicons.org/) (CC0); the logos are their owners' trademarks. Chat nametag
-colors use the algorithm from Baja Builders, Ensemble's Roblox predecessor.
+or copyright holders' terms. The map is ported from [Terrain3D](https://github.com/TokisanGames/Terrain3D)'s demo (MIT;
+see `/assets/map/LICENSE.txt`), with textures from [ambientCG](https://ambientcg.com/) (CC0). The chat's profanity
+filter uses David Sojevic's [profanity-list](https://github.com/dsojevic/profanity-list) (MIT; see
+`/Common/Text/ProfanityList.LICENSE.txt`), with `allow_partial` set on entries that misfire inside ordinary words. It's
+stored compressed, so its terms aren't readable in the source; see `/.github/scripts/profanity-list.sh`. UI icons are
+from Microsoft's [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (MIT; see
+`/Ui/Impl/Icons.LICENSE.txt`), and the GitHub and itch.io logos from [Simple Icons](https://simpleicons.org/) (CC0); the
+logos are their owners' trademarks. Chat nametag colors use the algorithm from Baja Builders, Ensemble's Roblox
+predecessor.
 
 ---
 

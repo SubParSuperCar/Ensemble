@@ -15,7 +15,7 @@ namespace EnsembleRoot.Execution;
 public static partial class LuaExecutor
 {
 	private const string SkyPath = "Sky";
-	private const string TerrainPath = "Terrain";
+	private const string TerrainPath = "Map/Terrain";
 	private const string TimeOfDayPath = "Sky/TimeOfDay";
 	private const string TemporalStaticPath = "Temporal Static";
 

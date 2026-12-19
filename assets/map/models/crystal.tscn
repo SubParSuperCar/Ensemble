@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cribhhvg03u8g"]
+
+[ext_resource type="PackedScene" uid="uid://lsvs8a7urkca" path="res://assets/map/models/rock_c.tscn" id="1_1vww1"]
+[ext_resource type="Material" uid="uid://fkhkir6t1hml" path="res://assets/map/materials/crystal_blue.tres" id="2_fclne"]
+
+[node name="Crystal" unique_id=918994441 instance=ExtResource("1_1vww1")]
+
+[node name="Rock3" parent="." index="0" unique_id=88054796]
+surface_material_override/0 = ExtResource("2_fclne")

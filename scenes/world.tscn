@@ -11,14 +11,13 @@
 [ext_resource type="Script" uid="uid://deo0gxkmk2ahd" path="res://addons/sky_3d/src/Sky3D.gd" id="9_oo54l"]
 [ext_resource type="Script" uid="uid://b4tkplvh7fq40" path="res://addons/sky_3d/src/SkyDome.gd" id="10_kpybi"]
 [ext_resource type="Script" uid="uid://cjmkcj8hwm7ts" path="res://addons/sky_3d/src/TimeOfDay.gd" id="11_ctatt"]
-[ext_resource type="Terrain3DAssets" uid="uid://b2238ug3evnm2" path="res://resources/terrain_assets.tres" id="12_xgqkh"]
 [ext_resource type="PackedScene" uid="uid://bctdhk6awxx0r" path="res://scenes/plot.tscn" id="13_munwf"]
 [ext_resource type="Script" uid="uid://blhq1e3hqp2sl" path="res://Scripts/Players/PlayerManager.cs" id="13_xo05s"]
 [ext_resource type="Script" uid="uid://biyfk56yseq2l" path="res://Scripts/Assets/AssetManager.cs" id="14_dss4m"]
 [ext_resource type="PackedScene" uid="uid://boypbgb8eumkh" path="res://scenes/player.tscn" id="14_lakw3"]
 [ext_resource type="Script" uid="uid://deifgknfa4son" path="res://Scripts/Plots/PlotManager.cs" id="15_7t5mc"]
 [ext_resource type="ArrayMesh" uid="uid://brgrd3hjktrcx" path="res://assets/meshes/plots_base.obj" id="18_lakw3"]
-[ext_resource type="Material" uid="uid://cgk4glwmc4vk2" path="res://addons/terrain_3d/extras/shaders/M_ocean.tres" id="18_pm21f"]
+[ext_resource type="PackedScene" uid="uid://cpjdka33c6ypj" path="res://scenes/map.tscn" id="19_map"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rysoc"]
 shader = ExtResource("2_xo05s")
@@ -111,23 +110,6 @@ glow_strength = 1.2
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_1kice"]
 
-[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_vtaks"]
-_shader_parameters = {
-&"bias_distance": null,
-&"blend_sharpness": 0.5,
-&"depth_blur": null,
-&"distant_normal_scale": 2.0,
-&"flat_terrain_normals": false,
-&"general_uniforms": null,
-&"mipmap_bias": 1.0,
-&"mipmaps": null,
-&"private": null
-}
-world_background = 0
-show_region_grid = true
-displacement_sharpness = 0.25
-show_checkered = true
-
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_i6g32"]
 points = PackedVector3Array(-80, -1, -20, -80, -1, 20, -76, 0, -16, 80, -1, -20, -76, 0, 16, 80, -1, 20, 76, 0, -16, 76, 0, 16)
 
@@ -135,24 +117,13 @@ points = PackedVector3Array(-80, -1, -20, -80, -1, 20, -76, 0, -16, 80, -1, -20,
 shading_mode = 2
 albedo_color = Color(0.5, 0.5, 0.5, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_lakw3"]
-size = Vector3(30, 0.001, 40)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pm21f"]
-shading_mode = 2
-albedo_color = Color(0.25, 0.25, 0.25, 1)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_lakw3"]
-material = SubResource("StandardMaterial3D_pm21f")
-size = Vector2(30, 40)
-
 [node name="World" type="Node3D" unique_id=1840370715]
 script = ExtResource("1_o8fc1")
 
 [node name="Players" type="Node" parent="." unique_id=677572147 node_paths=PackedStringArray("TerrainNode")]
 script = ExtResource("13_xo05s")
 PlayerScene = ExtResource("14_lakw3")
-TerrainNode = NodePath("../Terrain")
+TerrainNode = NodePath("../Map/Terrain")
 
 [node name="Asset Registrar" type="Node" parent="." unique_id=633918342]
 script = ExtResource("14_dss4m")
@@ -161,35 +132,48 @@ script = ExtResource("14_dss4m")
 script = ExtResource("15_7t5mc")
 
 [node name="Plot 1" parent="Plots" unique_id=1176841675 instance=ExtResource("13_munwf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 400, 80.5, -736)
 Id = 0
 MaxOccupantCount = 4
 MaxTotalInstanceCount = 1000
 metadata/_edit_lock_ = true
 
 [node name="Plot 2" parent="Plots" unique_id=1688772583 instance=ExtResource("13_munwf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 440, 80.5, -736)
 Id = 1
 MaxOccupantCount = 8
 MaxTotalInstanceCount = 2000
 metadata/_edit_lock_ = true
 
 [node name="Plot 3" parent="Plots" unique_id=819557585 instance=ExtResource("13_munwf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 480, 80.5, -736)
 Id = 2
 MaxOccupantCount = -1
 metadata/_edit_lock_ = true
 
 [node name="Plot 4" parent="Plots" unique_id=18388373 instance=ExtResource("13_munwf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 520, 80.5, -736)
 Id = 3
 MaxTotalInstanceCount = 100
 metadata/_edit_lock_ = true
 
 [node name="Test Plot" parent="Plots" unique_id=539683936 instance=ExtResource("13_munwf")]
-transform = Transform3D(-0.6990447, 0.12302231, 0.704416, 0.086824074, 0.9924039, -0.08715573, -0.70978725, 0.00023451447, -0.704416, -125, 25.5, 110)
+transform = Transform3D(-0.702705, -0.061782, 0.708794, -0.141675, 0.988423, -0.054302, -0.697233, -0.138577, -0.703322, 652, 41.25, -932)
 Id = 4
 MaxOccupantCount = 10
+metadata/_edit_lock_ = true
+
+[node name="Plots Base" type="StaticBody3D" parent="." unique_id=523232624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 460, 80.5, -736)
+
+[node name="Collider" type="CollisionShape3D" parent="Plots Base" unique_id=1339389220]
+shape = SubResource("ConvexPolygonShape3D_i6g32")
+metadata/_edit_lock_ = true
+
+[node name="Mesh" type="MeshInstance3D" parent="Plots Base" unique_id=1689705007]
+cast_shadow = 0
+mesh = ExtResource("18_lakw3")
+surface_material_override/0 = SubResource("StandardMaterial3D_7t5mc")
 metadata/_edit_lock_ = true
 
 [node name="Sky" type="WorldEnvironment" parent="." unique_id=1085309007]
@@ -235,50 +219,9 @@ dome_path = NodePath("../SkyDome")
 system_sync = true
 current_time = 15.0
 
-[node name="Terrain" type="Terrain3D" parent="." unique_id=1739292469 node_paths=PackedStringArray("light_target")]
-data_directory = "res://resources/terrain_regions"
-material = SubResource("Terrain3DMaterial_vtaks")
-assets = ExtResource("12_xgqkh")
-light_target = NodePath("../Sky/SunLight")
-label_distance = 512.0
-label_size = 24
-show_grid = true
-save_16_bit = true
-collision_mode = 3
-mesh_lods = 4
-cast_shadows = 0
-ocean_enabled = true
-ocean_mesh_lods = 4
-ocean_vertex_spacing = 10.0
-ocean_material = ExtResource("18_pm21f")
-show_region_grid = true
-show_checkered = true
-top_level = true
-metadata/_edit_lock_ = true
+[node name="Map" parent="." unique_id=125306369 instance=ExtResource("19_map")]
 
-[node name="Map" type="Node3D" parent="." unique_id=125306369]
+[node name="Terrain" parent="Map" index="0" unique_id=1117092641 node_paths=PackedStringArray("light_target")]
+light_target = NodePath("../../Sky/SunLight")
 
-[node name="Plots Base" type="StaticBody3D" parent="Map" unique_id=523232624]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-
-[node name="Collider" type="CollisionShape3D" parent="Map/Plots Base" unique_id=1339389220]
-shape = SubResource("ConvexPolygonShape3D_i6g32")
-metadata/_edit_lock_ = true
-
-[node name="Mesh" type="MeshInstance3D" parent="Map/Plots Base" unique_id=1689705007]
-cast_shadow = 0
-mesh = ExtResource("18_lakw3")
-surface_material_override/0 = SubResource("StandardMaterial3D_7t5mc")
-metadata/_edit_lock_ = true
-
-[node name="Tunnel Bridge" type="StaticBody3D" parent="Map" unique_id=1376357948]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132, 0, -171.5)
-
-[node name="Collider" type="CollisionShape3D" parent="Map/Tunnel Bridge" unique_id=1418037035]
-shape = SubResource("BoxShape3D_lakw3")
-metadata/_edit_lock_ = true
-
-[node name="Mesh" type="MeshInstance3D" parent="Map/Tunnel Bridge" unique_id=35618328]
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_lakw3")
-metadata/_edit_lock_ = true
+[editable path="Map"]

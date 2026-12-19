@@ -10,7 +10,7 @@ namespace EnsembleRoot.Scripts.World;
 [GlobalClass]
 public partial class WorldHandle : Node3D
 {
-	private const string TerrainMouseViewportPath = "Terrain/MouseViewport";
+	private const string TerrainMouseViewportPath = "Map/Terrain/MouseViewport";
 
 	public static readonly float DefaultGravity = ProjectSettings.GetSetting("physics/3d/default_gravity").AsSingle();
 

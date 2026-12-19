@@ -19,6 +19,13 @@
 [ext_resource type="ArrayMesh" uid="uid://brgrd3hjktrcx" path="res://assets/meshes/plots_base.obj" id="18_lakw3"]
 [ext_resource type="PackedScene" uid="uid://cpjdka33c6ypj" path="res://scenes/map.tscn" id="19_map"]
 
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_i6g32"]
+points = PackedVector3Array(-80, -1, -20, -80, -1, 20, -76, 0, -16, 80, -1, -20, -76, 0, 16, 80, -1, 20, 76, 0, -16, 76, 0, 16)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7t5mc"]
+shading_mode = 2
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rysoc"]
 shader = ExtResource("2_xo05s")
 shader_parameter/sky_visible = true
@@ -109,13 +116,6 @@ glow_enabled = true
 glow_strength = 1.2
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_1kice"]
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_i6g32"]
-points = PackedVector3Array(-80, -1, -20, -80, -1, 20, -76, 0, -16, 80, -1, -20, -76, 0, 16, 80, -1, 20, 76, 0, -16, 76, 0, 16)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7t5mc"]
-shading_mode = 2
-albedo_color = Color(0.5, 0.5, 0.5, 1)
 
 [node name="World" type="Node3D" unique_id=1840370715]
 script = ExtResource("1_o8fc1")
@@ -225,3 +225,9 @@ current_time = 15.0
 light_target = NodePath("../../Sky/SunLight")
 
 [editable path="Map"]
+[editable path="Map/Cave/Crystals 2/Crystal 1"]
+[editable path="Map/Cave/Crystals 2/Crystal 2"]
+[editable path="Map/Cave/Crystals 2/Crystal 3"]
+[editable path="Map/Cave/Crystals 3/Crystal 1"]
+[editable path="Map/Cave/Crystals 3/Crystal 2"]
+[editable path="Map/Cave/Crystals 3/Crystal 3"]

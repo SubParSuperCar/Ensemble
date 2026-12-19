@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://bjcfovp4shjc4"]
 
-[ext_resource type="Shader" path="res://assets/map/ocean.gdshader" id="1_t7ju5"]
+[ext_resource type="Shader" uid="uid://cc57pj3rl84mg" path="res://assets/map/ocean.gdshader" id="1_t7ju5"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_m6kh4"]
 noise_type = 2

@@ -8,7 +8,7 @@ data = PackedVector3Array(266.67, 5.3424, -18.2649, 266.427, 5.495, -16.0799, 26
 
 [node name="Tunnel" unique_id=675127453 instance=ExtResource("1_1sr0i")]
 
-[node name="Tunnel" parent="." index="0" unique_id=1426029434]
+[node name="Tunnel" parent="." index="0" unique_id=203675815]
 surface_material_override/0 = ExtResource("2_lkb1r")
 
 [node name="Collider" type="CollisionShape3D" parent="." index="1" unique_id=1736676367]

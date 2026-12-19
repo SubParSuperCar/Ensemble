@@ -71,7 +71,7 @@ public static partial class LuaExecutor
 		(new LuaFunction(nameof(paint_all), paint_all), "",
 			"Paints all paintable instances on your plot with paint tool's brush"),
 		(new LuaFunction(nameof(perf_mod), perf_mod), "render_scale?",
-			"Turns off costly effects (antialiasing, sky, ocean, lights, shading); can render 3D smaller"),
+			"Turns off costly effects (antialiasing, sky, ocean, grass, lights, shading); can render 3D smaller"),
 		(new LuaFunction(nameof(print), print), "...", "Logs arguments, showing table contents"),
 		(new LuaFunction(nameof(quit), quit), "force?", "Quits game (force skips shutdown sequence)"),
 		(new LuaFunction(nameof(redo), redo), "", "Redoes last undone tool edit"),

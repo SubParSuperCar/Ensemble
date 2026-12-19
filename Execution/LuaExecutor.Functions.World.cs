@@ -16,17 +16,22 @@ public static partial class LuaExecutor
 {
 	private const string SkyPath = "Sky";
 	private const string TerrainPath = "Map/Terrain";
+	private const string GrassPath = "Map/Grass";
 	private const string TimeOfDayPath = "Sky/TimeOfDay";
 	private const string TemporalStaticPath = "Temporal Static";
 
 	// Slower, and a physics tick would come too seldom to show motion
 	private const double MinTimeScale = 1 / 64d;
 
+	private const int WorldBackgroundNone = 0;
+
 	private const int DefaultStressTestCount = 1000;
 	private const double DefaultStressTestSeconds = 5d;
 
 	private static readonly StringName Sky3DEnabledProperty = "sky3d_enabled";
 	private static readonly StringName OceanEnabledProperty = "ocean_enabled";
+	private static readonly StringName MaterialProperty = "material";
+	private static readonly StringName WorldBackgroundProperty = "world_background";
 	private static readonly StringName GameTimeEnabledProperty = "game_time_enabled";
 	private static readonly StringName SystemSyncProperty = "system_sync";
 	private static readonly StringName CurrentTimeProperty = "current_time";
@@ -162,7 +167,13 @@ public static partial class LuaExecutor
 			}
 
 			if (world.GetNodeOrNull<Node3D>(TerrainPath) is { } terrain)
+			{
 				terrain.Set(OceanEnabledProperty, false);
+				terrain.Get(MaterialProperty).AsGodotObject().Set(WorldBackgroundProperty, WorldBackgroundNone);
+			}
+
+			if (world.GetNodeOrNull<Node3D>(GrassPath) is { } grass)
+				grass.Visible = false;
 		}
 
 		Log.Information(

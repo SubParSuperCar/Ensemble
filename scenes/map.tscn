@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cpjdka33c6ypj"]
 
 [ext_resource type="Terrain3DAssets" uid="uid://dal3jhw6241qg" path="res://assets/map/terrain_assets.tres" id="1_assets"]
-[ext_resource type="Material" uid="uid://cgk4glwmc4vk2" path="res://addons/terrain_3d/extras/shaders/M_ocean.tres" id="2_ocean"]
+[ext_resource type="Material" uid="uid://bjcfovp4shjc4" path="res://assets/map/ocean.tres" id="2_ocean"]
 [ext_resource type="PackedScene" uid="uid://be6nrf0b8j4l0" path="res://assets/map/models/rock_a.tscn" id="3_rocka"]
 [ext_resource type="PackedScene" uid="uid://bwvtgwartxt0g" path="res://assets/map/models/rock_b.tscn" id="4_rockb"]
 [ext_resource type="PackedScene" uid="uid://lsvs8a7urkca" path="res://assets/map/models/rock_c.tscn" id="5_rockc"]

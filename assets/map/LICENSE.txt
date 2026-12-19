@@ -1,6 +1,7 @@
 This map is ported from Terrain3D's demo (https://github.com/TokisanGames/Terrain3D, v1.1.0-stable, project/demo):
 its terrain regions, terrain material and texture setup, rock and tunnel models, their materials, and the tunnel's
-scenery (scenes/map.tscn). Ensemble renamed, trimmed, and re-saved them for Godot 4.8.
+scenery (scenes/map.tscn), with the addon's ocean shader and grass material. Ensemble renamed, trimmed, re-saved, and
+tuned them for Godot 4.8.
 
 The textures (textures/) are from ambientCG (https://ambientcg.com): Ground037 and Rock023, under the Creative Commons
 CC0 1.0 Universal license (https://docs.ambientcg.com/license/).

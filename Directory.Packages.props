@@ -49,7 +49,7 @@
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0"/>
     <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="$(MicrosoftExtensionsVersion)"/>
     <PackageVersion Include="Microsoft.Extensions.Logging" Version="$(MicrosoftExtensionsVersion)"/>
-    <PackageVersion Include="NsDepCop" Version="3.3.0"/>
+    <PackageVersion Include="NsDepCop" Version="3.4.0"/>
     <PackageVersion Include="Optris.LoadingIndicators.Avalonia" Version="12.2.0"/>
     <PackageVersion Include="Serilog" Version="4.4.2"/>
     <PackageVersion Include="Serilog.Expressions" Version="5.1.1"/>

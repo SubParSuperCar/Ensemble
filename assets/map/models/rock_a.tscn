@@ -8,7 +8,7 @@ data = PackedVector3Array(0.8507, -2.8222, -2.0706, 0.5747, -2.1329, -3.01, 0.00
 
 [node name="Rock A" unique_id=2089001789 instance=ExtResource("1_nu743")]
 
-[node name="Rock1" parent="." index="0" unique_id=2141687352]
+[node name="Rock1" parent="." index="0" unique_id=789912356]
 surface_material_override/0 = ExtResource("2_pmd5x")
 
 [node name="Collider" type="CollisionShape3D" parent="." index="1" unique_id=71905097]

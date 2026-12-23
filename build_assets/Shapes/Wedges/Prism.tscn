@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cx2ino1gx8koo"]
 
-[ext_resource type="Script" uid="uid://chfhof1o4nmth" path="res://Scripts/Assets/AssetHandle.cs" id="1_s1ixw"]
-[ext_resource type="Script" uid="uid://ceyc15wgcmlmc" path="res://Scripts/Assets/Components/Paintable.cs" id="2_qcqr4"]
+[ext_resource type="Script" uid="uid://chfhof1o4nmth" path="res://Scripts/Assets/AssetHandle.cs" id="1_pstpj"]
+[ext_resource type="Script" uid="uid://ceyc15wgcmlmc" path="res://Scripts/Assets/Components/Paintable.cs" id="2_2yphg"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qcqr4"]
 points = PackedVector3Array(0.249, -0.249, 0.25, 0, 0.249, 0.25, -0.249, -0.249, 0.25, 0.249, -0.249, -0.25, 0, 0.249, -0.25, -0.249, -0.249, -0.25)
@@ -14,7 +14,7 @@ material = SubResource("StandardMaterial3D_qcqr4")
 size = Vector3(0.5, 0.5, 0.5)
 
 [node name="Prism" type="StaticBody3D" unique_id=726135581]
-script = ExtResource("1_s1ixw")
+script = ExtResource("1_pstpj")
 AssetId = 3
 AssetName = &"Prism"
 Description = &"A triangular prism, for roofs and points."
@@ -32,5 +32,5 @@ shape = SubResource("ConvexPolygonShape3D_qcqr4")
 mesh = SubResource("PrismMesh_7fd65")
 
 [node name="Paintable" type="Node" parent="." unique_id=1623239927]
-script = ExtResource("2_qcqr4")
+script = ExtResource("2_2yphg")
 metadata/_custom_type_script = "uid://ceyc15wgcmlmc"

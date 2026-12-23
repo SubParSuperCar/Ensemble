@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dvplsppjl2g8p"]
 
-[ext_resource type="Script" uid="uid://chfhof1o4nmth" path="res://Scripts/Assets/AssetHandle.cs" id="1_3jc1b"]
-[ext_resource type="Script" uid="uid://ceyc15wgcmlmc" path="res://Scripts/Assets/Components/Paintable.cs" id="2_v2ser"]
+[ext_resource type="Script" uid="uid://chfhof1o4nmth" path="res://Scripts/Assets/AssetHandle.cs" id="1_pav22"]
+[ext_resource type="Script" uid="uid://ceyc15wgcmlmc" path="res://Scripts/Assets/Components/Paintable.cs" id="2_6fv1r"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_v2ser"]
 points = PackedVector3Array(0, 0.249, 0, 0.04855208, -0.249, -0.24422279, 0, -0.249, -0.249, -0.048600823, -0.249, -0.24422279, -0.09530051, -0.249, -0.23008613, -0.13834417, -0.249, -0.20707752, -0.17607439, -0.249, -0.17607439, -0.20707752, -0.249, -0.13834417, -0.23008613, -0.249, -0.09530051, -0.24422279, -0.249, -0.048600823, -0.249, -0.249, 0, -0.24422279, -0.249, 0.04855208, -0.23008613, -0.249, 0.095251784, -0.20707752, -0.249, 0.13829543, -0.17607439, -0.249, 0.17602564, -0.13834417, -0.249, 0.20702879, -0.09530051, -0.249, 0.2300374, -0.048600823, -0.249, 0.24417405, 0, -0.249, 0.249, 0.04855208, -0.249, 0.24417405, 0.095251784, -0.249, 0.2300374, 0.13829543, -0.249, 0.20702879, 0.17602564, -0.249, 0.17602564, 0.20702879, -0.249, 0.13829543, 0.2300374, -0.249, 0.095251784, 0.24417405, -0.249, 0.04855208, 0.249, -0.249, 0, 0.24417405, -0.249, -0.048600823, 0.2300374, -0.249, -0.09530051, 0.20702879, -0.249, -0.13834417, 0.17602564, -0.249, -0.17607439, 0.13829543, -0.249, -0.20707752, 0.095251784, -0.249, -0.23008613)
@@ -19,7 +19,7 @@ rings = 0
 cap_top = false
 
 [node name="Cone" type="StaticBody3D" unique_id=726135581]
-script = ExtResource("1_3jc1b")
+script = ExtResource("1_pav22")
 AssetId = 5
 AssetName = &"Cone"
 Description = &"A cone, one cube across and tall."
@@ -37,5 +37,5 @@ shape = SubResource("ConvexPolygonShape3D_v2ser")
 mesh = SubResource("CylinderMesh_dvw24")
 
 [node name="Paintable" type="Node" parent="." unique_id=708066906]
-script = ExtResource("2_v2ser")
+script = ExtResource("2_6fv1r")
 metadata/_custom_type_script = "uid://ceyc15wgcmlmc"

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://fd8y1hu0pera"]
 
-[ext_resource type="Script" uid="uid://chfhof1o4nmth" path="res://Scripts/Assets/AssetHandle.cs" id="1_pm7gq"]
-[ext_resource type="Script" uid="uid://ceyc15wgcmlmc" path="res://Scripts/Assets/Components/Paintable.cs" id="2_5siqm"]
+[ext_resource type="Script" uid="uid://chfhof1o4nmth" path="res://Scripts/Assets/AssetHandle.cs" id="1_vslyu"]
+[ext_resource type="Script" uid="uid://ceyc15wgcmlmc" path="res://Scripts/Assets/Components/Paintable.cs" id="2_1wv36"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_pm7gq"]
 points = PackedVector3Array(0.249, -0.249, 0.25, -0.249, 0.249, 0.25, -0.249, -0.249, 0.25, 0.249, -0.249, -0.25, -0.249, 0.249, -0.25, -0.249, -0.249, -0.25)
@@ -15,7 +15,7 @@ left_to_right = 0.0
 size = Vector3(0.5, 0.5, 0.5)
 
 [node name="Wedge" type="StaticBody3D" unique_id=726135581]
-script = ExtResource("1_pm7gq")
+script = ExtResource("1_vslyu")
 AssetId = 2
 AssetName = &"Wedge"
 Description = &"A right-angled ramp, for slopes."
@@ -33,5 +33,5 @@ shape = SubResource("ConvexPolygonShape3D_pm7gq")
 mesh = SubResource("PrismMesh_7fd65")
 
 [node name="Paintable" type="Node" parent="." unique_id=1788630954]
-script = ExtResource("2_5siqm")
+script = ExtResource("2_1wv36")
 metadata/_custom_type_script = "uid://ceyc15wgcmlmc"

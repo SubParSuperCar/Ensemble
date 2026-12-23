@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://5pob1tudm3yg"]
 
-[ext_resource type="Script" uid="uid://chfhof1o4nmth" path="res://Scripts/Assets/AssetHandle.cs" id="1_mrn5t"]
-[ext_resource type="Script" uid="uid://ceyc15wgcmlmc" path="res://Scripts/Assets/Components/Paintable.cs" id="2_b3l4w"]
+[ext_resource type="Script" uid="uid://chfhof1o4nmth" path="res://Scripts/Assets/AssetHandle.cs" id="1_b8ibe"]
+[ext_resource type="Script" uid="uid://ceyc15wgcmlmc" path="res://Scripts/Assets/Components/Paintable.cs" id="2_iwvrw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8kdi2"]
 size = Vector3(0.25, 0.5, 0.25)
@@ -14,7 +14,7 @@ material = SubResource("StandardMaterial3D_nieao")
 size = Vector3(0.25, 0.5, 0.25)
 
 [node name="Post" type="StaticBody3D" unique_id=726135581]
-script = ExtResource("1_mrn5t")
+script = ExtResource("1_b8ibe")
 AssetId = 18
 AssetName = &"Post"
 Description = &"A skinny post, one cube tall and half as thick,\nfor railings, frames, and supports.\nPlease don\'t build anything inappropriate with\nthis, or I will find you."
@@ -31,5 +31,5 @@ shape = SubResource("BoxShape3D_8kdi2")
 mesh = SubResource("BoxMesh_8kdi2")
 
 [node name="Paintable" type="Node" parent="." unique_id=107636412]
-script = ExtResource("2_b3l4w")
+script = ExtResource("2_iwvrw")
 metadata/_custom_type_script = "uid://ceyc15wgcmlmc"

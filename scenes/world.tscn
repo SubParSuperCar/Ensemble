@@ -104,6 +104,7 @@ shader_parameter/moon_matrix = Basis(0.90271664, 0.41356862, 0.1185889, -0.17749
 
 [sub_resource type="Sky" id="Sky_ssvqc"]
 sky_material = SubResource("ShaderMaterial_rysoc")
+process_mode = 2
 
 [sub_resource type="Environment" id="Environment_264po"]
 background_mode = 2

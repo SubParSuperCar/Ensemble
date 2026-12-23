@@ -28,6 +28,7 @@ group_uniforms waves;
 uniform float time_scale : hint_range(0.0, 64.0) = 8.0;
 uniform float height_scale : hint_range(0.0, 16.0) = 3.0;
 uniform float ocean_scale : hint_range(0.1, 16.0) = 2.0;
+uniform sampler2D wave_noise_texture : repeat_enable, filter_nearest;
 group_uniforms;
 
 group_uniforms reflections;
@@ -77,24 +78,14 @@ varying float v_vertex_distance;
 // Ocean Noise
 // ////////////////////////////
 
-float hash(vec2 p) {
-	uvec2 q = uvec2(ivec2(p)) * uvec2(1597334673u, 3812015801u);
-	uint n = (q.x ^ q.y) * 1597334673u;
-	return float(n) * (1.0 / float(0xffffffffu));
-}
-
+// Value noise. Its lattice comes from a texture, as hashing it took half of the waves' time.
 float noise(vec2 p) {
-	vec2 i = floor(p);
 	vec2 f = fract(p);
 	vec2 u = smoothstep(0., 1., f);
-	vec2 i1 = i + 1.0;
+	vec4 n = textureGather(wave_noise_texture, (floor(p) + 1.0) / vec2(textureSize(wave_noise_texture, 0)));
+	vec2 x = mix(n.wx, n.zy, u.x);
 
-	float a = hash(i);
-	float b = hash(vec2(i1.x, i.y));
-	float c = hash(vec2(i.x, i1.y));
-	float d = hash(i1);
-
-	return 2.0 * mix(mix(a, b, u.x), mix(c, d, u.x), u.y) - 1.0;
+	return 2.0 * mix(x.x, x.y, u.y) - 1.0;
 }
 
 float octave(vec2 uv) {

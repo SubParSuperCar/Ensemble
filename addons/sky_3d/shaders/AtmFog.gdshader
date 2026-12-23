@@ -152,7 +152,10 @@ void fragment() {
 	fog_color.a = clamp(fog_color.a, 0.0, 1.0);
 	fog_color.rgb = apply_photo_tonemap(fog_color.rgb, color_correction.y, color_correction.x);
 
-	ALBEDO = fog_color.rgb;
+	// Dithered to the Mobile renderer's 10-bit buffer, or thin fog bands over dark scenes. The engine's own dither is
+	// applied before blending, which scales it by the fog's alpha.
+	vec3 dither = fract(dot(vec2(171.0, 231.0), FRAGCOORD.xy) / vec3(103.0, 71.0, 97.0)) - 0.5;
+	ALBEDO = fog_color.rgb + dither * 2.0 / 1023.0 / max(fog_color.a, 1.0 / 1023.0);
 	ALPHA = fog_color.a;
 
 	// View depth map

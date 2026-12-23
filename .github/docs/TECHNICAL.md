@@ -546,6 +546,11 @@ where the difference is small.
   thinner than a pixel is drawn a pixel wide but dimmed in proportion; lines too dense to resolve blend into their
   average; and opacities render as stated over black, since blending happens in linear light.
 - **Glow.** Only what is brighter than white glows; nothing blooms the whole screen.
+- **Sky and sea.** The Mobile renderer's color buffer is coarse in the dark, and Godot dithers a material before
+  blending it, so Sky3D's faint fog over the night ocean showed bands; our copy of its fog shader dithers after
+  allowing for its own opacity. The light the sky casts refreshes over several frames instead of all at once in each,
+  as it changes too slowly to tell, and the ocean's waves read their noise from a texture rather than hashing it per
+  pixel.
 - **VSync.** Exports use Adaptive (capped at the refresh rate, tearing only below it, to spare laptops' batteries and
   fans); runs from the editor use Mailbox (uncapped without tearing), so performance regressions show.
 - **Shadows.** The sun uses soft shadow filter quality 3 and a 64 m shadow distance, which keeps thin shapes (like the

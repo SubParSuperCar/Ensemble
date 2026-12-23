@@ -15,6 +15,17 @@ generate_mipmaps = false
 noise = SubResource("FastNoiseLite_m6kh4")
 seamless = true
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wv4se"]
+noise_type = 5
+frequency = 1.0
+fractal_type = 0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wv4se"]
+width = 256
+height = 256
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_wv4se")
+
 [resource]
 render_priority = 0
 shader = ExtResource("1_t7ju5")
@@ -27,6 +38,7 @@ shader_parameter/refraction_strength = 0.02000000095
 shader_parameter/time_scale = 1.50000007125
 shader_parameter/height_scale = 1.0000000475
 shader_parameter/ocean_scale = 8.00000037674012
+shader_parameter/wave_noise_texture = SubResource("NoiseTexture2D_wv4se")
 shader_parameter/fresnel_scale = 0.5
 shader_parameter/fresnel_power = 1.50000007125
 shader_parameter/specular = 1.0

@@ -419,7 +419,7 @@ carrying its pieces' collision shapes and mass, with its origin on its center of
 outside the physics space, joints authored between an asset's pieces link their assemblies, and the handles and their
 components are initialized once the whole creation exists. An assembly far lighter than one it's jointed to (a
 suspension's links under a car's body) gets more inertia, in proportion, since Jolt can't otherwise hold its joints in
-line. The static instances stay in sync with Core, only hidden and
+line, and sooner where a joint other than a hinge holds it. The static instances stay in sync with Core, only hidden and
 disabled while spawned, so despawning is instant.
 
 ```mermaid

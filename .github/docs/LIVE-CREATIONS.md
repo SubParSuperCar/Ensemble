@@ -397,11 +397,16 @@ The Suspension, the Free Hinge, the Motor, the Servo, and the Piston are built.
 | Piston     | `Generic6DOFJoint3D`, one linear axis      | A linear motor toward an extension target          |
 | Suspension | `Generic6DOFJoint3D`, a linear spring axis | Authored stiffness, damping, and travel            |
 
-- Strengths are asset properties (non-underscore, so the PropertyTool edits them), scaled for the default density (125
-  kg/m3).
+- Strengths are asset properties (non-underscore, so the PropertyTool edits them), scaled for creations built at the
+  default density.
 - Joint stability suffers at large mass ratios, worst when a light link joins heavy bodies (a wheel on a motor on a
   suspension). Jolt's velocity steps stiffen every joint at no measurable cost, and light wheels keep the ratios low;
   lowering every density instead makes joints worse, as their torques and springs stay as strong.
+- An assembly much lighter than one it's jointed to gets more inertia at spawn (`LiveCreation.ScaleLightInertias`),
+  which its joints need to hold it in line; its mass, and so the creation's weight, stays the same. How much lighter
+  depends on the joint. One that only hinges hold may be a wheel, which more inertia would make slow to spin up, so it
+  is left alone longer. One held by any other joint (a suspension's plate under a car) never spins freely, so it is
+  helped sooner: left alone, a hard landing could bend its joint for good, far past the axes the joint locks.
 
 ### Driven joints
 
@@ -603,6 +608,8 @@ proportional to what moves and thinks, not to what exists.
 | 0.60.0  | The Piston, body state and forces, the Hover Thruster, and the Airfoil (the Wing Panel)        |
 | 0.61.0  | Hover Thrusters that react on their own creation, wind up, and see past others; gravity as a   |
 |         | world setting; coils stretch by their scale; riders stand up beside a roof, not on it          |
+| 0.63.x  | Query-only hinge heads, straighter suspensions under heavy bodies, and Hover Thrusters damped  |
+|         | relative to the part of their own creation they push                                           |
 | Next    | The Thruster, propellers, and buoyancy                                                         |
 
 ## 13. Decisions

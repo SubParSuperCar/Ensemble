@@ -101,7 +101,7 @@ metadata/_edit_lock_ = true
 
 [node name="Grass" parent="." unique_id=1442380716 node_paths=PackedStringArray("terrain") instance=ExtResource("10_grass")]
 terrain = NodePath("../Terrain")
-instance_spacing = 0.5
+instance_spacing = 0.4375
 cell_width = 48.0
 process_material = ExtResource("11_grass_process")
 

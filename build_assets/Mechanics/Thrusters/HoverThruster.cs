@@ -8,10 +8,10 @@ namespace EnsembleRoot.BuildAssets.Mechanics.Thrusters;
 
 /// <summary>
 ///     Pushes itself away from whatever its ray hits within its range, the harder the nearer, like a spring that only
-///     pushes, damped so it settles instead of bobbing. Its power, which starts at half, scales both its range and its
-///     force, and its keys raise or lower it while held, from none to full in its wind-up time. Its range is in grid
-///     units, and its force in newtons. If it reacts, a part of its own creation it pushes off is pushed back, and it
-///     can see past other creations.
+///     pushes. If it's damped, it settles instead of bobbing. Its power, which starts at half, scales both its range
+///     and its force, and its keys raise or lower it while held, from none to full in its wind-up time. Its range is in
+///     grid units, and its force in newtons. If it reacts, a part of its own creation it pushes off is pushed back, and
+///     it can see past other creations.
 /// </summary>
 public partial class HoverThruster : AssetHandle, ISimulationTicked, IReplicatedState
 {
@@ -22,6 +22,7 @@ public partial class HoverThruster : AssetHandle, ISimulationTicked, IReplicated
 	private const string WindUpTimeKey = "windUpTime";
 	private const string ReactionForceKey = "reactionForce";
 	private const string IgnoresOtherCreationsKey = "ignoresOtherCreations";
+	private const string IsDampedKey = "isDamped";
 
 	// Newtons and meters, at full power
 	private const float MaxForceLimit = 20_000f;
@@ -45,6 +46,7 @@ public partial class HoverThruster : AssetHandle, ISimulationTicked, IReplicated
 	private readonly List<Assembly> _skipped = [];
 
 	private bool _ignoresOthers;
+	private bool _isDamped;
 	private bool _isReacting;
 	private float _maxForce;
 	private float _maxLength;
@@ -99,13 +101,19 @@ public partial class HoverThruster : AssetHandle, ISimulationTicked, IReplicated
 		var hit = Ray.GetCollisionPoint();
 		var distance = (hit - origin).Length();
 
-		// A part of its own creation travels along, so only their relative speed is closing; all else counts as still
 		var part = collider is Assembly other && other.Creation == Assembly.Creation ? other : null;
-		var hitVelocity = part?.State.GetVelocityAt(hit) ?? Vector3.Zero;
 
 		var strength = _power * _maxForce;
-		var closing = (state.GetVelocityAt(origin) - hitVelocity).Dot(direction);
-		var push = strength * (1 - distance / range) + strength / range * DampingTime * closing;
+		var push = strength * (1 - distance / range);
+
+		if (_isDamped)
+		{
+			// A part of its own creation travels along, so only their relative speed is closing; all else counts as still
+			var hitVelocity = part?.State.GetVelocityAt(hit) ?? Vector3.Zero;
+			var closing = (state.GetVelocityAt(origin) - hitVelocity).Dot(direction);
+
+			push += strength / range * DampingTime * closing;
+		}
 
 		if (push <= 0)
 			return;
@@ -133,6 +141,7 @@ public partial class HoverThruster : AssetHandle, ISimulationTicked, IReplicated
 		var windUpTime = GetNumberProperty(WindUpTimeKey, 0, MaxWindUpTime);
 		_powerRate = windUpTime > 0 ? 1 / windUpTime : float.PositiveInfinity;
 
+		_isDamped = Instance.Properties.GetValue(IsDampedKey).AsBool();
 		_isReacting = Instance.Properties.GetValue(ReactionForceKey).AsBool();
 		_ignoresOthers = Instance.Properties.GetValue(IgnoresOtherCreationsKey).AsBool();
 

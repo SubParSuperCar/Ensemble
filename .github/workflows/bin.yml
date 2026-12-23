@@ -22,6 +22,8 @@ concurrency:
 jobs:
   # NativeAOT links against the runner's glibc, which a player's must be as new as, so these are the oldest images.
   # Arm devices (a Raspberry Pi, a Windows laptop on Arm) get a lean package alone.
+  # TODO: GitHub removes the Ubuntu 22.04 images on 2027-04-17. Move to 24.04 only then, as it raises the glibc that
+  # players need (and the README's Linux requirement with it).
   linux:
     name: Linux (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}

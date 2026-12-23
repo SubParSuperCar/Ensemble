@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://coffwd0qtibsc"]
 
-[ext_resource type="Script" uid="uid://chfhof1o4nmth" path="res://Scripts/Assets/AssetHandle.cs" id="1_6vmmo"]
-[ext_resource type="Script" uid="uid://ceyc15wgcmlmc" path="res://Scripts/Assets/Components/Paintable.cs" id="2_8xkxj"]
+[ext_resource type="Script" uid="uid://chfhof1o4nmth" path="res://Scripts/Assets/AssetHandle.cs" id="1_ipjm3"]
+[ext_resource type="Script" uid="uid://ceyc15wgcmlmc" path="res://Scripts/Assets/Components/Paintable.cs" id="2_siylb"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_gflwd"]
 height = 0.5
@@ -19,16 +19,16 @@ radial_segments = 32
 rings = 0
 
 [node name="Cylinder 3" type="StaticBody3D" unique_id=726135581]
-script = ExtResource("1_6vmmo")
+script = ExtResource("1_ipjm3")
 AssetId = 4
-AssetName = &"Cylinder 3x3 (Wheel)"
-Description = &"A wide disc three cubes across, like a wheel, in grippy rubber."
+AssetName = &"Cylinder 3x3"
+Description = &"A wide disc three cubes across, like a wheel,\nin light, grippy rubber."
 Properties = Dictionary[StringName, Variant]({
 &"_colorHex": "404040",
 &"_materialId": 1
 })
 MaxInstanceCount = 500
-Density = 62.5
+Density = 46.875
 
 [node name="Collider" type="CollisionShape3D" parent="." unique_id=262735334]
 shape = SubResource("CylinderShape3D_gflwd")
@@ -37,5 +37,5 @@ shape = SubResource("CylinderShape3D_gflwd")
 mesh = SubResource("CylinderMesh_dvw24")
 
 [node name="Paintable" type="Node" parent="." unique_id=1136470923]
-script = ExtResource("2_8xkxj")
+script = ExtResource("2_siylb")
 metadata/_custom_type_script = "uid://ceyc15wgcmlmc"

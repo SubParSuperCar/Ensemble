@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b2un8nx5l4cnx"]
+
+[ext_resource type="Script" uid="uid://chfhof1o4nmth" path="res://Scripts/Assets/AssetHandle.cs" id="1_nybbu"]
+[ext_resource type="Script" uid="uid://ceyc15wgcmlmc" path="res://Scripts/Assets/Components/Paintable.cs" id="2_740t5"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gflwd"]
+height = 0.25
+radius = 0.749
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_puxdk"]
+shading_mode = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dvw24"]
+material = SubResource("StandardMaterial3D_puxdk")
+top_radius = 0.75
+bottom_radius = 0.75
+height = 0.25
+radial_segments = 32
+rings = 0
+
+[node name="Half Cylinder 3" type="StaticBody3D" unique_id=726135581]
+script = ExtResource("1_nybbu")
+AssetId = 6
+AssetName = &"Half Cylinder 3x3"
+Description = &"A wide disc three cubes across but only half a\ncube thick, like a thin wheel, in light, grippy\nrubber."
+Properties = Dictionary[StringName, Variant]({
+&"_colorHex": "404040",
+&"_materialId": 1
+})
+MaxInstanceCount = 500
+Density = 46.875
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=262735334]
+shape = SubResource("CylinderShape3D_gflwd")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=529259739]
+mesh = SubResource("CylinderMesh_dvw24")
+
+[node name="Paintable" type="Node" parent="." unique_id=1136470923]
+script = ExtResource("2_740t5")
+metadata/_custom_type_script = "uid://ceyc15wgcmlmc"

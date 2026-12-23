@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c4cakr7djbv45"]
 
-[ext_resource type="Script" uid="uid://chfhof1o4nmth" path="res://Scripts/Assets/AssetHandle.cs" id="1_handle"]
-[ext_resource type="Script" uid="uid://ceyc15wgcmlmc" path="res://Scripts/Assets/Components/Paintable.cs" id="2_paint"]
-[ext_resource type="Script" uid="uid://dq6tdrantlmc4" path="res://Scripts/Assets/Components/Seat.cs" id="3_seat"]
+[ext_resource type="Script" uid="uid://chfhof1o4nmth" path="res://Scripts/Assets/AssetHandle.cs" id="1_y05xf"]
+[ext_resource type="Script" uid="uid://ceyc15wgcmlmc" path="res://Scripts/Assets/Components/Paintable.cs" id="2_r1llg"]
+[ext_resource type="Script" uid="uid://dq6tdrantlmc4" path="res://Scripts/Assets/Components/Seat.cs" id="3_lf0wy"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cushion"]
 size = Vector3(0.5, 0.2, 0.498)
@@ -29,7 +29,7 @@ size = Vector3(0.05, 0.2, 0.4)
 size = Vector3(0.625, 0.8, 0.375)
 
 [node name="Seat" type="StaticBody3D" unique_id=1022029290]
-script = ExtResource("1_handle")
+script = ExtResource("1_y05xf")
 AssetId = 14
 AssetName = &"Seat"
 Description = &"Touch it to sit, and press Space to leave. With\ncontrols, its rider drives the plot\'s creation\nwith the keys its assets bind (the longest-seated\nrider, if several)."
@@ -72,8 +72,8 @@ transform = Transform3D(1, 0, 0, 0, 0.9969173, -0.0784591, 0, 0.0784591, 0.99691
 shape = SubResource("BoxShape3D_touch")
 
 [node name="Paintable" type="Node" parent="." unique_id=1337784734]
-script = ExtResource("2_paint")
+script = ExtResource("2_r1llg")
 
 [node name="Seat" type="Node" parent="." unique_id=611041674 node_paths=PackedStringArray("Area")]
-script = ExtResource("3_seat")
+script = ExtResource("3_lf0wy")
 Area = NodePath("../Sit Area")

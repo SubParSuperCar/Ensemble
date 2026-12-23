@@ -398,7 +398,8 @@ The Suspension, the Free Hinge, the Motor, the Servo, and the Piston are built.
 | Suspension | `Generic6DOFJoint3D`, a linear spring axis | Authored stiffness, damping, and travel            |
 
 - Strengths are asset properties (non-underscore, so the PropertyTool edits them), scaled for creations built at the
-  default density.
+  default density. The mechanical assets themselves are lighter than that on purpose, so what is built from them stays
+  agile.
 - Joint stability suffers at large mass ratios, worst when a light link joins heavy bodies (a wheel on a motor on a
   suspension). Jolt's velocity steps stiffen every joint at no measurable cost, and light wheels keep the ratios low;
   lowering every density instead makes joints worse, as their torques and springs stay as strong.

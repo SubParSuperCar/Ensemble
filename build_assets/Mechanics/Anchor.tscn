@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dia3j4b141tgq"]
 
-[ext_resource type="Script" uid="uid://bfk1m506xqcxf" path="res://build_assets/Advanced/Anchor.cs" id="1_anchor"]
+[ext_resource type="Script" uid="uid://bfk1m506xqcxf" path="res://build_assets/Mechanics/Anchor.cs" id="1_anchor"]
 [ext_resource type="Script" uid="uid://ceyc15wgcmlmc" path="res://Scripts/Assets/Components/Paintable.cs" id="2_paint"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_anchor"]

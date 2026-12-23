@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bgwxebeganofo"]
 
-[ext_resource type="Script" uid="uid://y5iswmhwnde0" path="res://build_assets/Advanced/Piston.cs" id="1_2mr3x"]
-[ext_resource type="Script" uid="uid://df6a4m2i61bg5" path="res://Scripts/Assets/AssetPiece.cs" id="2_03uev"]
+[ext_resource type="Script" uid="uid://y5iswmhwnde0" path="res://build_assets/Mechanics/PrismaticJoints/Piston.cs" id="1_0fk8l"]
+[ext_resource type="Script" uid="uid://df6a4m2i61bg5" path="res://Scripts/Assets/AssetPiece.cs" id="2_j0jtf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2mr3x"]
 size = Vector3(0.5, 0.35, 0.5)
@@ -29,7 +29,7 @@ material = SubResource("StandardMaterial3D_2mr3x")
 size = Vector3(0.5, 0.1, 0.5)
 
 [node name="Piston" type="StaticBody3D" unique_id=726135581 node_paths=PackedStringArray("Ram", "Base", "Plate", "Shaft", "ShaftEnd")]
-script = ExtResource("1_2mr3x")
+script = ExtResource("1_0fk8l")
 Ram = NodePath("Ram")
 Base = NodePath("Base")
 Plate = NodePath("Plate")
@@ -48,9 +48,10 @@ Properties = Dictionary[StringName, Variant]({
 &"toggles": false
 })
 MaxInstanceCount = 500
+Density = 62.5
 
 [node name="Base" type="StaticBody3D" parent="." unique_id=1838132400]
-script = ExtResource("2_03uev")
+script = ExtResource("2_j0jtf")
 
 [node name="Base Collider" type="CollisionShape3D" parent="Base" unique_id=237803691]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.075, 0)
@@ -65,7 +66,7 @@ transform = Transform3D(1, 0, 0, 0, 0.35, 0, 0, 0, 1, 0, -0.025, 0)
 mesh = SubResource("BoxMesh_dvf64")
 
 [node name="Plate" type="StaticBody3D" parent="." unique_id=854620350]
-script = ExtResource("2_03uev")
+script = ExtResource("2_j0jtf")
 
 [node name="Plate Collider" type="CollisionShape3D" parent="Plate" unique_id=1998526592]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)

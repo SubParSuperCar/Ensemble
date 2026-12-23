@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cbkdi1uw6v7nj"]
 
-[ext_resource type="Script" uid="uid://cldoqqo2i4yuu" path="res://build_assets/Advanced/Suspension.cs" id="1_uc1om"]
-[ext_resource type="Script" uid="uid://df6a4m2i61bg5" path="res://Scripts/Assets/AssetPiece.cs" id="2_piece"]
-[ext_resource type="Shader" uid="uid://b12vg150hs30f" path="res://shaders/helix.gdshader" id="3_helix"]
-[ext_resource type="Shader" uid="uid://c6sualfodr2h0" path="res://shaders/helix_translucent.gdshader" id="4_helix"]
-[ext_resource type="Shader" uid="uid://d2brmenyiubcv" path="res://shaders/helix_fill.gdshader" id="5_helix"]
+[ext_resource type="Script" uid="uid://cldoqqo2i4yuu" path="res://build_assets/Mechanics/PrismaticJoints/Suspension.cs" id="1_mxn82"]
+[ext_resource type="Script" uid="uid://df6a4m2i61bg5" path="res://Scripts/Assets/AssetPiece.cs" id="2_0cfgx"]
+[ext_resource type="Shader" uid="uid://d2brmenyiubcv" path="res://shaders/helix_fill.gdshader" id="3_lo2a2"]
+[ext_resource type="Shader" uid="uid://c6sualfodr2h0" path="res://shaders/helix_translucent.gdshader" id="4_kgxl5"]
+[ext_resource type="Shader" uid="uid://b12vg150hs30f" path="res://shaders/helix.gdshader" id="5_r5ta5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8kdi2"]
 size = Vector3(0.5, 0.1, 0.5)
@@ -18,15 +18,15 @@ size = Vector3(0.5, 0.1, 0.5)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_coil"]
 render_priority = 0
-shader = ExtResource("3_helix")
+shader = ExtResource("5_r5ta5")
 shader_parameter/color = Color(0.2509804, 0.627451, 1, 1)
 shader_parameter/turns = 5.0
 shader_parameter/helix_radius = 0.1625
 shader_parameter/tube_radius = 0.025
 shader_parameter/roughness = 0.5
 shader_parameter/metallic = 0.0
-metadata/translucent_shader = ExtResource("4_helix")
-metadata/fill_shader = ExtResource("5_helix")
+metadata/translucent_shader = ExtResource("4_kgxl5")
+metadata/fill_shader = ExtResource("3_lo2a2")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_coil"]
 material = SubResource("ShaderMaterial_coil")
@@ -37,7 +37,7 @@ cap_top = false
 cap_bottom = false
 
 [node name="Suspension" type="StaticBody3D" unique_id=726135581 node_paths=PackedStringArray("Spring", "Coil", "CoilEnd")]
-script = ExtResource("1_uc1om")
+script = ExtResource("1_mxn82")
 Spring = NodePath("Spring")
 Coil = NodePath("Bottom/Coil")
 CoilEnd = NodePath("Top/Coil End")
@@ -52,9 +52,10 @@ Properties = Dictionary[StringName, Variant]({
 &"targetLength": 2.0
 })
 MaxInstanceCount = 500
+Density = 62.5
 
 [node name="Bottom" type="StaticBody3D" parent="." unique_id=1838132400]
-script = ExtResource("2_piece")
+script = ExtResource("2_0cfgx")
 
 [node name="Bottom Collider" type="CollisionShape3D" parent="Bottom" unique_id=237803691]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
@@ -70,7 +71,7 @@ custom_aabb = AABB(-0.1875, -0.0625, -0.1875, 0.375, 1.125, 0.375)
 mesh = SubResource("CylinderMesh_coil")
 
 [node name="Top" type="StaticBody3D" parent="." unique_id=854620350]
-script = ExtResource("2_piece")
+script = ExtResource("2_0cfgx")
 
 [node name="Top Collider" type="CollisionShape3D" parent="Top" unique_id=1998526592]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)

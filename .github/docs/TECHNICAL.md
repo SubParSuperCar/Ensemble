@@ -536,7 +536,7 @@ graph LR
 Performance comes first: the game targets very high frame rates on desktop hardware, so fidelity is traded for speed
 where the difference is small.
 
-- **Mobile renderer.** Godot's Mobile rendering method, with 4x MSAA and SMAA, and physical light units.
+- **Mobile renderer.** Godot's Mobile rendering method, with 2x MSAA and SMAA, and physical light units.
 - **Per-vertex shading.** Asset meshes and the map base use per-vertex shading, which is much cheaper with many
   instances. `Paintable` keeps each asset's authored shading when it paints it (one shared material per material, color,
   and shading, so painted geometry still batches). Per-vertex surfaces receive no light from area lights, nor spot or

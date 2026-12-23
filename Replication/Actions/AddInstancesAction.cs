@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using EnsembleRoot.GdCore.Assets;
 using EnsembleRoot.Scripts.Plots;
@@ -6,6 +8,7 @@ using EnsembleRoot.Sessions.Actions;
 using Godot;
 using Godot.Collections;
 using Serilog;
+using Serilog.Events;
 using static EnsembleRoot.Sessions.Actions.ActionValidation;
 
 namespace EnsembleRoot.Replication.Actions;
@@ -55,7 +58,9 @@ public readonly record struct AddInstancesAction(IReadOnlyList<InstanceSpec> Ins
 		}
 
 		// Others may build first; whatever still fits goes
-		return Instances.Any(spec => IsPlaceable(handle, spec)) ? Accept : Reject("No placement valid.");
+		return Instances.Any(spec => Evaluate(handle, spec) is PlacementState.Valid)
+			? Accept
+			: Reject("No placement valid.");
 	}
 
 	public void Apply(ActionSource source)
@@ -63,14 +68,14 @@ public readonly record struct AddInstancesAction(IReadOnlyList<InstanceSpec> Ins
 		var plot = source.Plot!;
 		var handle = GPlotManager.GetHandle(plot.Id);
 
-		var skippedCount = 0;
+		var skipped = new List<PlacementState>();
 
 		// Each one is placed against those before it, so overlaps and quotas within the batch hold too
 		foreach (var spec in Instances)
 		{
-			if (!IsPlaceable(handle, spec))
+			if (Evaluate(handle, spec) is var state and not PlacementState.Valid)
 			{
-				skippedCount++;
+				skipped.Add(state);
 				continue;
 			}
 
@@ -80,14 +85,35 @@ public readonly record struct AddInstancesAction(IReadOnlyList<InstanceSpec> Ins
 				properties.TryUpdate(key.AsString(), value);
 		}
 
-		if (skippedCount > 0)
-			Log.Debug(
-				"Skipped {SkippedCount} of {Count} instance(s) that no longer fit plot {PlotId}",
-				skippedCount, Instances.Count, plot.Id);
+		if (skipped is [])
+			return;
+
+		// Every peer skips the same ones, but it's news only to whoever placed them
+		Log.Write(
+			string.Equals(source.PlayerId, GPlayers.Local?.Id, StringComparison.Ordinal)
+				? LogEventLevel.Warning
+				: LogEventLevel.Debug,
+			"Skipped {SkippedCount} of {Count} instance(s) that don't fit plot {PlotId}: {Reasons}",
+			skipped.Count, Instances.Count, plot.Id,
+			string.Join(
+				", ",
+				skipped.CountBy(Describe).Select(static pair =>
+					string.Create(CultureInfo.InvariantCulture, $"{pair.Value} {pair.Key}"))));
 	}
 
-	private static bool IsPlaceable(PlotHandle handle, InstanceSpec spec) =>
-		PlotPlacement.Evaluate(handle, spec.AssetId, spec.Position, spec.Rotation) is PlacementState.Valid;
+	private static PlacementState Evaluate(PlotHandle handle, InstanceSpec spec) =>
+		PlotPlacement.Evaluate(handle, spec.AssetId, spec.Position, spec.Rotation);
+
+	private static string Describe(PlacementState state) =>
+		// ReSharper disable once SwitchExpressionHandlesSomeKnownEnumValuesWithExceptionInDefault
+		state switch
+		{
+			PlacementState.OutOfBounds => "out of bounds",
+			PlacementState.Overlapping => "overlapping",
+			PlacementState.AssetQuotaMet => "over their asset's limit",
+			PlacementState.PlotQuotaMet => "over the plot's limit",
+			_ => throw new UnreachableException()
+		};
 
 	[ModuleInitializer]
 	internal static void Register() => NetworkActionRegistry.Register<AddInstancesAction>();

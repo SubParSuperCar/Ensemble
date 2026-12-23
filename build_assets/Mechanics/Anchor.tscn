@@ -47,7 +47,7 @@ depth = 0.501
 script = ExtResource("1_anchor")
 AssetId = 17
 AssetName = &"Anchor"
-Description = &"Freezes everything welded to it in place while\nit\'s anchored, for docks, bases, and holding a\ncreation still. Its key (B by default) toggles it."
+Description = &"Freezes everything welded to it in place while\nit\'s anchored, for docks, bases, and holding a\ncreation still. Its key (B by default) toggles it.\nIt starts anchored unless Is Anchored is off."
 Properties = Dictionary[StringName, Variant]({
 &"_colorHex": "808080",
 &"_materialId": -1,

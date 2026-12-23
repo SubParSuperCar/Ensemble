@@ -29,7 +29,7 @@ size = Vector3(0.25, 0.4, 0.25)
 script = ExtResource("1_cnceo")
 AssetId = 16
 AssetName = &"Free Hinge"
-Description = &"Lets whatever is welded to its head spin freely,\nwith no motor to drive it: for free wheels, doors,\nand flaps."
+Description = &"Lets whatever is welded to its head spin freely,\nwith no motor to drive it: for free wheels, doors,\nand flaps. Nothing collides with its head, so it\nnever rubs or jams."
 MaxInstanceCount = 500
 Density = 62.5
 

@@ -96,10 +96,15 @@ public partial class HoverThruster : AssetHandle, ISimulationTicked, IReplicated
 		var state = Assembly!.State;
 		var origin = state.Transform * _rayOnAssembly.Origin;
 		var direction = -(state.Transform.Basis * _rayOnAssembly.Basis.Y).Normalized();
-		var distance = (Ray.GetCollisionPoint() - origin).Length();
+		var hit = Ray.GetCollisionPoint();
+		var distance = (hit - origin).Length();
+
+		// A part of its own creation travels along, so only their relative speed is closing; all else counts as still
+		var part = collider is Assembly other && other.Creation == Assembly.Creation ? other : null;
+		var hitVelocity = part?.State.GetVelocityAt(hit) ?? Vector3.Zero;
 
 		var strength = _power * _maxForce;
-		var closing = state.GetVelocityAt(origin).Dot(direction);
+		var closing = (state.GetVelocityAt(origin) - hitVelocity).Dot(direction);
 		var push = strength * (1 - distance / range) + strength / range * DampingTime * closing;
 
 		if (push <= 0)
@@ -108,8 +113,8 @@ public partial class HoverThruster : AssetHandle, ISimulationTicked, IReplicated
 		var force = direction * MathF.Min(push, strength);
 		Assembly.AddForce(-force, origin);
 
-		if (_isReacting && collider is Assembly other && other.Creation == Assembly.Creation)
-			other.AddForce(force, Ray.GetCollisionPoint());
+		if (_isReacting)
+			part?.AddForce(force, hit);
 	}
 
 	// Rays cast on demand, and only on the simulator

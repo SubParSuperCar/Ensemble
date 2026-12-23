@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
 
       - name: Count source LoC
-        uses: djdefi/cloc-action@d4a7e15e4ff5219692f79ba71685af08955dcfc0 # 6
+        uses: djdefi/cloc-action@04138b53d6f4780f8388180be56390c2b03882bf # 8
         with:
           options: --exclude-dir=Estragonia,addons,.godot,bin,obj --exclude-lang=YAML --md --report-file=cloc.md
 

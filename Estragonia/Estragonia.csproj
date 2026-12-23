@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <PackageReference Include="Avalonia"/>
+    <PackageReference Include="Avalonia.FreeDesktop"/>
     <PackageReference Include="Avalonia.HarfBuzz"/>
     <PackageReference Include="GodotSharp"/>
     <PackageReference Include="SkiaSharp"/>

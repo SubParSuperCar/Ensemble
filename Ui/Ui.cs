@@ -98,6 +98,7 @@ public partial class Ui : Control
 				CultureInfo.InvariantCulture, $"Started {nameof(Ui)} in {stopwatch.Elapsed.TotalMilliseconds:F3} ms"));
 
 			RegisterMessages();
+			Tray.Show();
 
 			if (Main.AreAutoloadsLoaded)
 				SwapToRealUi();
@@ -131,10 +132,13 @@ public partial class Ui : Control
 
 	public override void _Notification(int what)
 	{
+		if (what != NotificationQuitting)
+			return;
+
 		// Unsubscribes the view models and services from static and autoload events. Not in _ExitTree, since quitting
 		// frees the autoloads first.
-		if (what == NotificationQuitting)
-			DisposeRealUi();
+		DisposeRealUi();
+		Tray.Hide();
 	}
 
 	public override void _Input(InputEvent @event)

@@ -74,10 +74,15 @@ public partial class Main : Node
 	public override void _Notification(int what)
 	{
 		if (what == NotificationWMCloseRequest)
-			_ = OnCloseRequestedAsync();
+			RequestQuit();
 		else if (what == NotificationQuitting)
 			_ = OnQuitAsync();
 	}
+
+	/// <summary>
+	///     Quits as closing the window does: after the player confirms, if others are connected to a session they host.
+	/// </summary>
+	public void RequestQuit() => _ = RequestQuitAsync();
 
 	public void Quit() => GetTree().Root.PropagateNotification(NotificationQuitting);
 
@@ -228,7 +233,7 @@ public partial class Main : Node
 	}
 
 	// Asking again means the first request is stuck, e.g., on a dialog that never showed or a teardown that hangs
-	private async Task OnCloseRequestedAsync()
+	private async Task RequestQuitAsync()
 	{
 		if (_isQuitting)
 		{

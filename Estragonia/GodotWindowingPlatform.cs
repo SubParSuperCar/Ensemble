@@ -26,7 +26,8 @@ internal sealed class GodotWindowingPlatform : IWindowingPlatform
 	public ITopLevelImpl CreateEmbeddableTopLevel() =>
 		throw new NotImplementedException("Embeddable top levels aren't implemented yet");
 
-	public ITrayIconImpl? CreateTrayIcon() => null;
+	public ITrayIconImpl? CreateTrayIcon() =>
+		OperatingSystem.IsLinux() ? FreeDesktopTrayIcon.TryCreate() : new GodotTrayIconImpl();
 
 	public void GetWindowsZOrder(ReadOnlySpan<IWindowImpl> windows, Span<long> zOrder) => zOrder.Clear();
 }

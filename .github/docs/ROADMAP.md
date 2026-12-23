@@ -305,8 +305,8 @@ Avalonia + Estragonia. MVVM, NavigatorService, ViewLocatorService in place.
   Web Browser would keep its pages (and, like a minimized window, keep playing), and heavier widgets such as the Paint
   Palette would skip the hitch of building again on every tool switch. Open: how the drawer marks a minimized widget,
   and whether its view stays in the visual tree, hidden, or detaches
-- [ ] (S) Tray icon menu - Avalonia's `TrayIcon`, which supports KDE and other Linux desktops where Godot's doesn't,
-  with actions such as quitting, and a shorter tooltip
+- [x] (S) Tray icon menu - Avalonia's `TrayIcon`, which supports KDE and other Linux desktops where Godot's doesn't:
+  show the window, open the user data folder, and quit
 - [x] (M) Developer console - Lua functions for sessions (`start_sp`, `host_mp`, `join_mp`, and `host_server` for a
   local headless server to join), the tools and their history, creations, plots, and moderation; `help()` with
   descriptions, readable tables in `print` and results, and `user://scripts/` for `run_script` and `require`

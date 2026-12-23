@@ -210,6 +210,19 @@ Spawned plots become live creations: welded assemblies simulated by one peer and
   water costs anything. The plane is read from the ocean material's sea level, so the physics and the picture can't
   disagree; waves stay visual until matching them in C# is worth it. Swimming or wading characters, splashes, and
   underwater fog are separate items
+- [ ] (M) Fly mode - Vlad's idea: a toggle that lets the character fly freely, through the world and creations alike,
+  with `Q` / `E` for down and up, so building high up or inside something needs no scaffolding or `tp_char()`. It moves
+  the character itself, not a detached camera, so everyone sees where the builder is, and it already replicates as any
+  movement does. In multiplayer:
+    - Characters are kinematic, so one flying into someone's live creation with its collisions on would shove or fling
+      it. With them off, on its own machine and on every peer simulating a creation (each has its copy of the
+      character), a flying character disturbs nothing, by accident or on purpose, and passing through geometry needs
+      them off anyway
+    - Flying gets a player anywhere, including inside others' creations. That's no more than `tp_char()` allows today,
+      but easier to do by accident or as a nuisance, so the host may want to turn it off for the session
+    - Open: where a character goes that stops flying inside something (pushed out, or kept flying until it's clear),
+      whether seats and touch triggers ignore flying characters, how others can tell that a character is flying, and
+      the toggle's key, since `Q` / `E` turn the camera today
 - [ ] (M) Characters riding moving creations (platform velocity)
 - [ ] (M) Toy-like mass - creations weigh far more than in Plane Crazy and similar games (a hover thruster struggles
   with a few cubes), so densities, forces, and the character's push may be rebalanced together toward a lighter,
@@ -237,6 +250,17 @@ Spawned plots become live creations: welded assemblies simulated by one peer and
       same offset to the same assemblies, so nothing extra replicates
     - A loop (the sides also weld through other pieces) leaves one assembly to move against itself: the offset is
       skipped with a warning, as a rigid loop can't be offset
+- [ ] (M) Joint and force visualization - a debug view of a live creation: its joints (axes, limits, and the two sides
+  each links), its welded assemblies (each tinted its own color), and the forces on them (thrust, lift and drag,
+  gravity) as arrows, toggled from Lua. `set_draw_mode()` already switches Godot's viewport modes, so this could be
+  further modes of it, or its own function where several views should show at once. What Godot offers:
+    - Joint gizmos are editor-only code, so nothing draws a joint in a running game; their shapes (an axis, an arc for
+      the limits, a line to each body) are worth copying
+    - `SceneTree.DebugCollisionsHint` draws every collision shape, and does nothing in release exports
+    - Jolt's own debug renderer isn't reachable through Godot
+    - So the lines would be ours: one mesh rebuilt per frame while shown, from the joints and assemblies a
+      `LiveCreation` already knows and the forces that pass through `Assembly.AddForce`, costing nothing while hidden.
+      Forces exist only on the creation's simulator, so other peers would see joints and assemblies alone
 - [ ] (S) Center of mass indicator - an option that marks the local plot's creation's center of mass (and maybe each
   assembly's), for balancing planes; the spawn log already reports it, and while built it's the sum of the instances'
   masses at their positions, so it can update as pieces are placed
@@ -313,6 +337,13 @@ Avalonia + Estragonia. MVVM, NavigatorService, ViewLocatorService in place.
 - [ ] (M) Lua Editor completion - AvaloniaEdit's `CompletionWindow` fed by the console's `Functions` (names and help
   text as signatures), Lua keywords, and globals; layout waits for the owner. C# completion would come with the Code
   Editor (below), from Roslyn's own completion service
+- [ ] (S) Lua Editor command history - Vlad's idea: "Also about the console: it would be neat to have the feature for
+  quickly going back through last sent commands with the up arrow key, for example." The catch is that the Lua Editor
+  is a multiline script editor, where up and down already move the caret, as Vlad noted too: "Well, maybe Ctrl + up/down
+  arrows, because what if someone typed more than one line and they wanted to simply go up/down? We have to think it
+  through." Open: the keys (`Ctrl+Up` / `Ctrl+Down`, or plain arrows only on the first and last lines, as some REPLs
+  do), what happens to an unsent draft while browsing, whether a whole script is one entry, and whether the history
+  outlives the session
 - [ ] (M) Settings menu (hosted in a window)
 - [ ] (M) In-game HUD pass
     - [ ] (M) Instruments - while the local player controls a creation, a cluster of gauges: speed (in the units the

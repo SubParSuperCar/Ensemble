@@ -5,7 +5,7 @@ using Godot;
 // ReSharper disable CompareOfFloatsByEqualityOperator
 // ReSharper disable MemberCanBePrivate.Global
 
-namespace EnsembleRoot.BuildAssets.Advanced;
+namespace EnsembleRoot.BuildAssets.Mechanics.PrismaticJoints;
 
 /// <summary>
 ///     A plate pushed out of its base along the ram, like a hydraulic ram: while driven, out to its maximum length or

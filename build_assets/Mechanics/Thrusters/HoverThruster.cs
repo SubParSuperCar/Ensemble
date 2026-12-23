@@ -4,7 +4,7 @@ using Godot;
 
 // ReSharper disable MemberCanBePrivate.Global
 
-namespace EnsembleRoot.BuildAssets.Advanced.Thrusters;
+namespace EnsembleRoot.BuildAssets.Mechanics.Thrusters;
 
 /// <summary>
 ///     Pushes itself away from whatever its ray hits within its range, the harder the nearer, like a spring that only

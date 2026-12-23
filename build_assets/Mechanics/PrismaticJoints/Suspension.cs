@@ -3,7 +3,7 @@ using Godot;
 
 // ReSharper disable MemberCanBePrivate.Global
 
-namespace EnsembleRoot.BuildAssets.Advanced;
+namespace EnsembleRoot.BuildAssets.Mechanics.PrismaticJoints;
 
 /// <summary>
 ///     A spring between two plates, the top a piece of its own, whose stiffness, damping, rest length, and shortest and

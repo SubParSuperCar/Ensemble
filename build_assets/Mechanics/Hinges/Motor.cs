@@ -1,7 +1,7 @@
 using EnsembleRoot.Scripts.Creations;
 using Godot;
 
-namespace EnsembleRoot.BuildAssets.Advanced.Hinges;
+namespace EnsembleRoot.BuildAssets.Mechanics.Hinges;
 
 /// <summary>
 ///     Spins its head while driven; a negative speed reverses it. Otherwise it idles: free to coast, unless it brakes.

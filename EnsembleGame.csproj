@@ -138,11 +138,12 @@
     </None>
   </ItemGroup>
 
-  <!-- Shown in the IDE only -->
+  <!-- Shown in the IDE only. Whole folders come first, as a file matching two patterns of one include is listed twice. -->
   <ItemGroup>
+    <None Include="assets/**;Properties/**" Exclude="@(None);**/*.gdignore;**/*.import;**/*.mp3"/>
     <None
-      Include="**/*.gd;**/*.gdshader;**/*.gdshaderinc;**/*.tscn;**/*.scn;**/*LICENSE*;assets/**;Properties/**"
-      Exclude="@(None);.godot/**;bin/**;Estragonia/**;scenes/**;**/*.gdignore;**/*.import;**/*.mp3"/>
+      Include="**/*.gd;**/*.gdshader;**/*.gdshaderinc;**/*.tscn;**/*.scn;**/*LICENSE*"
+      Exclude="@(None);.godot/**;bin/**;Estragonia/**;scenes/**"/>
   </ItemGroup>
 
   <!-- A script nests under the same-named scene beside it (Motor.cs under Motor.tscn), as .axaml.cs under .axaml -->

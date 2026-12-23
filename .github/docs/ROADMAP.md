@@ -61,7 +61,7 @@ The tool suite, in rough intended order of implementation.
     - [x] (L) Paint Palette - a widget with a color field and sliders, RGB / HSV / hex entry, named and recent swatches
       (remembered across launches), and a searchable grid of materials with rendered previews and their stats
     - [x] (S) Paintable alpha - an opt-in `Paintable` setting under which `_colorHex` is `RRGGBBAA` instead of `RRGGBB`,
-      so only assets meant to be see-through pay for transparent rendering (the Torus is the first)
+      so only assets meant to be see-through pay for transparent rendering
 - [ ] TransformTool (Move; the name is open) - select instances (or all of them), then move and rotate the selection
   by the same snapping as placement, and duplicate it, so one reusable section is built once
     - [ ] (S) Core moves - `IInstances.Move(id, position, rotation)` and a `Moved` event, keeping the instance's ID and

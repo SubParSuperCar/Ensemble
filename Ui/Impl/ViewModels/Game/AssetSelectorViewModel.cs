@@ -9,6 +9,7 @@ using EnsembleRoot.GdCore.Assets;
 using EnsembleRoot.GdCore.Plots;
 using EnsembleRoot.Tooling.Tools;
 using EnsembleRoot.Ui.Abstractions;
+using EnsembleRoot.Ui.Extensions;
 using EnsembleRoot.Ui.ViewModels.Utils;
 using Godot;
 using Dispatcher = Avalonia.Threading.Dispatcher;
@@ -137,11 +138,11 @@ public sealed partial class AssetSelectorViewModel : ViewModelBase, IWidget
 			path = path.Length is 0 ? segment : $"{path}/{segment}";
 
 			var folder = children.OfType<FolderNode>()
-				.FirstOrDefault(node => string.Equals(node.Name, segment, StringComparison.Ordinal));
+				.FirstOrDefault(node => string.Equals(node.Path, path, StringComparison.Ordinal));
 
 			if (folder is null)
 			{
-				folder = new FolderNode { Name = segment, Path = path };
+				folder = new FolderNode { Name = segment.ToDisplayName(), Path = path };
 				folder.PropertyChanged += OnFolderPropertyChanged;
 
 				folder.IsExpanded = isExpanded || ExpandedFolderPaths.Contains(path);

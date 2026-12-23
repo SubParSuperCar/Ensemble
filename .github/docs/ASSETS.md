@@ -7,7 +7,7 @@ set up the project first, see [**CONTRIBUTING.md**](../CONTRIBUTING.md).
 ## The Scene
 
 Each asset is one scene under `build_assets/`, named in PascalCase (`Wedge.tscn`). Its folder is its category in the
-Asset Selector. Copy the closest existing asset and change it; `build_assets/Basic/Wedges/Wedge.tscn` is a good start.
+Asset Selector. Copy the closest existing asset and change it; `build_assets/Shapes/Wedges/Wedge.tscn` is a good start.
 
 The root is a `StaticBody3D` with the `AssetHandle` script, whose inspector holds the asset's settings:
 
@@ -83,7 +83,7 @@ Only these keys can be bound, with these codes:
 A part that moves on its own while a creation is live is a piece: a `StaticBody3D` with the `AssetPiece` script, a
 direct child of the root, with its own colliders and meshes. Link pieces (or a piece and the root) with any Godot joint,
 also a direct child of the root, set up in the inspector as usual. While building, the asset is rigid; when its plot
-spawns, the joints take over. `build_assets/Advanced/Hinges/FreeHinge.tscn` does this without a line of code.
+spawns, the joints take over. `build_assets/Mechanics/Hinges/FreeHinge.tscn` does this without a line of code.
 
 Leave a small gap between the pieces a joint links, or they weld into one body and the joint is skipped (the log says
 so).

@@ -1,7 +1,7 @@
 using EnsembleRoot.Scripts.Creations;
 using Godot;
 
-namespace EnsembleRoot.BuildAssets.Advanced.Hinges;
+namespace EnsembleRoot.BuildAssets.Mechanics.Hinges;
 
 /// <summary>
 ///     Turns its head to an angle: while driven, toward the limit in that direction, at its speed; otherwise back to

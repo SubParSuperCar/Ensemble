@@ -107,8 +107,8 @@ start in place.
 | `Scripts/Players/`                  | Characters, with `Impl/PlayerHandle.Seating.cs`: sitting, following a seat,    |
 |                                     | and standing up                                                                |
 | `Common/Input/InputState.cs`        | The keys assets can bind, and a controller's pressed ones as a mask            |
-| `build_assets/`                     | The asset scenes, with asset scripts beside them (`Advanced/Suspension.cs`,    |
-|                                     | `Advanced/Piston.cs`, `Advanced/Hinges/`, `Advanced/Thrusters/`, and others)   |
+| `build_assets/`                     | The asset scenes, with asset scripts beside them (`Mechanics/Hinges/`,         |
+|                                     | `Mechanics/PrismaticJoints/`, `Mechanics/Thrusters/`, and others)              |
 | `shaders/helix.gdshader`            | The spring coil (a helix)                                                      |
 
 ## 2. Principles
@@ -132,7 +132,7 @@ start in place.
 ### Where asset scripts live
 
 - Engine-provided, reusable components stay in `Scripts/Assets/Components/` (`Paintable`, `Seat`, and `Airfoil`).
-- Asset-specific scripts sit beside their scene in `build_assets/`: `build_assets/Advanced/Suspension.tscn` and
+- Asset-specific scripts sit beside their scene in `build_assets/`: `Mechanics/PrismaticJoints/Suspension.tscn` and
   `Suspension.cs`. Godot requires a script's file name to match its class, and asset scenes are PascalCase **(D1)**, so
   every `X.cs` pairs with its `X.tscn`. `AssetManager` only registers scenes, so the scripts don't disturb its scan.
 - `EnsembleGame.csproj` nests each script under the same-named `.tscn` or `.scn` beside it in the IDE, as `.axaml.cs`
@@ -172,9 +172,9 @@ Baja Builders did it (a model, two parts, and a constraint):
 
 ### Asset scripts and properties
 
-- An asset with behavior subclasses `AssetHandle` in a script beside its scene (`build_assets/Advanced/Suspension.cs`,
-  namespace `EnsembleRoot.BuildAssets.Advanced`). NsDepCop lets nothing outside `EnsembleRoot.BuildAssets` reference an
-  asset script, so the engine never depends on a concrete asset.
+- An asset with behavior subclasses `AssetHandle` in a script beside its scene, in the namespace of its folder (the
+  Suspension's is `EnsembleRoot.BuildAssets.Mechanics.PrismaticJoints`). NsDepCop lets nothing outside
+  `EnsembleRoot.BuildAssets` reference an asset script, so the engine never depends on a concrete asset.
 - **Properties** are the asset's defaults (the handle's `Properties` export), copied into each instance and edited per
   instance through actions (the PropertyTool's, or Lua's). Keys starting with `_` are the engine's (`_colorHex`,
   `_materialId`); the others are the asset's own. Values are booleans, integers, floats, or strings (`CoreVariant`);

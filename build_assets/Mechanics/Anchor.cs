@@ -2,7 +2,7 @@ using EnsembleRoot.Scripts.Assets;
 using EnsembleRoot.Scripts.Creations;
 using Godot;
 
-namespace EnsembleRoot.BuildAssets.Advanced;
+namespace EnsembleRoot.BuildAssets.Mechanics;
 
 public partial class Anchor : AssetHandle, ISimulationTicked, IReplicatedState
 {

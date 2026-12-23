@@ -6,7 +6,7 @@ using Godot;
 // ReSharper disable MemberCanBePrivate.Global
 // ReSharper disable MemberCanBeProtected.Global
 
-namespace EnsembleRoot.BuildAssets.Advanced.Hinges;
+namespace EnsembleRoot.BuildAssets.Mechanics.Hinges;
 
 /// <summary>
 ///     A head turning against its base, driven by a pair of keys at a speed and torque from the instance's properties.

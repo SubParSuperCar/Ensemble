@@ -2,6 +2,7 @@ using EnsembleRoot.Autoloading;
 using EnsembleRoot.Common.Input;
 using EnsembleRoot.GdCore.Plots;
 using EnsembleRoot.Replication.Actions;
+using EnsembleRoot.Scripts.Players;
 using EnsembleRoot.Scripts.Plots.Outlines;
 using EnsembleRoot.Tooling.Tools;
 using Godot;
@@ -103,8 +104,13 @@ public partial class ToolManager : Node, IAutoload
 			HandleHistory(UndoRedo.Undo);
 		else if (@event.IsActionPressed(RedoAction))
 			HandleHistory(UndoRedo.Redo);
-		else if (@event.IsActionPressed(SelectAllAction))
-			_enabledTools.LastOrDefault(static tool => tool.UsesSelection)?.SelectAll();
+		else if (
+			@event.IsActionPressed(SelectAllAction) &&
+			_enabledTools.LastOrDefault(static tool => tool.UsesSelection) is { } selectingTool)
+		{
+			selectingTool.SelectAll();
+			CharacterController.ReleaseStep(@event);
+		}
 	}
 
 	private TTool Get<TTool>() where TTool : ToolBase, new() =>

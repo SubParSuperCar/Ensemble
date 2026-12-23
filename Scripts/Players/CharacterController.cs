@@ -74,8 +74,6 @@ public partial class CharacterController : CharacterBody3D
 		else if (!InputSink.IsSunk && Input.IsActionPressed(JumpAction))
 			velocity.Y = MathF.Sqrt(2 * JumpHeight * -GetGravity().Y);
 
-		ReleaseChords();
-
 		var inputDirection = InputSink.IsSunk
 			? Vector2.Zero
 			: Input.GetVector(MoveLeftAction, MoveRightAction, MoveForwardAction, MoveBackwardAction);
@@ -116,6 +114,17 @@ public partial class CharacterController : CharacterBody3D
 		PressOnFloor();
 	}
 
+	/// <summary>
+	///     Takes back the step of a key press that was a shortcut instead (e.g., Ctrl+A), as actions match whatever
+	///     modifiers are held; its key steps again once pressed anew.
+	/// </summary>
+	public static void ReleaseStep(InputEvent press)
+	{
+		foreach (var action in MoveActions)
+			if (press.IsAction(action))
+				Input.ActionRelease(action);
+	}
+
 	private void PressOnFloor()
 	{
 		if (!IsOnFloor())
@@ -136,16 +145,4 @@ public partial class CharacterController : CharacterBody3D
 	}
 
 	private bool IsFloorNormal(Vector3 normal) => normal.AngleTo(UpDirection) <= FloorMaxAngle + FloorAngleThreshold;
-
-	// Actions match whatever modifiers are held, but a key pressed with Ctrl (Cmd on macOS) is a shortcut (e.g.,
-	// Ctrl+A), not a step, so its action stays released until pressed again
-	private static void ReleaseChords()
-	{
-		if (!Input.IsKeyPressed(Key.Ctrl) && !Input.IsKeyPressed(Key.Meta))
-			return;
-
-		foreach (var action in MoveActions)
-			if (Input.IsActionJustPressed(action))
-				Input.ActionRelease(action);
-	}
 }

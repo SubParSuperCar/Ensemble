@@ -88,8 +88,11 @@ spawns, the joints take over. `build_assets/Mechanics/Hinges/FreeHinge.tscn` doe
 Leave a small gap between the pieces a joint links, or they weld into one body and the joint is skipped (the log says
 so).
 
+A piece that should never bump into anything while live, such as a hinge's head, goes on the Query Only physics layer
+alone, with an empty mask. Tools still find it, and it still welds and weighs what it did.
+
 An asset whose behavior depends on its properties or on keys needs a script: a class deriving from `AssetHandle`, beside
-its scene. `Suspension.cs` and `Hinges/Motor.cs` are the examples to follow.
+its scene. `PrismaticJoints/Suspension.cs` and `Hinges/Motor.cs` are the examples to follow.
 
 ## Testing In-Game
 

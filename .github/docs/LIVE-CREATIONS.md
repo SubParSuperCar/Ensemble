@@ -165,6 +165,10 @@ Baja Builders did it (a model, two parts, and a constraint):
   everything on its two assemblies from colliding, not just its pieces. Every joint so far turns it off: the
   Suspension's plates never touch, and a hinge's pieces keep a clearance (D16). Per-piece exclusion, for pieces that
   must touch, is on the roadmap.
+- A piece authored on the Query Only layer (the hinges' heads) welds, weighs, and is found by the tools' rays and by
+  placement like any other, but nothing collides with it while live. Layers are per body and an assembly is one body,
+  so its colliders are left out of the assembly instead. Rays therefore pass through a live head too, though not
+  through what is built on it.
 - If a loop of welds puts both of a joint's pieces in one assembly, the joint would link a body to itself; it's skipped
   with a warning, as BB builds simply locked up.
 - `AssetManager` warns at startup about anything spawning would ignore: bodies other than `AssetPiece` children, joints
@@ -429,10 +433,10 @@ Measured in a prototype with the game's physics settings; each point is what an 
   between base and plate on every peer, as a suspension's coil does.
 - **Anchors** hold their assembly frozen with an `OwnershipFlag`, so several on one assembly don't undo each other. A
   frozen assembly counts as at rest, so it streams only keepalives. Whether it's switched on is an asset state.
-- **Pieces keep a clearance (D16):** a motor's head and base stay collidable, with a little more than Jolt's contact
-  margin between them, so everything else on their assemblies still collides. The clearance held through a heavy impact
-  with no contact between them. A head can be small or light, but not massless: a lone massless assembly stays frozen,
-  and light heads held up as well as heavy ones.
+- **Pieces keep a clearance (D16):** a motor's joint lets its two assemblies collide, with a little more than Jolt's
+  contact margin between its head and base, so they never weld or touch while everything else on their assemblies still
+  collides. The head itself is query-only, so it never scrapes on what surrounds it either. A head can be small or
+  light, but not massless: a lone massless assembly stays frozen, and light heads held up as well as heavy ones.
 - **Skid steering** needs torque beyond what the wheels' grip resists sideways, or the two sides just stall against each
   other, so it favors high torque limits and short wheelbases.
 - **Rigid cars flip on sharp bumps,** and bouncy wheels flip sooner, so real driving needs suspension.

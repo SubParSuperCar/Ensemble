@@ -70,7 +70,8 @@ public partial class Assembly : RigidBody3D
 	}
 
 	/// <summary>
-	///     Adopts a piece's body as a child, registers the piece's colliders as shapes, and weighs it into the body.
+	///     Adopts a piece's body as a child, registers the piece's colliders as shapes, and weighs it into the body. A
+	///     query-only piece adds no shapes, so nothing collides with it, as layers are per body rather than per shape.
 	///     The body is a handle for piece 0, placed at <paramref name="handleTransform" /> (in this body's space), or
 	///     else an <see cref="AssetPiece" />, placed where it sits relative to that handle.
 	/// </summary>
@@ -88,13 +89,14 @@ public partial class Assembly : RigidBody3D
 		body.Transform = transform;
 		AddChild(body);
 
-		foreach (var (shape, colliderTransform) in GAssetManager.GetColliders(assetId, piece))
-		{
-			var owner = CreateShapeOwner(body);
+		if (body.CollisionLayer is not PhysicsLayers.QueryOnly)
+			foreach (var (shape, colliderTransform) in GAssetManager.GetColliders(assetId, piece))
+			{
+				var owner = CreateShapeOwner(body);
 
-			ShapeOwnerAddShape(owner, shape);
-			ShapeOwnerSetTransform(owner, handleTransform * colliderTransform);
-		}
+				ShapeOwnerAddShape(owner, shape);
+				ShapeOwnerSetTransform(owner, handleTransform * colliderTransform);
+			}
 
 		foreach (var bounds in GAssetManager.GetColliderBounds(assetId, piece))
 			_bounds = _bounds?.Merge(handleTransform * bounds) ?? handleTransform * bounds;

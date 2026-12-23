@@ -138,16 +138,16 @@ public partial class AssetHandle : StaticBody3D
 		return volume > 0 ? (volume, moment / volume) : default;
 	}
 
-	/// <summary>Puts the handle's body and its pieces' bodies on a collision layer and mask.</summary>
-	public void SetCollision(uint layer, uint mask)
+	/// <summary>
+	///     Puts the handle's body and its pieces' bodies on a collision layer, or on another where they were authored on
+	///     <see cref="PhysicsLayers.QueryOnly" />.
+	/// </summary>
+	public void SetCollisionLayers(uint layer, uint queryOnlyLayer)
 	{
-		CollisionLayer = layer;
-		CollisionMask = mask;
-
-		foreach (var piece in Pieces)
+		foreach (var body in Pieces.Prepend<CollisionObject3D>(this))
 		{
-			piece.CollisionLayer = layer;
-			piece.CollisionMask = mask;
+			body.CollisionLayer = body.CollisionLayer is PhysicsLayers.QueryOnly ? queryOnlyLayer : layer;
+			body.CollisionMask = 0;
 		}
 	}
 

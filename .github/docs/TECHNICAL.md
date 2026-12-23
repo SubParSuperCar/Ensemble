@@ -555,7 +555,8 @@ where the difference is small.
   spot and omni light shadows (an empty shadow atlas), and lighting itself (the unshaded debug draw), and renders 3D at
   `render_scale` (e.g., `0.5`) if given.
 - **Jolt physics** at 120 ticks per second on its own thread, with physics interpolation. Layers: 1 World, 2 Character,
-  3 Static Instances, and 4 Dynamic Instances (`Constants.PhysicsLayers`). Nodes moved between physics ticks
+  3 Static Instances, 4 Dynamic Instances, and 5 Query Only (`Constants.PhysicsLayers`), which holds pieces that rays
+  and other queries find but nothing collides with, such as a hinge's head. Nodes moved between physics ticks
   (highlights, the placement preview, other players' characters) opt out of interpolation. Its Baumgarte factor (how
   much of a constraint's error each step corrects) is 0.5, up from 0.2: with 0.2, a hard knock left jointed pieces
   (e.g., a stack of suspensions) bent, as Jolt put them to sleep before their joints had pulled them straight.

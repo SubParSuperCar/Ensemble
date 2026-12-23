@@ -69,7 +69,7 @@ public partial class PlotHandle
 	private AssetHandle AddStaticInstance(GdInstance instance)
 	{
 		var handle = CreateHandle(instance);
-		handle.SetCollision(PhysicsLayers.StaticInstances, 0);
+		handle.SetCollisionLayers(PhysicsLayers.StaticInstances, PhysicsLayers.QueryOnly);
 
 		_staticInstances.AddChild(handle);
 		_handlesByInstanceId.Add(instance.Id, handle);

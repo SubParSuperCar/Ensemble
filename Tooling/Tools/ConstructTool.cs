@@ -274,7 +274,7 @@ public partial class ConstructTool : ToolBase
 
 		_preview = packed.Instantiate<AssetHandle>();
 		_preview.Name = "Preview";
-		_preview.SetCollision(0, 0);
+		_preview.SetCollisionLayers(0, 0);
 		_preview.InputRayPickable = false;
 		_preview.PhysicsInterpolationMode = PhysicsInterpolationModeEnum.Off;
 		_preview.Visible = false;

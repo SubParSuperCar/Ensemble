@@ -40,7 +40,7 @@ public partial class HoverThruster : AssetHandle, ISimulationTicked, IReplicated
 	private const int PowerSteps = 1 << 12;
 
 	private const uint SensedLayers =
-		PhysicsLayers.World | PhysicsLayers.StaticInstances | PhysicsLayers.DynamicInstances;
+		PhysicsLayers.World | PhysicsLayers.StaticInstances | PhysicsLayers.DynamicInstances | PhysicsLayers.QueryOnly;
 
 	private readonly List<Assembly> _skipped = [];
 

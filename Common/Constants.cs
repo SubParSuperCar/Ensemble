@@ -99,6 +99,9 @@ public static class Constants
 		public const uint Character = 1 << 1;
 		public const uint StaticInstances = 1 << 2;
 		public const uint DynamicInstances = 1 << 3;
+
+		/// <summary>For what rays and other queries find, but nothing collides with (e.g., a hinge's head).</summary>
+		public const uint QueryOnly = 1 << 4;
 	}
 
 	/// <summary>One transfer channel per unreliable stream, since a channel drops what arrives out of order.</summary>

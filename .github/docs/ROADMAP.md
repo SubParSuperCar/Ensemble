@@ -14,7 +14,8 @@ The tool suite, in rough intended order of implementation.
 
 - [x] DestructTool (Delete) - remove instances from the local plot
     - [x] (S) SolidHighlight, a flat-color variant of AxialHighlight, red for destruct
-    - [x] (S) Raycast collision mask - the tools' rays hit World and Static Instances only, never characters
+    - [x] (S) Raycast collision mask - the tools' rays hit World, Static Instances, and Query Only, never
+      characters
     - [x] (S) "Clear All" toolbar button - visible only with DestructTool on, owner, not spawned; disabled at 0
       instances; double-click to confirm; disables DestructTool after use; undoable like any tool edit
     - [x] (M) Multi-selection - `Shift`-click to toggle, click a selected instance to delete them all, bulk
@@ -333,7 +334,7 @@ Avalonia + Estragonia. MVVM, NavigatorService, ViewLocatorService in place.
   NavigatorService, Lua value formatting
 - [x] (S) Sessions/Impl gdignored; Sentinels dependency removed
 - [x] (S) NsDepCop - namespace dependency rules between subsystems, enforced as build warnings
-- [x] (S) Dedicated 3D physics layers - World, Character, Static Instances, and Dynamic Instances
+- [x] (S) Dedicated 3D physics layers - World, Character, Static Instances, Dynamic Instances, and Query Only
 - [ ] (M) Project folder reorg - Scripts/ has many single-file folders, while others fill up (Ui/Impl/Controls,
   Scripts/Plots/Impl, Scripts/Creations/Impl, Ui/Impl/Views/Game); regroup them by what they do, in Rider, so
   namespaces and the scenes' script paths follow

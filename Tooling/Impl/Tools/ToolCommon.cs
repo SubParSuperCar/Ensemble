@@ -12,7 +12,9 @@ internal static class ToolCommon
 	public const string AffirmSound = "affirm";
 	public const string DissentSound = "dissent";
 
-	private const uint SelectableLayers = PhysicsLayers.World | PhysicsLayers.StaticInstances;
+	private const uint SelectableLayers =
+		PhysicsLayers.World | PhysicsLayers.StaticInstances | PhysicsLayers.QueryOnly;
+
 	private const string SoundBus = "master";
 
 	public static readonly StringName CancelAction = "ui_cancel";

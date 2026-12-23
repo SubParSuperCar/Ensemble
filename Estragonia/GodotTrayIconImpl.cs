@@ -20,8 +20,8 @@ internal sealed class GodotTrayIconImpl : ITrayIconImpl, INativeMenuExporter
 	// Native menus show their icons unscaled
 	private const int MenuIconSize = 16;
 
-	private readonly List<NativeMenuItemBase> _items = [];
 	private readonly StatusIndicator _indicator;
+	private readonly List<NativeMenuItemBase> _items = [];
 	private readonly PopupMenu _popup;
 
 	public GodotTrayIconImpl()
@@ -35,6 +35,18 @@ internal sealed class GodotTrayIconImpl : ITrayIconImpl, INativeMenuExporter
 
 		// Deferred, as the root may be busy adding the scene that asks for the icon
 		((SceneTree)Engine.GetMainLoop()).Root.CallDeferred(Node.MethodName.AddChild, _indicator);
+	}
+
+	public void SetNativeMenu(NativeMenu? menu)
+	{
+		_popup.Clear();
+		_items.Clear();
+
+		foreach (var item in menu?.Items ?? [])
+		{
+			AddItem(item, _items.Count);
+			_items.Add(item);
+		}
 	}
 
 	public INativeMenuExporter MenuExporter => this;
@@ -51,18 +63,6 @@ internal sealed class GodotTrayIconImpl : ITrayIconImpl, INativeMenuExporter
 	public void SetToolTipText(string? text) => _indicator.Tooltip = text ?? string.Empty;
 
 	public void SetIsVisible(bool visible) => _indicator.Visible = visible;
-
-	public void SetNativeMenu(NativeMenu? menu)
-	{
-		_popup.Clear();
-		_items.Clear();
-
-		foreach (var item in menu?.Items ?? [])
-		{
-			AddItem(item, _items.Count);
-			_items.Add(item);
-		}
-	}
 
 	public void Dispose() => _indicator.QueueFree();
 

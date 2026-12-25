@@ -296,6 +296,11 @@ Known hard parts:
   under Sky3D and the ocean) in place of the flat test terrain; the plots sit on its central meadow
 - [ ] (S) Underwater camera - fog, tint, and muffled sound while the camera is below the sea, faded in by a map script
   beside `tunnel_lighting.gd`, which does the same for the tunnel's light
+- [ ] (M) A lighter ocean for modest GPUs - the frame rate halves on an entry-level Mac when the ocean fills the screen.
+  Measure there first: the see-through water (its screen and depth reads, which also make it transparent) against the
+  waves' normals, and against rendering the 3D view below full resolution and upscaling it, which helps everywhere.
+  Whatever wins becomes a quality setting between full and `perf_mod()`, picked by measured frame rate rather than by
+  GPU name, and never overriding the player's own choice
 - [ ] (L) A real map, built with Unibuilder
 - [ ] (L) Speaker asset (and/or a music player widget) - plays audio to nearby players. Open problems: moderating
   inappropriate audio, replicating playback, and storing / fetching the audio in the first place

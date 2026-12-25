@@ -29,7 +29,8 @@ public partial class Logger : Node, IAutoload
 	private static readonly string HeaderHookReference =
 		$"{typeof(Hooks).FullName}::{nameof(Hooks.Header)}, {typeof(Hooks).Assembly.GetName().Name}";
 
-	// Matches LogSink's layout, but strings render unquoted; themes only apply when the output isn't redirected
+	// Matches LogSink's layout, but strings render unquoted; themes only apply when the output isn't redirected. An
+	// exception ends its own last line.
 	private static readonly ExpressionTemplate ConsoleFormatter = new(
 		"[{@t:HH:mm:ss.fff}] [{@l:u3}] {@m}\n{#if @x is not null}{@x}{#end}" +
 		$"{{#if {NativeFrames.PropertyName} is not null}}Native frames:\n{{{NativeFrames.PropertyName}}}\n{{#end}}",
@@ -201,8 +202,8 @@ public partial class Logger : Node, IAutoload
 		try
 		{
 			return YesNoDialog.Ask(
-				"Ensemble Settings Defaults Changed",
-				$"This version of Ensemble ships a newer default {AppSettingsJson} than the one in your user " +
+				$"{GameName} Settings Defaults Changed",
+				$"This version of {GameName} ships a newer default {AppSettingsJson} than the one in your user " +
 				"data directory, which has been edited or is from an older version.\n\n" +
 				"Replace yours with the new defaults? Your current file will be kept as a .bak backup.\n" +
 				"You will not be asked again until the defaults change.",

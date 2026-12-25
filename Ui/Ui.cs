@@ -45,7 +45,7 @@ public partial class Ui : Control
 	public const double ProcessInterval = 1 / 120d;
 #endif
 
-	public static readonly StringName ProcessTimeMonitor = "Ensemble/Time/UIProcess";
+	public static readonly StringName ProcessTimeMonitor = $"{GameName}/Time/UIProcess";
 
 	private static bool _isAntialiased = true;
 
@@ -108,7 +108,7 @@ public partial class Ui : Control
 		catch (Exception exception)
 		{
 			var message = Main.FormatFailureMessage(
-				"Ensemble UI failed to load", exception, "Ensemble UI may not appear.");
+				$"{GameName} UI failed to load", exception, $"{GameName} UI may not appear.");
 
 			if (!Main.AskUser("UI Load Failed", message))
 				Main.FailFast(exception);
@@ -181,7 +181,7 @@ public partial class Ui : Control
 	private static TextBlock CreateLoadingScreen() =>
 		new()
 		{
-			Text = "Loading Ensemble's Autoloads\u2026\nThis shouldn't take long.",
+			Text = $"Loading {GameName}'s Autoloads\u2026\nThis shouldn't take long.",
 			FontFamily = new FontFamily("sans-serif"),
 			FontWeight = FontWeight.Regular,
 			FontSize = 48,
@@ -214,7 +214,7 @@ public partial class Ui : Control
 	private static void OnAvaloniaUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs args)
 	{
 		args.Handled = true;
-		Log.Error(args.Exception, "Ensemble mitigated an unhandled exception in Avalonia");
+		Log.Error(args.Exception, GameName + " mitigated an unhandled exception in Avalonia");
 	}
 
 	private void OnHostProcessing(double delta)
@@ -320,7 +320,8 @@ public partial class Ui : Control
 		catch (Exception exception)
 		{
 			var message = Main.FormatFailureMessage(
-				"Ensemble UI failed to swap to the real UI", exception, "Ensemble UI may not appear as the real UI.");
+				$"{GameName} UI failed to swap to the real UI", exception,
+				$"{GameName} UI may not appear as the real UI.");
 
 			if (!Main.AskUser("UI Swap Failed", message))
 				Main.FailFast(exception);

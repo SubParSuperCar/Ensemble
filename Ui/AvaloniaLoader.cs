@@ -73,7 +73,7 @@ public partial class AvaloniaLoader : Node
 		catch (Exception exception)
 		{
 			var message = Main.FormatFailureMessage(
-				"Avalonia UI failed to configure", exception, "Ensemble UI may not appear.");
+				"Avalonia UI failed to configure", exception, $"{GameName} UI may not appear.");
 
 			if (!Main.AskUser("Avalonia UI Config Failed", message))
 				Main.FailFast(exception);

@@ -159,8 +159,8 @@ public partial class Main : Node
 			TinyDialogs.Beep();
 
 			TinyDialogs.NotifyPopup(
-				NotificationIconType.Error, "Ensemble Crashed",
-				"Ensemble crashed. Please contact the developer(s) or review the logs. " +
+				NotificationIconType.Error, $"{GameName} Crashed",
+				$"{GameName} crashed. Please contact the developer(s) or review the logs. " +
 				"Run the game in a console (Command Prompt, PowerShell, Terminal, etc.) to view stdout/stderr.");
 		}
 		catch (Exception exception)
@@ -186,10 +186,10 @@ public partial class Main : Node
 		if (e.ExceptionObject is Exception exception)
 			Log.Fatal(
 				exception,
-				"Ensemble intercepted an unhandled exception (IsTerminating={IsTerminating})", e.IsTerminating);
+				GameName + " intercepted an unhandled exception (IsTerminating={IsTerminating})", e.IsTerminating);
 		else
 			Log.Fatal(
-				"Ensemble intercepted an unhandled exception (IsTerminating={IsTerminating}):\n{Exception}",
+				GameName + " intercepted an unhandled exception (IsTerminating={IsTerminating}):\n{Exception}",
 				e.IsTerminating, e.ExceptionObject);
 
 		if (e.IsTerminating)
@@ -199,7 +199,7 @@ public partial class Main : Node
 	private static void OnUnobservedTaskException(object? _, UnobservedTaskExceptionEventArgs e)
 	{
 		e.SetObserved();
-		Log.Error(e.Exception, "Ensemble mitigated an unobserved task exception");
+		Log.Error(e.Exception, GameName + " mitigated an unobserved task exception");
 	}
 
 	private static void OnAutoloadFailed(AutoloadDefinition definition, AutoloadLoadStage stage, Exception exception)
@@ -219,7 +219,7 @@ public partial class Main : Node
 			{
 				var message = FormatFailureMessage(
 					$"Failed to load the {definition.Type.Name} autoload during the {stage} stage", exception,
-					"Ensemble may be left in an unstable or partially initialized state.");
+					$"{GameName} may be left in an unstable or partially initialized state.");
 
 				if (!AskUser("Autoload Initialization Failed", message))
 					FailFast(exception);
@@ -255,7 +255,7 @@ public partial class Main : Node
 
 		try
 		{
-			if (await ConfirmEndingSessionAsync("Quit Ensemble?", "Quitting").ConfigureAwait(true))
+			if (await ConfirmEndingSessionAsync($"Quit {GameName}?", "Quitting").ConfigureAwait(true))
 				Quit();
 		}
 		finally

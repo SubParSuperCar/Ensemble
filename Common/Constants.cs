@@ -8,6 +8,9 @@ namespace EnsembleRoot.Common;
 
 public static class Constants
 {
+	/// <remarks>Constant, unlike the version, so log message templates can name the game.</remarks>
+	public const string GameName = "Ensemble";
+
 	public const string ResourceScheme = "res://";
 	public const string UserScheme = "user://";
 	public const string HttpsScheme = "https://";

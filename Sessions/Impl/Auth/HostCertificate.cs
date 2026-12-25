@@ -9,7 +9,7 @@ namespace EnsembleRoot.Sessions.Auth;
 public static class HostCertificate
 {
 	private const int KeySize = 2048;
-	private const string IssuerName = "CN=Ensemble Host";
+	private const string IssuerName = $"CN={GameName} Host";
 
 	// UTC (YYYYMMDDhhmmss), open-ended so a pinned certificate never needs renewing
 	private const string NotBefore = "20000101000000";

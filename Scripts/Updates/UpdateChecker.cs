@@ -45,8 +45,8 @@ public partial class UpdateChecker : Node, IAutoload
 		try
 		{
 			var isAccepted = YesNoDialog.Ask(
-				"Ensemble Update Available",
-				$"Ensemble v{latest} is available (you have v{current}).\n\n" +
+				$"{GameName} Update Available",
+				$"{GameName} v{latest} is available (you have v{current}).\n\n" +
 				"Open its release page to download it?\nYou will not be asked again for this version.",
 				MessageBoxIconType.Question, true);
 
@@ -73,7 +73,7 @@ public partial class UpdateChecker : Node, IAutoload
 			}
 
 			using var request = new HttpRequestMessage(HttpMethod.Get, LatestReleaseApiUrl);
-			request.Headers.UserAgent.Add(new ProductInfoHeaderValue("Ensemble", current.ToString()));
+			request.Headers.UserAgent.Add(new ProductInfoHeaderValue(GameName, current.ToString()));
 			request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
 
 			using var response = await Http.Client.SendAsync(request, _cts.Token).ConfigureAwait(true);

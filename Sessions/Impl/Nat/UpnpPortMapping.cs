@@ -16,8 +16,6 @@ namespace EnsembleRoot.Sessions.Nat;
 /// </remarks>
 public sealed class UpnpPortMapping(int port) : IAsyncDisposable
 {
-	private const string Description = "Ensemble";
-
 	private static readonly TimeSpan Lease = TimeSpan.FromHours(1);
 
 	// A third of the lease, so the mapping outlives two failed renewals in a row
@@ -131,7 +129,7 @@ public sealed class UpnpPortMapping(int port) : IAsyncDisposable
 
 	private Upnp.UpnpResult AddMapping()
 	{
-		var result = (Upnp.UpnpResult)_upnp.AddPortMapping(port, desc: Description, duration: _leaseSeconds);
+		var result = (Upnp.UpnpResult)_upnp.AddPortMapping(port, desc: GameName, duration: _leaseSeconds);
 		_isMapped |= result is Upnp.UpnpResult.Success;
 
 		return result;

@@ -27,7 +27,7 @@ public sealed partial class MainView : UserControl, IViewFor<MainViewModel>
 		_hoverTimer.Tick += OnHoverTimerTick;
 
 		Watermark.Text =
-			$"\"Ensemble\" (v{GameVersion}) ({(BuildInfo.IsNativeAot ? "AOT" : "JIT")})\n" +
+			$"\"{GameName}\" (v{GameVersion}) ({(BuildInfo.IsNativeAot ? "AOT" : "JIT")})\n" +
 			$"Built: {BuildInfo.BuildTime}\n" +
 			"By: @SubParSuperCar & Contributors\n" +
 			$"At: {GitHubRepoUrl[HttpsScheme.Length..]}";

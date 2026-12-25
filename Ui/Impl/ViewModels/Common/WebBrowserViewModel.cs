@@ -35,7 +35,7 @@ public sealed partial class WebBrowserViewModel : ViewModelBase, IWidget
 
 	public static WidgetDescriptor Descriptor { get; } = new(WidgetDescriptor.Cells(6, 4, 20, 24))
 	{
-		Description = "Lets you browse the web without leaving Ensemble.",
+		Description = $"Lets you browse the web without leaving {GameName}.",
 		MinSize = new Size(512, 384)
 	};
 

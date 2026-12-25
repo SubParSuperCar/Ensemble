@@ -127,8 +127,8 @@ Everyone must run the same version. Dedicated servers, moderation, chat, and the
 | Start (or restart) single-player game | `Esc` (outside multiplayer; restarting discards the build) |
 
 While you control a creation, any key it binds drives it instead of doing what's above. The camera also zooms with `-`
-`=` and `Page Down` `Page Up`, and most actions have gamepad bindings. The console's `help()` lists everything else it
-can do.
+`=`, `Page Down` `Page Up`, and a trackpad's two-finger scroll or pinch, and most actions have gamepad bindings. The
+console's `help()` lists everything else it can do.
 
 </details>
 

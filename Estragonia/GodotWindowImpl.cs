@@ -691,6 +691,7 @@ internal sealed class GodotWindowImpl : IWindowImpl
 			{
 				InputEventMouseMotion motion => _owner._topLevelImpl.OnMouseMotion(motion, Time.GetTicksMsec()),
 				InputEventMouseButton button => _owner._topLevelImpl.OnMouseButton(button, Time.GetTicksMsec()),
+				InputEventPanGesture pan => _owner._topLevelImpl.OnPanGesture(pan, Time.GetTicksMsec()),
 				InputEventScreenTouch touch => _owner._topLevelImpl.OnScreenTouch(touch, Time.GetTicksMsec()),
 				InputEventScreenDrag drag => _owner._topLevelImpl.OnScreenDrag(drag, Time.GetTicksMsec()),
 				InputEventKey key => _owner._topLevelImpl.OnKey(key, Time.GetTicksMsec()),

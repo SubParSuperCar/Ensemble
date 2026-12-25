@@ -18,6 +18,12 @@ public partial class PopperCam : SpringArm3D
 	private const string Section = "camera";
 	private const string MouseSensitivityKey = "mouse_sensitivity";
 
+	// Godot 4.8 dispatches every gesture twice, so each counts half
+	private const float GestureWeight = 0.5f;
+
+	// What Godot counts as one notch of a wheel that reports pixels
+	private const float PanPixelsPerNotch = 32f;
+
 	private static readonly StringName OrbitAction = "camera_orbit";
 	private static readonly StringName YawLeftAction = "camera_yaw_left";
 	private static readonly StringName YawRightAction = "camera_yaw_right";
@@ -135,6 +141,15 @@ public partial class PopperCam : SpringArm3D
 					}
 
 					break;
+
+				// macOS and Wayland send trackpad scrolling as gestures, not as the wheel
+				case InputEventPanGesture pan:
+					ApplyDollyDelta(GestureWeight * DollyStep * pan.Delta.Y / PanPixelsPerNotch);
+					break;
+
+				case InputEventMagnifyGesture { Factor: > 0 } magnify:
+					ApplyDollyLogDelta(-GestureWeight * MathF.Log(magnify.Factor));
+					break;
 			}
 	}
 
@@ -163,16 +178,13 @@ public partial class PopperCam : SpringArm3D
 	private float GetStrength(StringName action) =>
 		Player?.IsActionTaken(action) is true ? 0 : Input.GetActionStrength(action);
 
-	private void ApplyDollyDelta(float delta)
+	private void ApplyDollyDelta(float delta) =>
+		ApplyDollyLogDelta(delta * MathF.Log(DollyMax / DollyMin) / (DollyMax - DollyMin));
+
+	private void ApplyDollyLogDelta(float logDelta)
 	{
-		var minLog = MathF.Log(DollyMin);
-		var maxLog = MathF.Log(DollyMax);
-		var scale = (maxLog - minLog) / (DollyMax - DollyMin);
-
-		var logLength = Math.Clamp(MathF.Log(MathF.Max(_targetLength, DollyMin)) + delta * scale, minLog, maxLog);
-
-		var length = MathF.Exp(logLength);
-		_targetLength = delta < 0 && length <= DollyMin ? 0 : length;
+		var length = Math.Clamp(MathF.Max(_targetLength, DollyMin) * MathF.Exp(logDelta), DollyMin, DollyMax);
+		_targetLength = logDelta < 0 && length <= DollyMin ? 0 : length;
 	}
 
 	// The user data file is hand-editable, so it's clamped

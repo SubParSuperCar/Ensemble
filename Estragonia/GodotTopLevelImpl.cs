@@ -23,6 +23,9 @@ namespace Estragonia;
 /// <summary>Implementation of Avalonia <see cref="ITopLevelImpl" /> that renders to a Godot texture.</summary>
 internal sealed class GodotTopLevelImpl : ITopLevelImpl
 {
+	// Godot counts 32 pixels as one step of a wheel that reports them, but 4.8 dispatches every gesture twice
+	private const double PanPixelsPerWheelStep = 64.0;
+
 	private static readonly HashSet<GodotTopLevelImpl> Dragging = [];
 	private static readonly GodotLauncher Launcher = new();
 	private readonly IClipboard _clipboard;
@@ -349,6 +352,28 @@ internal sealed class GodotTopLevelImpl : ITopLevelImpl
 				inputEvent.GetRawInputModifiers()
 			);
 		}
+	}
+
+	/// <summary>Scrolls by a trackpad's pan, which macOS and Wayland send instead of wheel steps.</summary>
+	public bool OnPanGesture(InputEventPanGesture inputEvent, ulong timestamp)
+	{
+		FlushPendingDrag();
+
+		if (InputRoot is null || Input is not { } input)
+			return false;
+
+		var args = new RawMouseWheelEventArgs(
+			GodotDevices.GetMouse(inputEvent.Device),
+			timestamp,
+			InputRoot,
+			inputEvent.Position.ToAvaloniaPoint() / RenderScaling,
+			new Vector(-inputEvent.Delta.X, -inputEvent.Delta.Y) / PanPixelsPerWheelStep,
+			inputEvent.GetRawInputModifiers()
+		);
+
+		input(args);
+
+		return args.Handled;
 	}
 
 	public bool OnScreenTouch(InputEventScreenTouch inputEvent, ulong timestamp)

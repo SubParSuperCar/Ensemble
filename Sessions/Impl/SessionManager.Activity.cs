@@ -19,7 +19,8 @@ public partial class SessionManager
 	private void OnInput(InputEvent @event)
 	{
 		if (
-			@event is not (InputEventKey or InputEventMouseButton or InputEventMouseMotion or InputEventJoypadButton
+			@event is not (InputEventKey or InputEventMouseButton or InputEventMouseMotion or InputEventGesture
+			or InputEventJoypadButton
 			or InputEventJoypadMotion { AxisValue: >= ActiveAxisValue or <= -ActiveAxisValue }))
 			return;
 

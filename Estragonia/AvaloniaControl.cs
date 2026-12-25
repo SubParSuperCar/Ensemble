@@ -335,6 +335,7 @@ public class AvaloniaControl : GdControl
 		{
 			InputEventMouseMotion mouseMotion => impl.OnMouseMotion(mouseMotion, Time.GetTicksMsec()),
 			InputEventMouseButton mouseButton => impl.OnMouseButton(mouseButton, Time.GetTicksMsec()),
+			InputEventPanGesture panGesture => impl.OnPanGesture(panGesture, Time.GetTicksMsec()),
 			InputEventScreenTouch screenTouch => impl.OnScreenTouch(screenTouch, Time.GetTicksMsec()),
 			InputEventScreenDrag screenDrag => impl.OnScreenDrag(screenDrag, Time.GetTicksMsec()),
 			InputEventKey key => impl.OnKey(key, Time.GetTicksMsec()),

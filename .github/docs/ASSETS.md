@@ -47,7 +47,8 @@ put it in an end cell instead (the beams do), so players place it from that end.
 
 - Primitive meshes from Godot are fine. Custom models are `OBJ` files in `assets/meshes/`, named in snake case
   (`prism_triangular_right.obj`), at real size (meters), with normals, and as few triangles as the shape allows: a plot
-  may hold a thousand of them.
+  may hold a thousand of them. Those no asset uses yet wait in `assets/meshes/unused/`, which Godot ignores, so builds
+  leave them out; move one up a folder to use it.
 - Give each mesh a `StandardMaterial3D` with per-vertex shading, as the existing assets do. It is a deliberate choice
   for frame rate.
 - Leave the base color white. `Paintable` tints it with the player's color and swaps in the chosen material; list a

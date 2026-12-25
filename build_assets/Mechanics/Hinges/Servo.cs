@@ -22,9 +22,14 @@ public partial class Servo : DrivenHinge
 	// Per second, of the angle left to go. Any higher and the arm chatters, as the motor answers a physics tick late.
 	private const float Gain = 8f;
 
+	// How far past a half turn the angle still counts from the same side. Overshooting a full circle's end mustn't send
+	// the arm all the way around.
+	private const float Overlap = float.Pi / 2;
+
 	// Radians close enough to stop writing to the joint, so that a settled creation can fall asleep
 	private const float SettledAngle = 1 / 512f;
 
+	private float _angle;
 	private Vector3 _axis;
 	private Quaternion _builtRotation;
 	private bool _isHolding;
@@ -59,26 +64,38 @@ public partial class Servo : DrivenHinge
 
 	protected override void Drive(bool isDirectionChanged, in SimulationTick tick)
 	{
-		var angle = GetAngle();
+		UpdateAngle(tick.IsResuming);
+
 		var isHolding = IsOpposed || (Direction is 0 && !_returnsToCenter);
 
 		// What it held before another peer simulated it may have moved since
 		if (isHolding && (!_isHolding || tick.IsResuming))
-			_target = angle;
+			_target = _angle;
 
 		_isHolding = isHolding;
 
 		if (!isHolding)
 			_target = Direction * MathF.Sign(Speed) * _maxAngle;
 
-		var error = Mathf.Wrap(_target - angle, -float.Pi, float.Pi);
+		var error = _target - _angle;
 		var speed = MathF.Abs(Speed);
 
 		SetVelocity(MathF.Abs(error) < SettledAngle ? 0 : Math.Clamp(error * Gain, -speed, speed));
 		SetTorque(Torque, tick.Delta);
 	}
 
-	// How far the head has turned about the hinge since it was built
+	// Counted past a half turn, as a full circle's two ends are the same pose, and only the way there tells them apart
+	private void UpdateAngle(bool isResuming)
+	{
+		var angle = GetAngle();
+
+		_angle = isResuming ? angle : _angle + Mathf.Wrap(angle - _angle, -float.Pi, float.Pi);
+
+		if (MathF.Abs(_angle) > float.Pi + Overlap)
+			_angle -= MathF.CopySign(float.Tau, _angle);
+	}
+
+	// How far the head has turned about the hinge since it was built, within a half turn
 	private float GetAngle()
 	{
 		var relative = (Base.Assembly!.State.Transform.Basis.Inverse() * Head.Assembly!.State.Transform.Basis)

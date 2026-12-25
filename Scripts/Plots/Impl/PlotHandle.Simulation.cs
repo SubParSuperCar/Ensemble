@@ -126,6 +126,9 @@ public partial class PlotHandle
 		_sinceSimulatorHeard = 0d;
 		_sinceInputHeard = 0d;
 
+		// Due at once, as the new simulator hasn't heard which keys are held
+		_sinceInputSent = InputResendInterval;
+
 		if (Creation is null)
 			return;
 

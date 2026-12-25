@@ -98,7 +98,7 @@ public partial class Ui : Control
 				CultureInfo.InvariantCulture, $"Started {nameof(Ui)} in {stopwatch.Elapsed.TotalMilliseconds:F3} ms"));
 
 			RegisterMessages();
-			Tray.Show();
+			Tray.Show(() => _viewModel?.OpenTerminalCommand.Execute(null));
 
 			if (Main.AreAutoloadsLoaded)
 				SwapToRealUi();

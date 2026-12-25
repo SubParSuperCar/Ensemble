@@ -603,7 +603,8 @@ device (Vulkan, or native Metal on macOS) and forwards input, focus, clipboard, 
 - **Messages.** Code outside `Ui` reaches it only through messages (`Common/Messages/`), such as the Lua console
   changing the UI's scale, theme, or anti-aliasing.
 - **Tray icon.** `Tray` is an Avalonia `TrayIcon`, which Estragonia backs with Avalonia's own D-Bus one on Linux (Godot
-  has none there) and with Godot's `StatusIndicator` on Windows and macOS. Desktops without a tray show nothing.
+  has none there) and with Godot's `StatusIndicator` on Windows and macOS. Desktops without a tray show nothing. Its
+  tooltip and menu name the process's ID, which tells several running games apart.
 
 ---
 

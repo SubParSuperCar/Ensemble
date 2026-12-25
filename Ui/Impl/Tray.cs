@@ -1,3 +1,4 @@
+using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
@@ -5,6 +6,7 @@ using Avalonia.Media.Imaging;
 using EnsembleRoot.Ui.ViewModels;
 using Godot;
 using Application = Avalonia.Application;
+using Environment = System.Environment;
 using Geometry = Avalonia.Media.Geometry;
 using Window = Godot.Window;
 
@@ -19,17 +21,23 @@ public static class Tray
 	// The desktop draws the menu, light or dark, and this stands out on both
 	private static readonly IImmutableSolidColorBrush MenuIconBrush = Brushes.Gray;
 
-	public static void Show()
+	public static void Show(Action openConsole)
 	{
+		// Several running games' icons look alike
+		var processId = Environment.ProcessId.ToString(CultureInfo.InvariantCulture);
+
 		var icon = new TrayIcon
 		{
-			ToolTipText = "Ensemble",
+			ToolTipText = $"{GameName} (PID {processId})",
 			Icon = MenuHomeViewModel.Icon is { } bitmap
 				? new WindowIcon(bitmap.CreateScaledBitmap(new PixelSize(IconSize, IconSize)))
 				: null,
 			Menu =
 			[
-				CreateItem("Show Ensemble", "WindowIcon", BringToFront),
+				new NativeMenuItem($"Process ID: {processId}") { IsEnabled = false },
+				new NativeMenuItemSeparator(),
+				CreateItem($"Show {GameName}", "WindowIcon", BringToFront),
+				CreateItem("Open Console", "ConsoleIcon", openConsole),
 				CreateItem("Open User Data Folder", "FolderIcon", OpenUserDataFolder),
 				new NativeMenuItemSeparator(),
 				CreateItem("Quit", "CloseIcon", GMain.RequestQuit)

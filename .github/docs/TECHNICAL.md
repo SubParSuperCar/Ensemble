@@ -761,6 +761,11 @@ content versions leave room to migrate old saves.
   itch.io; a tag with a suffix (`v1.2.3-rc.1`) is a pre-release instead, which skips itch.io and the game's update
   check. `src.yml` publishes source archives, and `cloc.yml` tracks lines of code. Dependabot keeps packages and
   actions current.
+- **When CI fails:** downloads and itch.io pushes retry by themselves, but a failed smoke test never does, as a crash
+  that only happens sometimes is still one. It uploads its logs, and nothing is released until every package builds and
+  passes. "Re-run failed jobs" keeps the packages that did.
+- **Release notes** open with a table of the downloads, and `-jit` ends the JIT build's name, so that it sorts below the
+  builds meant for playing.
 - **Updates:** the game checks GitHub for newer releases on startup and offers each one once.
 
 ---

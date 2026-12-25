@@ -15,13 +15,24 @@ fail() {
 		tail -50 "${log}" >&2
 	done
 
-	echo "Session smoke test failed: ${1}" >&2
+	# Shown on the run's summary, too
+	echo "::error title=Session smoke test::${1}"
 	exit 1
 }
 
-# A capped frame rate makes --quit-after a duration, so the host outlives the client (30 s against 15 s)
-run "${1}" --headless --max-fps 60 --quit-after 1800 -- --port=7777 --password=smoke > host.log 2>&1 &
+# A capped frame rate makes --quit-after a duration, so the host outlives the client (45 s against 15 s)
+run "${1}" --headless --max-fps 60 --quit-after 2700 -- --port=7777 --password=smoke > host.log 2>&1 &
 host=$!
+
+# A client that joins before the host listens fails, and which one starts faster is up to the runner
+waited=0
+
+until grep -qE 'Started "?EnetSession' host.log; do
+	[ "${waited}" -lt 90 ] || fail "the host didn't listen within ${waited} s"
+
+	sleep 1
+	waited=$((waited + 1))
+done
 
 run "${2}" --headless --max-fps 60 --quit-after 900 -- --join=127.0.0.1:7777 --password=smoke --name=Smoke \
 	> client.log 2>&1 || fail "the client exited with ${?}"

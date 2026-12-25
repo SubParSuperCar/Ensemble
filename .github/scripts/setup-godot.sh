@@ -8,14 +8,18 @@ arch="$(uname -m | sed 's/aarch64/arm64/')"
 base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
 name="Godot_v${GODOT_VERSION}-stable_mono_linux"
 
-curl -fsSL -o SHA512-SUMS.txt "${base}/SHA512-SUMS.txt"
+# A download now and then times out, or fails with a status curl doesn't take for a passing one
+download() {
+	curl -fsSL --retry 7 --retry-all-errors --connect-timeout 30 -o "${1}" "${base}/${2}"
+}
 
 fetch() {
-	curl -fsSL -o "${1}" "${base}/${2}"
+	download "${1}" "${2}"
 	[ "$(grep " ${2}\$" SHA512-SUMS.txt | cut -d' ' -f1)" = "$(shasum -a 512 "${1}" | cut -d' ' -f1)" ] ||
 		{ echo "Checksum mismatch: ${2}" >&2; exit 1; }
 }
 
+download SHA512-SUMS.txt SHA512-SUMS.txt
 fetch godot.zip "${name}_${arch}.zip"
 unzip -q godot.zip -d "${HOME}/godot"
 bin="${HOME}/godot/${name}_${arch}/${name}.${arch}"

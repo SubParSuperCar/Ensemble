@@ -136,7 +136,7 @@ match. Run `dmp_inp_map()` for the full input map, including gamepad bindings.
 
 Each platform has a lean ZIP. Windows and Linux have one for `x86_64` and one for Arm devices (`arm64`), such as a
 Raspberry Pi or a Windows laptop on Arm. The `x86_64` and macOS builds also have a `-debug` ZIP that adds symbol files,
-and a much smaller `-server` ZIP to host without playing. The `-jit-x86_64` ZIP is for testing and troubleshooting.
+and a much smaller `-server` ZIP to host without playing. The `-jit` ZIP is for testing and troubleshooting.
 
 To try the latest commit, run the
 [Build Binaries (CI/CD)](https://github.com/SubParSuperCar/Ensemble/actions/workflows/bin.yml) workflow ("Run
@@ -150,9 +150,9 @@ on Arm. Native message boxes aren't available there.
 ### JIT Build
 
 The regular builds are compiled ahead of time with NativeAOT: fast to start and run, but one download per platform. The
-`-jit-x86_64` ZIP instead runs Ensemble's code on the regular .NET runtime, which compiles it just in time (JIT). It is
-slower to start, larger, and **not recommended for playing**, but it bundles both Windows and Linux in one download and
-keeps every assembly and debug symbol as a separate file, which helps with testing and troubleshooting.
+`-jit` ZIP instead runs Ensemble's code on the regular .NET runtime, which compiles it just in time (JIT). It is slower
+to start, larger, and **not recommended for playing**, but it bundles both Windows and Linux (`x86_64`) in one download
+and keeps every assembly and debug symbol as a separate file, which helps with testing and troubleshooting.
 
 It is also a debug build: `F12` opens Avalonia's developer tools, the UI shows render overlays, `Pause` deliberately
 hangs the main thread to test the watchdog, which then ends the game, and single-player starts with test assets and

@@ -117,8 +117,8 @@ snapshots live in `Replication/`, and actions are submitted with `new SetPlotAct
   clients don't verify it yet, so it stops eavesdroppers, not a man in the middle
 - [ ] (S) Host certificate pinning - clients remember a host's certificate on first join and warn if it changes
 - [x] (S) Headless dedicated server - `--headless -- --port=N --password=X --max-clients=N --upnp` (or `--join=HOST:P`)
-- [x] (M) Server-only builds - a `-server` ZIP per platform and for JIT: Godot's dedicated-server export without the UI,
-  tools, Lua console, or their packages
+- [x] (M) Server-only builds - a `-server` ZIP for `x86_64`, macOS, and JIT: Godot's dedicated-server export without
+  the UI, tools, Lua console, or their packages
 - [x] (S) UPnP port forwarding - opt-out host checkbox (remembered), leased + renewed off the main thread, join code
   shown under the player list
 - (WIP) (M) Character replication - position / yaw and the flashlight (`F`, off by default) at 20 Hz, server-relayed,

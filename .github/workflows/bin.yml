@@ -151,6 +151,15 @@ jobs:
           [ ! -d server ] || host=server
           .github/scripts/session-smoke.sh "${host}/${exe}" "out/${exe}"
 
+      - &logs
+        name: Upload logs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-${{ github.job }}-${{ runner.arch }}-${{ github.run_attempt }}
+          path: '*.log'
+          if-no-files-found: ignore
+
       - name: Upload
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -176,13 +185,14 @@ jobs:
         run: |
           set -euo pipefail
           base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
-          curl -fsSL -o godot.zip "${base}/Godot_v${GODOT_VERSION}-stable_mono_macos.arm64.zip"
-          curl -fsSL -o templates.tpz "${base}/Godot_v${GODOT_VERSION}-stable_mono_export_templates.tpz"
-          curl -fsSL -o SHA512-SUMS.txt "${base}/SHA512-SUMS.txt"
+          download() { curl -fsSL --retry 7 --retry-all-errors --connect-timeout 30 -o "${1}" "${base}/${2}"; }
           verify() {
             [ "$(grep " ${2}\$" SHA512-SUMS.txt | cut -d' ' -f1)" = "$(shasum -a 512 "${1}" | cut -d' ' -f1)" ] ||
               { echo "Checksum mismatch: ${2}" >&2; exit 1; }
           }
+          download SHA512-SUMS.txt SHA512-SUMS.txt
+          download godot.zip "Godot_v${GODOT_VERSION}-stable_mono_macos.arm64.zip"
+          download templates.tpz "Godot_v${GODOT_VERSION}-stable_mono_export_templates.tpz"
           verify godot.zip "Godot_v${GODOT_VERSION}-stable_mono_macos.arm64.zip"
           verify templates.tpz "Godot_v${GODOT_VERSION}-stable_mono_export_templates.tpz"
           unzip -q godot.zip -d "${HOME}/godot"
@@ -247,6 +257,8 @@ jobs:
           .github/scripts/session-smoke.sh server/Ensemble.app/Contents/MacOS/Ensemble \
             out/Ensemble.app/Contents/MacOS/Ensemble
 
+      - *logs
+
       - name: Upload
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -291,14 +303,18 @@ jobs:
       - name: Set up Godot
         run: |
           $base = "https://github.com/godotengine/godot-builds/releases/download/$env:GODOT_VERSION-stable"
-          Invoke-WebRequest "$base/Godot_v$env:GODOT_VERSION-stable_mono_$env:GODOT_BUILD.zip" -OutFile godot.zip
-          Invoke-WebRequest "$base/Godot_v$env:GODOT_VERSION-stable_mono_export_templates.tpz" -OutFile templates.tpz
-          Invoke-WebRequest "$base/SHA512-SUMS.txt" -OutFile SHA512-SUMS.txt
-          $sums = Get-Content SHA512-SUMS.txt
           $files = @{
             'godot.zip' = "Godot_v$env:GODOT_VERSION-stable_mono_$env:GODOT_BUILD.zip"
             'templates.tpz' = "Godot_v$env:GODOT_VERSION-stable_mono_export_templates.tpz"
+            'SHA512-SUMS.txt' = 'SHA512-SUMS.txt'
           }
+          # Not Invoke-WebRequest, which doesn't retry a connection that fails
+          foreach ($file in $files.GetEnumerator()) {
+            curl.exe -fsSL --retry 7 --retry-all-errors --connect-timeout 30 -o $file.Key "$base/$($file.Value)"
+            if ($LASTEXITCODE -ne 0) { throw "Failed to download $($file.Value)" }
+          }
+          $files.Remove('SHA512-SUMS.txt')
+          $sums = Get-Content SHA512-SUMS.txt
           foreach ($file in $files.GetEnumerator()) {
             $expected = (($sums | Where-Object { $_.EndsWith("  $($file.Value)") }) -split ' ')[0]
             if ((Get-FileHash $file.Key -Algorithm SHA512).Hash -ne $expected) {
@@ -389,9 +405,13 @@ jobs:
             $found = Select-String -Path smoke.log -Pattern 'Instantiated and added "?WorldHandle' -Quiet
             if (-not $exited -or $process.ExitCode -ne 0 -or -not $found) {
               Get-Content smoke.log, smoke.err.log -Tail 50
-              throw "Smoke test of $dir failed (Exited=$exited, ExitCode=$($process.ExitCode))"
+              $result = "$dir failed (Exited=$exited, ExitCode=$($process.ExitCode), LoadedWorld=$found)"
+              Write-Output "::error title=Smoke test::$result"
+              throw "Smoke test of $result"
             }
           }
+
+      - *logs
 
       - name: Upload
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -444,7 +464,7 @@ jobs:
         run: |
           set -euo pipefail
           cd out
-          zip -6 -ry "../Ensemble-${ID}-jit-x86_64.zip" .
+          zip -6 -ry "../Ensemble-${ID}-x86_64-jit.zip" .
 
       - name: Export server
         timeout-minutes: 30
@@ -459,15 +479,17 @@ jobs:
           test -s server/data_EnsembleGame_windows_x86_64/EnsembleGame.dll
           chmod +x server/Ensemble.x86_64 server/Ensemble.sh
           cd server
-          zip -6 -ry "../Ensemble-${ID}-jit-x86_64-server.zip" .
+          zip -6 -ry "../Ensemble-${ID}-x86_64-jit-server.zip" .
 
       - *smoke-linux
+
+      - *logs
 
       - name: Upload
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Ensemble-${{ env.ID }}-jit-x86_64
-          path: Ensemble-${{ env.ID }}-jit-x86_64*.zip
+          name: Ensemble-${{ env.ID }}-x86_64-jit
+          path: Ensemble-${{ env.ID }}-x86_64-jit*.zip
           if-no-files-found: error
 
   jit-windows:
@@ -484,15 +506,17 @@ jobs:
       - name: Download
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          pattern: Ensemble-*-jit-x86_64
+          pattern: Ensemble-*-x86_64-jit
           merge-multiple: true
 
       - name: Extract
         run: |
-          7z x -oout (Get-ChildItem *-jit-x86_64.zip).FullName > $null
-          7z x -oserver (Get-ChildItem *-jit-x86_64-server.zip).FullName > $null
+          7z x -oout (Get-ChildItem *-x86_64-jit.zip).FullName > $null
+          7z x -oserver (Get-ChildItem *-x86_64-jit-server.zip).FullName > $null
 
       - *smoke-windows
+
+      - *logs
 
   publish:
     name: Publish
@@ -508,6 +532,7 @@ jobs:
       - name: Download
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
+          pattern: Ensemble-*
           path: dist
           merge-multiple: true
 
@@ -517,12 +542,35 @@ jobs:
         run: |
           set -euo pipefail
           cd dist
+          # A missing platform or a damaged file stops the release
+          for platform in windows-x86_64 windows-arm64 linux-x86_64 linux-arm64 macos-universal; do
+            test -s "Ensemble-${GITHUB_REF_NAME}-${platform}.zip"
+          done
+          for zip in *.zip; do unzip -tqq "${zip}"; done
           sha256sum *.zip > SHA256SUMS.txt
+
+          # The notes open with the downloads, as the assets' own list says nothing about which to pick
+          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}"
+          link() { echo "[${1}](${url}/Ensemble-${GITHUB_REF_NAME}-${2}.zip)"; }
+          cat > ../notes.md <<EOF
+          ## Download
+
+          | Your computer | Get this |
+          |---------------|----------|
+          | Windows       | **$(link Windows windows-x86_64)** (or $(link "Windows on Arm" windows-arm64)) |
+          | Linux         | **$(link Linux linux-x86_64)** (or $(link "Linux on Arm" linux-arm64)) |
+          | macOS         | **$(link macOS macos-universal)** |
+
+          - \`-server\` hosts a dedicated server without playing.
+          - \`-debug\` is the same game with symbol files, to read crash logs.
+          - \`-jit\` is a slower build for testing, not playing.
+          EOF
+
           # A tag with a suffix (v1.2.3-rc.1) is a pre-release, which the game's update check and "latest" skip
           prerelease=()
           [[ "${GITHUB_REF_NAME}" != *-* ]] || prerelease=(--prerelease)
           gh release create "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" "${prerelease[@]}" \
-            --title "${GITHUB_REF_NAME}" --generate-notes *.zip SHA256SUMS.txt
+            --title "${GITHUB_REF_NAME}" --notes-file ../notes.md --generate-notes *.zip SHA256SUMS.txt
 
   itch:
     name: Publish to itch.io
@@ -540,13 +588,15 @@ jobs:
       - name: Download
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
+          pattern: Ensemble-*
           path: dist
           merge-multiple: true
 
       - name: Set up Butler
         run: |
           set -euo pipefail
-          curl -fsSL -o butler.zip "https://broth.itch.zone/butler/linux-amd64/${BUTLER_VERSION}/archive/default"
+          curl -fsSL --retry 7 --retry-all-errors --connect-timeout 30 -o butler.zip \
+            "https://broth.itch.zone/butler/linux-amd64/${BUTLER_VERSION}/archive/default"
           echo "${BUTLER_SHA256}  butler.zip" | sha256sum -c -
           unzip -q butler.zip -d "${HOME}/butler"
           chmod +x "${HOME}/butler/butler"
@@ -563,7 +613,13 @@ jobs:
             id="${id%"-${1}.zip"}"
             mkdir -p "itch/${2}"
             unzip -q "${zip}" -d "itch/${2}"
-            "${HOME}/butler/butler" push "itch/${2}" "${ITCH_GAME}:${2}" --userversion "${id#v}"
+            # Pushing again only sends what's missing
+            for attempt in 1 2 3; do
+              "${HOME}/butler/butler" push "itch/${2}" "${ITCH_GAME}:${2}" --userversion "${id#v}" && return
+              echo "::warning title=itch.io::Attempt ${attempt} to push ${2} failed"
+              sleep $((30 * attempt))
+            done
+            return 1
           }
           push linux-x86_64 linux-alpha
           push macos-universal osx-alpha

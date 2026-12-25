@@ -73,7 +73,7 @@ GitHub. Unzip it and run `Ensemble.exe` (Windows), `Ensemble.x86_64` or `Ensembl
 | The platform's ZIP | Playing: Windows and Linux on `x86_64` or `arm64`, and macOS (universal) |
 | `-server`          | Hosting a dedicated server without playing                               |
 | `-debug`           | The same game with symbol files, to read crash logs                      |
-| `-jit-x86_64`      | Testing and troubleshooting, not playing                                 |
+| `-jit`             | Testing and troubleshooting, not playing: it starts and runs slower      |
 
 On startup, Ensemble asks GitHub for the latest release and offers each newer version once. If Discord is running, it
 also shares your activity (e.g., "In the Main Menu" or "Playing Multi-Player") without names or addresses.

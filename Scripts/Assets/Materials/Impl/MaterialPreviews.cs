@@ -50,9 +50,13 @@ public static class MaterialPreviews
 			RotationDegrees = new Vector3(-10, 30, 0), LightEnergy = FillEnergy
 		});
 
+		// The transparent background hides the sky, but metals still reflect it, and would be black without one
 		viewport.AddChild(new WorldEnvironment
 		{
-			Environment = new Environment { BackgroundMode = Environment.BGMode.ClearColor },
+			Environment = new Environment
+			{
+				BackgroundMode = Environment.BGMode.Sky, Sky = new Sky { SkyMaterial = new ProceduralSkyMaterial() }
+			},
 			CameraAttributes = new CameraAttributesPractical()
 		});
 

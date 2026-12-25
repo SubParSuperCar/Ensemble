@@ -26,6 +26,6 @@ script = ExtResource("1_7rgkm")
 MaterialId = 2
 MaterialName = &"Slick Ice"
 Look = SubResource("StandardMaterial3D_dms3b")
-Density = 62.5
+Density = 93.75
 Friction = 0.0
 metadata/_custom_type_script = "uid://ctgp55iclfbsa"

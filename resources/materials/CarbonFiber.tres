@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AssetMaterial" format=3 uid="uid://b0jgw2vgmos2e"]
+
+[ext_resource type="Script" uid="uid://ctgp55iclfbsa" path="res://Scripts/Assets/Materials/AssetMaterial.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://pfd7rgtj7i1k" path="res://assets/images/carbon_fiber_weave.png" id="2_weave"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_carbon"]
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+albedo_texture = ExtResource("2_weave")
+roughness = 0.25
+uv1_scale = Vector3(8, 8, 8)
+uv1_triplanar = true
+
+[resource]
+script = ExtResource("1_script")
+MaterialId = 4
+MaterialName = &"Carbon Fiber"
+Look = SubResource("StandardMaterial3D_carbon")
+Density = 31.25
+Friction = 0.375
+Bounce = 0.375
+metadata/_custom_type_script = "uid://ctgp55iclfbsa"

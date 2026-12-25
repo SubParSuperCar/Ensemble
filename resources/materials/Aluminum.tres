@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AssetMaterial" format=3 uid="uid://dlwou2qaklyve"]
+
+[ext_resource type="Script" uid="uid://ctgp55iclfbsa" path="res://Scripts/Assets/Materials/AssetMaterial.cs" id="1_script"]
+
+[sub_resource type="Gradient" id="Gradient_brush"]
+colors = PackedColorArray(0.75, 0.76, 0.78, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_brush"]
+frequency = 0.25
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_brush"]
+width = 1024
+height = 8
+noise = SubResource("FastNoiseLite_brush")
+color_ramp = SubResource("Gradient_brush")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aluminum"]
+albedo_texture = SubResource("NoiseTexture2D_brush")
+metallic = 1.0
+roughness = 0.375
+uv1_triplanar = true
+
+[resource]
+script = ExtResource("1_script")
+MaterialId = 3
+MaterialName = &"Aluminum"
+Look = SubResource("StandardMaterial3D_aluminum")
+Density = 250.0
+Friction = 0.375
+metadata/_custom_type_script = "uid://ctgp55iclfbsa"

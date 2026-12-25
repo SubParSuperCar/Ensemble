@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="AssetMaterial" format=3 uid="uid://y2wssdiw5sm6"]
+
+[ext_resource type="Script" uid="uid://ctgp55iclfbsa" path="res://Scripts/Assets/Materials/AssetMaterial.cs" id="1_script"]
+
+[sub_resource type="Gradient" id="Gradient_grain"]
+colors = PackedColorArray(0.3, 0.31, 0.33, 1, 0.45, 0.46, 0.48, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_grain"]
+frequency = 0.05
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_grain"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_grain")
+color_ramp = SubResource("Gradient_grain")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tungsten"]
+albedo_texture = SubResource("NoiseTexture2D_grain")
+metallic = 1.0
+uv1_triplanar = true
+
+[resource]
+script = ExtResource("1_script")
+MaterialId = 5
+MaterialName = &"Tungsten"
+Look = SubResource("StandardMaterial3D_tungsten")
+Density = 1000.0
+Bounce = 0.0
+metadata/_custom_type_script = "uid://ctgp55iclfbsa"

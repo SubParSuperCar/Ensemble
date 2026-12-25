@@ -31,7 +31,7 @@ public partial class Logger : Node, IAutoload
 
 	// Matches LogSink's layout, but strings render unquoted; themes only apply when the output isn't redirected
 	private static readonly ExpressionTemplate ConsoleFormatter = new(
-		"[{@t:HH:mm:ss.fff}] [{@l:u3}] {@m}\n{#if @x is not null}{@x}\n{#end}" +
+		"[{@t:HH:mm:ss.fff}] [{@l:u3}] {@m}\n{#if @x is not null}{@x}{#end}" +
 		$"{{#if {NativeFrames.PropertyName} is not null}}Native frames:\n{{{NativeFrames.PropertyName}}}\n{{#end}}",
 		CultureInfo.InvariantCulture, theme: TemplateTheme.Code);
 

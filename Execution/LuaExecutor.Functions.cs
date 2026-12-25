@@ -171,6 +171,13 @@ public static partial class LuaExecutor
 	{
 		foreach (var (function, _, _) in Functions)
 			env[function.Name] = function;
+
+		// Lua's own exits the process under the engine, which aborts it (see quit)
+		env["os"].Read<LuaTable>()["exit"] = new LuaFunction("exit", static (context, _) =>
+		{
+			GMain.Quit();
+			return context.ReturnNothing();
+		});
 	}
 
 	// Building actions need it, and the host explains a rejection only in its own debug log
@@ -277,15 +284,15 @@ public static partial class LuaExecutor
 		return null;
 	}
 
+	private static string WithDefaultExtension(string path, string extension) =>
+		Path.HasExtension(path) ? path : path + extension;
+
 	// A line per file, with its size and modification time
 	private static (string Path, string Files) ListFiles(string directory, string pattern)
 	{
 		var info = new DirectoryInfo(ProjectSettings.GlobalizePath(directory));
 		IEnumerable<FileInfo> files =
 			info.Exists ? info.GetFiles(pattern).OrderBy(static file => file.Name, StringComparer.Ordinal) : [];
-
-	private static string WithDefaultExtension(string path, string extension) =>
-		Path.HasExtension(path) ? path : path + extension;
 
 		var lines = files.Select(static file => string.Create(
 			CultureInfo.InvariantCulture,
@@ -312,10 +319,23 @@ public static partial class LuaExecutor
 		private ValueTask<int> ReturnNothing() => new(context.Return());
 
 		// Euler angles in degrees, like the Godot editor's, each 0 when omitted
-		private Quaternion GetRotationArguments(int index) =>
-			Quaternion.FromEuler(new Vector3(
-				float.DegreesToRadians(context.GetArgumentOrDefault(index, 0f)),
-				float.DegreesToRadians(context.GetArgumentOrDefault(index + 1, 0f)),
-				float.DegreesToRadians(context.GetArgumentOrDefault(index + 2, 0f)))).Normalized();
+		private bool TryGetRotationArguments(int index, out Quaternion rotation)
+		{
+			var degrees = new Vector3(
+				context.GetArgumentOrDefault(index, 0f),
+				context.GetArgumentOrDefault(index + 1, 0f),
+				context.GetArgumentOrDefault(index + 2, 0f));
+
+			rotation = Quaternion.FromEuler(new Vector3(
+				float.DegreesToRadians(degrees.X),
+				float.DegreesToRadians(degrees.Y),
+				float.DegreesToRadians(degrees.Z))).Normalized();
+
+			if (degrees.IsFinite())
+				return true;
+
+			Log.Error("Invalid rotation: {Degrees} (takes finite degrees)", degrees);
+			return false;
+		}
 	}
 }

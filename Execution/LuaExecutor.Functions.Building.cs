@@ -29,7 +29,8 @@ public static partial class LuaExecutor
 			return context.ReturnNothing();
 		}
 
-		var rotation = context.GetRotationArguments(4);
+		if (!context.TryGetRotationArguments(4, out var rotation))
+			return context.ReturnNothing();
 
 		var position = new Vector3(
 			context.GetArgumentOrDefault(1, 0f),

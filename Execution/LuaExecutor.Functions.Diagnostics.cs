@@ -180,19 +180,20 @@ public static partial class LuaExecutor
 
 		var intervals = trace.IntervalsMs;
 		var count = intervals.Count;
+		var averageMs = intervals.Average();
 
 		Log.Information(
 			"Traced {Count} frame(s): {Fps:F1} FPS, {FrameMs:F3} ms per frame (median {MedianMs:F3}, 99th percentile " +
 			"{SlowMs:F3}, worst {WorstMs:F3}); on average {ProcessMs:F3} ms processing, {PhysicsMs:F3} ms in " +
 			"physics, {RenderMs:F3} ms rendering on the CPU, and {GpuMs:F3} ms on the GPU; VSync {Vsync} at " +
 			"{RefreshRate:F0} Hz, max FPS {MaxFps}",
-			count, count / seconds, intervals.Average(), intervals[count / 2], intervals[(int)(count * 0.99)],
+			count, 1000 / averageMs, averageMs, intervals[count / 2], intervals[(int)(count * 0.99)],
 			intervals[^1], trace.ProcessMs, trace.PhysicsMs, trace.RenderMs, trace.GpuMs,
 			DisplayServer.WindowGetVsyncMode(), DisplayServer.ScreenGetRefreshRate(), Engine.MaxFps);
 
 		var workMs = Math.Max(trace.ProcessMs + trace.PhysicsMs + trace.RenderMs, trace.GpuMs);
 
-		if (workMs < intervals.Average() * WaitingShare)
+		if (workMs < averageMs * WaitingShare)
 			Log.Information(
 				"Frames spend most of their time waiting, not working: something paces them, such as VSync, a frame " +
 				"cap, the compositor, or the graphics driver");

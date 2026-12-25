@@ -66,8 +66,10 @@ public static partial class LuaExecutor
 	private static ValueTask<int> set_construct_rot(
 		LuaFunctionExecutionContext context, CancellationToken cancellationToken)
 	{
-		if (GetToolManager(nameof(set_construct_rot)) is { } tools)
-			tools.Construct.SetRotation(context.GetRotationArguments(0));
+		if (
+			GetToolManager(nameof(set_construct_rot)) is { } tools &&
+			context.TryGetRotationArguments(0, out var rotation))
+			tools.Construct.SetRotation(rotation);
 
 		return context.ReturnNothing();
 	}

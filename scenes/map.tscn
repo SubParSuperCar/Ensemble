@@ -11,6 +11,7 @@
 [ext_resource type="Material" uid="uid://ickkffutwcvo" path="res://assets/map/materials/crystal_red.tres" id="9_red"]
 [ext_resource type="PackedScene" uid="uid://d3sr0a7dxfkr8" path="res://addons/terrain_3d/extras/particle_example/Terrain3DParticles.tscn" id="10_grass"]
 [ext_resource type="Material" uid="uid://bbcelt17dhao0" path="res://assets/map/materials/grass_process.tres" id="11_grass_process"]
+[ext_resource type="Script" uid="uid://dvkwbefh101ch" path="res://assets/map/scripts/tunnel_lighting.gd" id="12_lighting"]
 
 [sub_resource type="Gradient" id="Gradient_vr1m7"]
 offsets = PackedFloat32Array(0.2, 1)
@@ -82,6 +83,13 @@ dual_scaling_enabled = true
 macro_variation_enabled = true
 projection_enabled = true
 displacement_sharpness = 0.25
+
+[sub_resource type="Curve3D" id="Curve3D_tunnel"]
+_data = {
+"points": PackedVector3Array(-15.296, 0, -18.642, 15.296, 0, 18.642, -183.09, 1.957, 78.593, -18.911, 0, -14.963, 18.911, 0, 14.963, -131.57, 1.957, 128.95, -23.076, 0, -7, 23.076, 0, 7, -67.128, 1.957, 160.96, -24.077, 0, -1.3365, 24.077, 0, 1.3365, 3.7788, 1.957, 173.69, -23.076, 0, 7, 23.076, 0, -7, 75.025, 1.957, 163.45, -20.287, 0, 13.036, 20.287, 0, -13.036, 140.76, 1.957, 133.99, -15.298, 0, 18.641, 15.298, 0, -18.641, 193.76, 1.957, 85.226),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 7
 
 [node name="Map" type="Node3D" unique_id=1930571466]
 
@@ -169,6 +177,11 @@ transform = Transform3D(4.31956, 5.88829, -1.29353, -3.67086, 1.30662, -6.31041,
 
 [node name="Tunnel" parent="Cave" unique_id=2069504838 instance=ExtResource("6_tunnel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 546.733, 112.043, 468.686)
+
+[node name="Tunnel Lighting" type="Path3D" parent="Cave" unique_id=1038667405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 546.733, 112.043, 468.686)
+curve = SubResource("Curve3D_tunnel")
+script = ExtResource("12_lighting")
 
 [node name="Crystals 1" type="Node3D" parent="Cave" unique_id=1754896001]
 transform = Transform3D(0.567756, 0.0788585, -0.00345403, 0.0729824, -0.514888, 0.241124, 0.0300693, -0.239266, -0.520024, 415.722, 122.719, 611.385)

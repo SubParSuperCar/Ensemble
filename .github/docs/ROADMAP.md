@@ -294,6 +294,8 @@ Known hard parts:
   set of boxes and the same SAT checks the instances use
 - [x] (M) A holdover map - Terrain3D's demo, ported as `map.tscn` (its terrain, grass, rocks, and a crystal-lit tunnel,
   under Sky3D and the ocean) in place of the flat test terrain; the plots sit on its central meadow
+- [ ] (S) Underwater camera - fog, tint, and muffled sound while the camera is below the sea, faded in by a map script
+  beside `tunnel_lighting.gd`, which does the same for the tunnel's light
 - [ ] (L) A real map, built with Unibuilder
 - [ ] (L) Speaker asset (and/or a music player widget) - plays audio to nearby players. Open problems: moderating
   inappropriate audio, replicating playback, and storing / fetching the audio in the first place

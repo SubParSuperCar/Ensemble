@@ -36,7 +36,7 @@ see [**CONTRIBUTING.md**](../CONTRIBUTING.md); for spawned creations in depth, s
 | Layer          | Technology                                                                         |
 |----------------|------------------------------------------------------------------------------------|
 | Engine         | Godot 4.8 (.NET build), Mobile rendering method                                    |
-| Language       | C# 15 on .NET 11; GDScript only inside third-party addons                          |
+| Language       | C# 15 on .NET 11; GDScript only in third-party addons and the map's own scripts    |
 | UI             | Avalonia 12 through a forked Estragonia bridge, MVVM with CommunityToolkit.Mvvm    |
 | Physics        | Jolt, through Godot's built-in integration, at 120 ticks per second                |
 | Networking     | Godot's `SceneMultiplayer` over ENet (DTLS-encrypted), with UPnP port forwarding   |
@@ -551,6 +551,12 @@ where the difference is small.
   allowing for its own opacity. The light the sky casts refreshes over several frames instead of all at once in each,
   as it changes too slowly to tell, and the ocean's waves read their noise from a texture rather than hashing it per
   pixel.
+- **The tunnel.** The terrain casts no shadows, so the sun and sky would light the map's tunnel as if it had no roof. A
+  small script (`assets/map/scripts/`) fades both out as the camera nears the tunnel's path.
+- **Left out, as measured.** Hiding the world behind opaque UI saves too little to pay for the extra pass and its risk
+  of artifacts at the UI's edges. Texture streaming has next to nothing to stream here, as the terrain's texture arrays
+  can't. Godot's separate render thread doesn't work with the UI yet: Estragonia draws and submits to Godot's Vulkan
+  queue from the main thread.
 - **VSync.** Exports use Adaptive (capped at the refresh rate, tearing only below it, to spare laptops' batteries and
   fans); runs from the editor use Mailbox (uncapped without tearing), so performance regressions show.
 - **Shadows.** The sun uses soft shadow filter quality 3 and a 64 m shadow distance, which keeps thin shapes (like the
@@ -779,7 +785,7 @@ content versions leave room to migrate old saves.
 | `Tests/`                | Unit tests for Core, saving, geometry, welds, placement, chat text, and more             |
 | `scenes/`               | The main, world, map, plot, player, and camera scenes                                    |
 | `shaders/`              | Highlight, plot grid, forward-indicator, helix, and static-effect shaders                |
-| `assets/`, `resources/` | Meshes, images, audio, materials, and the map's terrain, models, and textures            |
+| `assets/`, `resources/` | Meshes, images, audio, materials, and the map's terrain, models, textures, and scripts   |
 | `addons/`               | Third-party Godot addons: Terrain3D, Sky3D, Resonate, and the Rider plugin               |
 | `GdIgnore/`             | Build-only code kept from Godot (`PatchExport`)                                          |
 | `Properties/`           | Launch settings and the launch / side-by-side scripts                                    |

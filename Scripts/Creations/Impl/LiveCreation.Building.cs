@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Runtime.InteropServices;
 using EnsembleRoot.Common.Networking;
+using EnsembleRoot.Common.Utils;
 using EnsembleRoot.GdCore.Assets;
 using EnsembleRoot.Scripts.Assets;
 using EnsembleRoot.Scripts.Assets.Components;
@@ -54,7 +55,9 @@ public partial class LiveCreation
 			handle.ConnectJoints();
 		}
 
-		ScaleLightInertias(handles.Values);
+		var links = GetLinks(handles.Values);
+		ScaleLightInertias(links);
+		AddMechanisms(links);
 
 		foreach (var instance in instances)
 		{
@@ -104,19 +107,43 @@ public partial class LiveCreation
 			string.Create(CultureInfo.InvariantCulture, $"({offset.X:F2}, {offset.Y:F2}, {offset.Z:F2})"));
 	}
 
-	// Jolt can't hold a body far lighter than one it's jointed to in place, so its joints bend (e.g., a suspension's
-	// links under a car's body); past a ratio, such a body gets more inertia, in proportion
-	private void ScaleLightInertias(IEnumerable<AssetHandle> handles)
+	private static List<(Joint3D Joint, Assembly A, Assembly B)> GetLinks(IEnumerable<AssetHandle> handles)
 	{
-		var neighbors = new Dictionary<Assembly, (float HeaviestMass, bool IsHeld)>();
+		var links = new List<(Joint3D, Assembly, Assembly)>();
 
 		foreach (var (joint, _, _) in handles.SelectMany(static handle => handle.Joints))
-		{
 			if (
-				joint.GetNodeOrNull<Assembly>(joint.NodeA) is not { } a ||
-				joint.GetNodeOrNull<Assembly>(joint.NodeB) is not { } b)
-				continue;
+				joint.GetNodeOrNull<Assembly>(joint.NodeA) is { } a &&
+				joint.GetNodeOrNull<Assembly>(joint.NodeB) is { } b)
+				links.Add((joint, a, b));
 
+		return links;
+	}
+
+	private void AddMechanisms(List<(Joint3D Joint, Assembly A, Assembly B)> links)
+	{
+		var parents = Enumerable.Range(0, _assemblies.Count).ToArray();
+
+		foreach (var (_, a, b) in links)
+			parents[UnionFind.Find(parents, b.Id)] = UnionFind.Find(parents, a.Id);
+
+		foreach (var group in _assemblies.GroupBy(assembly => UnionFind.Find(parents, assembly.Id)))
+			if (group.ToArray() is { Length: > 1 } assemblies)
+			{
+				_mechanisms.Add(new Mechanism(assemblies));
+				_unreadInertias.AddRange(assemblies);
+			}
+	}
+
+	// Jolt can't hold a body far lighter than one it's jointed to in place, so its joints bend (e.g., a suspension's
+	// links under a car's body); past a ratio, such a body gets more inertia, in proportion
+	private void ScaleLightInertias(List<(Joint3D Joint, Assembly A, Assembly B)> links)
+	{
+		var neighbors = new Dictionary<Assembly, (float HeaviestMass, bool IsHeld)>();
+		var count = 0;
+
+		foreach (var (joint, a, b) in links)
+		{
 			AddNeighbor(a, b, joint);
 			AddNeighbor(b, a, joint);
 		}
@@ -129,13 +156,11 @@ public partial class LiveCreation
 				continue;
 
 			assembly.InertiaScale = scale;
-			_unscaledInertias.Add(assembly);
+			count++;
 		}
 
-		if (_unscaledInertias.Count > 0)
-			Log.Debug(
-				"Gave {Count} light jointed assemblies of plot {PlotId} more inertia",
-				_unscaledInertias.Count, Plot.Id);
+		if (count > 0)
+			Log.Debug("Gave {Count} light jointed assemblies of plot {PlotId} more inertia", count, Plot.Id);
 
 		return;
 

@@ -4,9 +4,13 @@ namespace EnsembleRoot.Scripts.Creations;
 
 public partial class Assembly
 {
-	private Vector3 _force;
 	private BodyState? _state;
-	private Vector3 _torque;
+
+	/// <summary>The sum of this tick's forces so far, in world space.</summary>
+	internal Vector3 Force { get; private set; }
+
+	/// <summary>The sum of this tick's torques so far, about the center of mass, in world space.</summary>
+	internal Vector3 Torque { get; private set; }
 
 	/// <summary>
 	///     The body's motion this physics tick, read from the engine at most once per tick, so assets that ask for it
@@ -21,13 +25,12 @@ public partial class Assembly
 	/// </remarks>
 	public void AddForce(Vector3 force, Vector3 position)
 	{
-		_force += force;
-		_torque += (position - State.Transform.Origin).Cross(force);
+		Force += force;
+		Torque += (position - State.Transform.Origin).Cross(force);
 	}
 
 	/// <summary>Turns the body this physics tick with a torque in world space.</summary>
-	// ReSharper disable once MemberCanBePrivate.Global
-	public void AddTorque(Vector3 torque) => _torque += torque;
+	public void AddTorque(Vector3 torque) => Torque += torque;
 
 	// After every asset has ticked. Only sums that aren't zero are applied, as applying one wakes the body, and an idle
 	// creation should fall asleep.
@@ -35,12 +38,12 @@ public partial class Assembly
 	{
 		_state = null;
 
-		if (_force != Vector3.Zero)
-			ApplyCentralForce(_force);
+		if (Force != Vector3.Zero)
+			ApplyCentralForce(Force);
 
-		if (_torque != Vector3.Zero)
-			ApplyTorque(_torque);
+		if (Torque != Vector3.Zero)
+			ApplyTorque(Torque);
 
-		_force = _torque = Vector3.Zero;
+		Force = Torque = Vector3.Zero;
 	}
 }

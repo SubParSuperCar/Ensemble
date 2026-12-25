@@ -35,8 +35,13 @@ public partial class Assembly : RigidBody3D
 	/// <summary>How many times the inertia its shapes give it the body gets, once it simulates.</summary>
 	internal float InertiaScale { get; set; } = 1f;
 
+	/// <summary>The body's inertia in its own space, or zero until <see cref="TryReadInertia" /> has read it.</summary>
+	internal Basis LocalInertia { get; private set; }
+
 	// A massless body stays frozen
 	internal bool HasMass => _mass > 0;
+
+	internal bool IsFree => IsSimulated && HasMass && !IsKilled && !_holds.IsSet;
 
 	// Frozen bodies never count as asleep, and killed ones never move again
 	internal bool IsAtRest => IsKilled || Sleeping || Freeze;
@@ -154,12 +159,12 @@ public partial class Assembly : RigidBody3D
 	}
 
 	/// <summary>
-	///     Gives the body <see cref="InertiaScale" /> times the largest inertia Jolt computed from its shapes, about
-	///     every axis alike, as Godot can't take the principal axes Jolt computed it about. Jolt's state is only
-	///     readable while the body simulates, during physics processing.
+	///     Reads the inertia Jolt computed from the body's shapes, and if <see cref="InertiaScale" /> raises it, gives
+	///     the body that many times the largest of it, about every axis alike, as Godot can't take the principal axes
+	///     Jolt computed it about. Jolt's state is only readable while the body simulates, during physics processing.
 	/// </summary>
 	/// <returns>Whether it did, or never will (a killed or massless body).</returns>
-	internal bool TryScaleInertia()
+	internal bool TryReadInertia()
 	{
 		if (IsKilled || !HasMass)
 			return true;
@@ -167,13 +172,24 @@ public partial class Assembly : RigidBody3D
 		if (Freeze)
 			return false;
 
-		var inverse = PhysicsServer3D.BodyGetDirectState(GetRid()).InverseInertia;
+		var state = PhysicsServer3D.BodyGetDirectState(GetRid());
+		var inverse = state.InverseInertia;
 		var smallest = MathF.Min(inverse.X, MathF.Min(inverse.Y, inverse.Z));
 
 		if (smallest <= 0)
 			return false;
 
-		Inertia = Vector3.One * (InertiaScale / smallest);
+		if (InertiaScale > 1)
+		{
+			Inertia = Vector3.One * (InertiaScale / smallest);
+			LocalInertia = Basis.FromScale(Inertia);
+		}
+		else
+		{
+			var basis = state.Transform.Basis;
+			LocalInertia = basis.Transposed() * state.InverseInertiaTensor.Inverse() * basis;
+		}
+
 		return true;
 	}
 

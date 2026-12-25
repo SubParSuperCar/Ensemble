@@ -19,8 +19,9 @@ public partial class LiveCreation : Node3D
 	private const float KillHeight = -1024f;
 
 	private readonly List<Assembly> _assemblies = [];
+	private readonly List<Mechanism> _mechanisms = [];
 	private readonly List<(AssetHandle Handle, ISimulationTicked Ticked)> _ticked = [];
-	private readonly List<Assembly> _unscaledInertias = [];
+	private readonly List<Assembly> _unreadInertias = [];
 
 	private bool _isAwaitingInput;
 	private bool _isResuming;
@@ -50,7 +51,7 @@ public partial class LiveCreation : Node3D
 
 	public override void _PhysicsProcess(double delta)
 	{
-		_unscaledInertias.RemoveAll(static assembly => assembly.TryScaleInertia());
+		_unreadInertias.RemoveAll(static assembly => assembly.TryReadInertia());
 		KillLostAssemblies();
 		Tick(delta);
 		UpdateStream(delta);
@@ -66,6 +67,9 @@ public partial class LiveCreation : Node3D
 		foreach (var assembly in _assemblies)
 			if (!assembly.IsKilled)
 				assembly.HandOff(isSimulated, _clock);
+
+		foreach (var mechanism in _mechanisms)
+			mechanism.Reset();
 
 		// The controller's next update reaches whoever simulates now
 		Input = default;
@@ -87,6 +91,9 @@ public partial class LiveCreation : Node3D
 		foreach (var (handle, ticked) in _ticked)
 			if (handle.IsIntact)
 				ticked.Tick(tick);
+
+		foreach (var mechanism in _mechanisms)
+			mechanism.EndTick((float)delta);
 
 		foreach (var assembly in _assemblies)
 			if (!assembly.IsKilled)

@@ -98,9 +98,9 @@ start in place.
 | `Scripts/Creations/Assembly.cs`     | One rigid body per welded group, with its proxy replay                         |
 |                                     | (`Impl/Assembly.Proxy.cs`), and its motion and forces                          |
 |                                     | (`Impl/Assembly.Forces.cs`)                                                    |
-| `Scripts/Creations/Impl/`           | Weld groups (`Welds`), arbitration spheres, the tick and state interfaces      |
-|                                     | (`ISimulationTicked`, `IReplicatedState`), driving keys (`DrivingKeys`), and   |
-|                                     | the wire format (`Packets/`)                                                   |
+| `Scripts/Creations/Impl/`           | Weld groups (`Welds`), jointed ones (`Mechanism`), arbitration spheres, the    |
+|                                     | tick and state interfaces (`ISimulationTicked`, `IReplicatedState`), driving   |
+|                                     | keys (`DrivingKeys`), and the wire format (`Packets/`)                         |
 | `Scripts/Assets/`                   | `AssetHandle` (an asset's root and piece 0), `AssetPiece`, `AssetComponent`,   |
 |                                     | and `AssetManager` (each piece's colliders, bounds, and mass); `Components/`   |
 |                                     | (`Paintable`, `Seat`, `Airfoil`), `Materials/`                                 |
@@ -408,6 +408,12 @@ The Suspension, the Free Hinge, the Motor, the Servo, and the Piston are built.
   depends on the joint. One that only hinges hold may be a wheel, which more inertia would make slow to spin up, so it
   is left alone longer. One held by any other joint (a suspension's plate under a car) never spins freely, so it is
   helped sooner: left alone, a hard landing could bend its joint for good, far past the axes the joint locks.
+- A creation can't turn itself, but Jolt lets a fast engine do it: a part that orbits in its joint leaves its circle a
+  little each step, and Jolt moves it back rather than pushing it, which drops angular momentum. The engine then turns
+  the whole creation, with nothing to see for a cause. `Mechanism` gives each mechanism back what the last step dropped,
+  as one body, so its insides move as they would anyway. In the air, it knows all the momentum the mechanism should
+  have; while something touches it, only what the moved parts dropped. A creation still turns against an engine that
+  speeds up, as a real one would.
 
 ### Driven joints
 
@@ -554,9 +560,9 @@ What each needs, for asset authors and for the code (each waits for its model):
   is pushed back at the hit, so a creation can't push itself along, and engines built from thrusters stay put; other
   creations' bodies are only pushed by their own simulators, so they get no reaction. It can ignore other creations,
   seeing past their bodies one cast at a time. Hundreds of them cost on the order of a millisecond per physics tick.
-- **Airfoil (built):** the Wing Panel is the first, a plain plate. Lift is about the airflow's square, so the airspeed
-  it counts is capped, which keeps a light surface's drag from overshooting within a tick, and its lift and drag scales
-  are clamped (`GetNumberProperty`), so no property launches it.
+- **Airfoil (built):** the Wing Panel is the first, a Plate with the component. Lift is about the airflow's square, so
+  the airspeed it counts is capped, which keeps a light surface's drag from overshooting within a tick, and its lift and
+  drag scales are clamped (`GetNumberProperty`), so no property launches it.
 - **Propeller:** a driven hinge whose blades are airfoils works with no special code, but costs a few airfoils per
   propeller; a cheaper Propeller pushes along its axis in proportion to its hinge's measured spin.
 - **Piston:** no accumulator; a driven joint (section 7).
@@ -613,6 +619,7 @@ proportional to what moves and thinks, not to what exists.
 |         | world setting; coils stretch by their scale; riders stand up beside a roof, not on it          |
 | 0.63.x  | Query-only hinge heads, straighter suspensions under heavy bodies, and Hover Thrusters damped  |
 |         | relative to the part of their own creation they push                                           |
+| 0.63.3  | Mechanisms keep their angular momentum, so fast engines no longer flip creations in the air    |
 | Next    | The Thruster, propellers, and buoyancy                                                         |
 
 ## 13. Decisions
@@ -631,7 +638,7 @@ proportional to what moves and thinks, not to what exists.
 | D10 | What an idle motor does             | Coasts, with an optional brake property                           |
 | D11 | Opposing keys                       | Cancel: a motor idles, a servo stays put                          |
 | D12 | How seats change hands              | Actions, as for any change a player asks for                      |
-| D13 | How riders move                     | Characters follow their seat each frame, unparented               |
+| D13 | How riders move                     | Characters follow their seat each physics tick, unparented        |
 | D14 | Does controlling move the simulator | No; the plot's owner usually simulates, whoever controls          |
 | D15 | Chairs and control chairs           | One Seat asset with a `hasControls` property                      |
 | D16 | A motor's head against its base     | A clearance, leaving both assemblies collidable                   |

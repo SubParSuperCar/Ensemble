@@ -136,11 +136,11 @@ can do.
 
 ## System Requirements
 
-| Platform | Architectures                  | Needs                                                    |
-|----------|--------------------------------|----------------------------------------------------------|
-| Windows  | `x86_64`, `arm64`              | Vulkan                                                   |
-| Linux    | `x86_64`, `arm64`              | Vulkan, glibc 2.35 or newer (e.g., Ubuntu 22.04)         |
-| macOS    | Universal (`x86_64` + `arm64`) | 14.0 (Sonoma) or newer                                   |
+| Platform | Architectures                  | Needs                                            |
+|----------|--------------------------------|--------------------------------------------------|
+| Windows  | `x86_64`, `arm64`              | Vulkan                                           |
+| Linux    | `x86_64`, `arm64`              | Vulkan, glibc 2.35 or newer (e.g., Ubuntu 22.04) |
+| macOS    | Universal (`x86_64` + `arm64`) | 14.0 (Sonoma) or newer                           |
 
 The in-game web browser works on Linux only, through WPE WebKit: install it with your package manager, along with
 GStreamer's good plugins, without which pages play no sound (`gst-plugins-good` on Arch, `gstreamer1.0-plugins-good`

@@ -213,19 +213,19 @@ transform = Transform3D(-0.536793, -0.0213862, -0.199931, -0.116106, 0.498308, 0
 [node name="Crystal 1" parent="Cave/Crystals 2" unique_id=631961765 instance=ExtResource("7_crystal")]
 transform = Transform3D(0.704558, -0.579782, 0.130258, 0.554941, 0.56972, -0.465804, 0.212495, 0.434496, 0.784585, 0.815979, 1.24854, 2.5437)
 
-[node name="Rock3" parent="Cave/Crystals 2/Crystal 1" index="0" unique_id=1346742059]
+[node name="Rock3" parent="Cave/Crystals 2/Crystal 1" index="0" unique_id=890202761]
 surface_material_override/0 = ExtResource("8_purple")
 
 [node name="Crystal 2" parent="Cave/Crystals 2" unique_id=1650014142 instance=ExtResource("7_crystal")]
 transform = Transform3D(0.127208, -0.0568556, -1.06836, -0.317718, 1.02534, -0.0923969, 1.02161, 0.32596, 0.104294, 4.00861, 3.69458, -0.617188)
 
-[node name="Rock3" parent="Cave/Crystals 2/Crystal 2" index="0" unique_id=1346742059]
+[node name="Rock3" parent="Cave/Crystals 2/Crystal 2" index="0" unique_id=890202761]
 surface_material_override/0 = ExtResource("8_purple")
 
 [node name="Crystal 3" parent="Cave/Crystals 2" unique_id=380220058 instance=ExtResource("7_crystal")]
 transform = Transform3D(-0.642172, -0.213226, 0.774009, 0.484154, 0.687794, 0.591163, -0.640428, 0.733767, -0.329203, 7.28876, 1.71277, 4.52783)
 
-[node name="Rock3" parent="Cave/Crystals 2/Crystal 3" index="0" unique_id=1346742059]
+[node name="Rock3" parent="Cave/Crystals 2/Crystal 3" index="0" unique_id=890202761]
 surface_material_override/0 = ExtResource("8_purple")
 
 [node name="Light" type="OmniLight3D" parent="Cave/Crystals 2" unique_id=438303560]
@@ -246,19 +246,19 @@ transform = Transform3D(-0.536793, -0.0213862, -0.199931, 0.0789312, -0.546626, 
 [node name="Crystal 1" parent="Cave/Crystals 3" unique_id=589530733 instance=ExtResource("7_crystal")]
 transform = Transform3D(0.898105, -0.188271, 0.0864646, 0.196692, 0.654036, -0.618921, 0.0650697, 0.621535, 0.677476, 0.589844, 2.22089, 3.04785)
 
-[node name="Rock3" parent="Cave/Crystals 3/Crystal 1" index="0" unique_id=1346742059]
+[node name="Rock3" parent="Cave/Crystals 3/Crystal 1" index="0" unique_id=890202761]
 surface_material_override/0 = ExtResource("9_red")
 
 [node name="Crystal 2" parent="Cave/Crystals 3" unique_id=396357464 instance=ExtResource("7_crystal")]
 transform = Transform3D(0.15544, 0.0752453, -1.06348, -0.370935, 1.01139, 0.0173435, 0.999527, 0.363637, 0.171821, 4.00867, 3.69458, -0.617432)
 
-[node name="Rock3" parent="Cave/Crystals 3/Crystal 2" index="0" unique_id=1346742059]
+[node name="Rock3" parent="Cave/Crystals 3/Crystal 2" index="0" unique_id=890202761]
 surface_material_override/0 = ExtResource("9_red")
 
 [node name="Crystal 3" parent="Cave/Crystals 3" unique_id=1921211486 instance=ExtResource("7_crystal")]
 transform = Transform3D(-0.573134, -0.100696, 0.847536, 0.285048, 0.939695, 0.304405, -0.804489, 0.404691, -0.495942, 7.2887, 1.71283, 4.52771)
 
-[node name="Rock3" parent="Cave/Crystals 3/Crystal 3" index="0" unique_id=1346742059]
+[node name="Rock3" parent="Cave/Crystals 3/Crystal 3" index="0" unique_id=890202761]
 surface_material_override/0 = ExtResource("9_red")
 
 [node name="Light" type="OmniLight3D" parent="Cave/Crystals 3" unique_id=44945220]

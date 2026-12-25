@@ -1,4 +1,5 @@
 extends Path3D
+
 ## Swaps daylight for a faint, even glow as the camera nears this path, deep in the tunnel. The terrain casts no
 ## shadows, so the sun and sky would otherwise light the inside as if there were no rock above.
 
@@ -55,4 +56,4 @@ func _process(_delta: float) -> void:
 
 	environment.ambient_light_sky_contribution = sky_contribution
 	environment.ambient_light_energy = _outdoor_ambient_energy if enclosure == 0.0 \
-			else lerpf(outdoor_flat, inside_flat, enclosure) / (1.0 - sky_contribution)
+		else lerpf(outdoor_flat, inside_flat, enclosure) / (1.0 - sky_contribution)

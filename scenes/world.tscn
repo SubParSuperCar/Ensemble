@@ -225,7 +225,7 @@ current_time = 15.0
 [node name="Terrain" parent="Map" index="0" unique_id=1117092641 node_paths=PackedStringArray("light_target")]
 light_target = NodePath("../../Sky/SunLight")
 
-[node name="Tunnel Lighting" parent="Map/Cave" index="3" unique_id=1038667405 node_paths=PackedStringArray("sky")]
+[node name="Tunnel Lighting" parent="Map/Cave" parent_id_path=PackedInt32Array(125306369, 885369472) index="3" unique_id=1038667405 node_paths=PackedStringArray("sky")]
 sky = NodePath("../../../Sky")
 
 [editable path="Map"]

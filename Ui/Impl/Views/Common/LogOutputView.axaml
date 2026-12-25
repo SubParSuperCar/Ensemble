@@ -14,8 +14,6 @@
     <UserControl.Styles>
         <Style Selector="aee|TextArea">
             <Setter Property="SelectionForeground" Value="Black" />
-            <Setter Property="SelectionBorder" Value="{x:Null}" />
-            <Setter Property="SelectionCornerRadius" Value="0" />
         </Style>
 
         <!-- Only while there's a selection, as an endless animation would redraw the output every frame -->

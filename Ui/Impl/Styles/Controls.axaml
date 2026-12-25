@@ -1,7 +1,9 @@
 <Styles
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:cm="using:EnsembleRoot.Common">
+    xmlns:cm="using:EnsembleRoot.Common"
+    xmlns:ae="using:AvaloniaEdit"
+    xmlns:aee="using:AvaloniaEdit.Editing">
 
     <Style Selector="ScrollBar /template/ Thumb#thumb">
         <Setter Property="Background" Value="{DynamicResource ThemeAccentBrush}" />
@@ -42,6 +44,16 @@
 
     <Style Selector="NumericUpDown.invalid /template/ TextBox#PART_TextBox">
         <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+    </Style>
+
+    <!-- It paints its background three times over itself, so a translucent one goes on the panel behind it instead -->
+    <Style Selector="ae|TextEditor">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+
+    <Style Selector="aee|TextArea">
+        <Setter Property="SelectionBorder" Value="{x:Null}" />
+        <Setter Property="SelectionCornerRadius" Value="0" />
     </Style>
 
     <Style Selector="ToggleButton:checked:not(.plain) /template/ ContentPresenter#PART_ContentPresenter">

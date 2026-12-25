@@ -10,6 +10,13 @@
     x:DataType="vm:LuaEditorViewModel">
 
     <Grid>
+        <!-- Darker than other widgets, as the syntax theme's comments are dim -->
+        <Grid.Background>
+            <SolidColorBrush
+                Color="{DynamicResource ThemeBackgroundColor}"
+                Opacity="0.875" />
+        </Grid.Background>
+
         <ae:TextEditor
             Name="Editor"
             Document="{Binding Source}"
@@ -17,14 +24,7 @@
             TemplateApplied="OnEditorTemplateApplied"
             FontSize="13"
             WordWrap="True"
-            ShowLineNumbers="True">
-
-            <ae:TextEditor.Background>
-                <SolidColorBrush
-                    Color="{DynamicResource ThemeBackgroundColor}"
-                    Opacity="0.5" />
-            </ae:TextEditor.Background>
-        </ae:TextEditor>
+            ShowLineNumbers="True" />
 
         <!-- Wraps upward when the editor is too narrow for one row -->
         <WrapPanel

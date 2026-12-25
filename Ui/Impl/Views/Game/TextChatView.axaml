@@ -6,17 +6,9 @@
     xmlns:vm="using:EnsembleRoot.Ui.ViewModels"
     xmlns:t="using:EnsembleRoot.Common.Text"
     xmlns:ae="using:AvaloniaEdit"
-    xmlns:aee="using:AvaloniaEdit.Editing"
     mc:Ignorable="d" d:DesignWidth="320" d:DesignHeight="256"
     x:Class="EnsembleRoot.Ui.Views.TextChatView"
     x:DataType="vm:TextChatViewModel">
-
-    <UserControl.Styles>
-        <Style Selector="aee|TextArea">
-            <Setter Property="SelectionBorder" Value="{x:Null}" />
-            <Setter Property="SelectionCornerRadius" Value="0" />
-        </Style>
-    </UserControl.Styles>
 
     <Border Background="{DynamicResource TranslucentBackgroundBrush}" Padding="2">
         <Grid RowDefinitions="*,Auto" RowSpacing="2">
@@ -25,7 +17,6 @@
             <ae:TextEditor
                 Name="ChatLog"
                 TemplateApplied="OnChatLogTemplateApplied"
-                Background="Transparent"
                 FontSize="12"
                 IsReadOnly="True"
                 WordWrap="True">

@@ -230,17 +230,19 @@ public sealed partial class MainViewModel : ViewModelBase
 	private void OpenTerminal()
 	{
 		var app = Application.Current!;
-		var isDark = app.ActualThemeVariant == ThemeVariant.Dark;
+		var theme = app.ActualThemeVariant;
+		var isDark = theme == ThemeVariant.Dark;
 
 		// Sync the appearance to the main UI
 		var fontFamily = app.FindResource("Font") as FontFamily ?? FontFamily.Default;
 		var fontSize = app.FindResource("FontSize") as double? ?? 16d;
 
 		var accent =
-			app.FindResource("HighlightBrush") as ISolidColorBrush ??
-			(ISolidColorBrush)app.FindResource("PrimaryBrush")!;
+			app.FindResource(theme, "HighlightBrush") as ISolidColorBrush ??
+			(ISolidColorBrush)app.FindResource(theme, "PrimaryBrush")!;
 
-		var selectionBrush = app.FindResource("ThemeAccentBrush3") as IBrush ?? new SolidColorBrush(accent.Color, 0.4);
+		var selectionBrush =
+			app.FindResource(theme, "ThemeAccentBrush3") as IBrush ?? new SolidColorBrush(accent.Color, 0.4);
 
 		var terminal = new TerminalWindow
 		{

@@ -634,6 +634,8 @@ internal sealed class GodotWindowImpl : IWindowImpl
 			if (_owner._isDisposed || !GodotPlatform.TryBeginProcess(delta, out _))
 				return;
 
+			GodotTopLevelImpl.FlushPendingDrags();
+
 			// As in AvaloniaControl: the queued work runs first, so the tick renders this frame's changes
 			AvDispatcher.UIThread.RunJobs();
 			GodotPlatform.TriggerRenderTick();

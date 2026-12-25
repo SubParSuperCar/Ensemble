@@ -27,6 +27,7 @@ public sealed partial class PropertyEditorViewModel : ViewModelBase, IWidget
 		_dispatcher = dispatcher;
 
 		dispatcher.Input += OnInput;
+		dispatcher.PressedOutside += StopListening;
 
 		OnPropertiesChanged();
 		Property.PropertiesChanged += OnPropertiesChanged;
@@ -64,6 +65,7 @@ public sealed partial class PropertyEditorViewModel : ViewModelBase, IWidget
 	protected override void OnDispose()
 	{
 		_dispatcher.Input -= OnInput;
+		_dispatcher.PressedOutside -= StopListening;
 
 		Property.PropertiesChanged -= OnPropertiesChanged;
 

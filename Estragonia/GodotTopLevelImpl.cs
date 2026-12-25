@@ -137,6 +137,7 @@ internal sealed class GodotTopLevelImpl : ITopLevelImpl
 			return;
 
 		_isDisposed = true;
+		Dragging.Remove(this);
 
 		if (_shownSurface != _surface)
 			_shownSurface?.Dispose();

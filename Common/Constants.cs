@@ -29,6 +29,7 @@ public static class Constants
 
 	public const string AssetsDir = ResourceScheme + "assets/";
 	public const string BuildAssetsDir = ResourceScheme + "build_assets/";
+	public const string MaterialsDir = ResourceScheme + "resources/materials/";
 	public const string ScenesDir = ResourceScheme + "scenes/";
 	public const string ShadersDir = ResourceScheme + "shaders/";
 

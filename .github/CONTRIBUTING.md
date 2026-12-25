@@ -30,7 +30,8 @@ the conventions the codebase follows. For a map of the code, see [**TECHNICAL.md
    **Visual Studio 2026** can also be used, but only on Windows.
 
 6. Open the project in Godot to import and initialize it. Then open the project in your preferred code editor (JetBrains
-   Rider, Visual Studio Code, etc.) and begin developing.
+   Rider, Visual Studio Code, etc.) and begin developing. After pulling new images, meshes, or sounds, open it in Godot
+   again (or run `godot --headless --import`) before playing, as the game can't load what hasn't been imported.
 
    ### Rider PATH Configuration
 

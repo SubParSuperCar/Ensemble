@@ -199,6 +199,7 @@ sequenceDiagram
 | `Standard + 2` | `ExeHasher`              | all    | Logs the executable's path, size, and hash       |
 | `Standard + 3` | `DiscordRpc`             | client | Discord Rich Presence (exports only)             |
 | `Standard + 4` | `DiagnosticLogger`       | all    | Logs a system report in the background           |
+| `Standard + 5` | `MaterialBank`           | all    | Loads the asset materials from their folder      |
 | `Late`         | `WorldManager`           | all    | Instantiates the world scene for each session    |
 | `Late + 1`     | `UpdateChecker`          | client | Checks GitHub for newer releases                 |
 | `Late + 2`     | `CommandLineSession`     | all    | Hosts or joins a session from command-line args  |
@@ -213,7 +214,6 @@ The node tree of a running session, with the scene or script behind each node:
 ```text
 Main                                main.tscn, Main.cs
 |- Avalonia UI                      Ui.cs: hosts the Avalonia application
-|- Material Bank                    MaterialBank.cs: asset materials (look, density, friction, bounce)
 |- Sound Bank                       Resonate's sound events
 |- Temporal Static                  a full-screen static effect (hidden by default)
 '- (autoloads)                      created by Main in order: Logger, GdCore, SessionManager, ...

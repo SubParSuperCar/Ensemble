@@ -51,6 +51,8 @@ put it in an end cell instead (the beams do), so players place it from that end.
   leave them out; move one up a folder to use it.
 - Give each mesh a `StandardMaterial3D` with per-vertex shading, as the existing assets do. It is a deliberate choice
   for frame rate.
+- Asset materials are the `AssetMaterial` resources in `resources/materials/`, each with an ID of its own that never
+  changes, as saves store it.
 - Leave the base color white. `Paintable` tints it with the player's color and swaps in the chosen material; list a
   mesh under its `Excluded` setting to keep that mesh as authored.
 

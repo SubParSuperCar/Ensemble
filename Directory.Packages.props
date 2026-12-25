@@ -43,7 +43,7 @@
     <PackageVersion Include="LiveMarkdown.Avalonia.Mermaid" Version="$(LiveMarkdownVersion)"/>
     <PackageVersion Include="LiveMarkdown.Avalonia.Svg.Skia" Version="$(LiveMarkdownVersion)"/>
     <PackageVersion Include="LuaCSharp" Version="0.5.8"/>
-    <PackageVersion Include="MethodBoundaryAspect.Fody" Version="3.7.0"/>
+    <PackageVersion Include="MethodBoundaryAspect.Fody" Version="3.8.0"/>
     <!-- An analyzer only, so it floats to the latest 3.x without touching the game's binaries -->
     <PackageVersion Include="Meziantou.Analyzer" Version="3.*"/>
     <!-- A generator only loads in compilers at least this new, so it stays below every .NET 11 SDK's -->

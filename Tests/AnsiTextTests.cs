@@ -28,4 +28,14 @@ public sealed class AnsiTextTests
 			],
 			runs);
 	}
+
+	// As the console's theme writes an exception's lines
+	[Fact]
+	public void Parse_LineBreakInsideStyle_IsTrimmed()
+	{
+		var (text, runs) = AnsiText.Parse("Boom\n\e[38;5;242m   at Main()\r\n\e[0m\e[37m\n\e[0m");
+
+		Assert.Equal("Boom\n   at Main()", text);
+		Assert.Equal([new AnsiRun(5, 12, new AnsiStyle(242, false))], runs);
+	}
 }

@@ -14,13 +14,13 @@ public static class AnsiText
 	private const char Escape = '\e';
 
 	/// <summary>
-	///     Splits <paramref name="text" /> into what it reads as, without its escape sequences, and the runs they
-	///     style. Backgrounds, 24-bit colors, and other attributes are dropped.
+	///     Splits <paramref name="text" /> into what it reads as, without its escape sequences or trailing white space,
+	///     and the runs they style. Backgrounds, 24-bit colors, and other attributes are dropped.
 	/// </summary>
 	public static (string Text, AnsiRun[] Runs) Parse(string text)
 	{
 		if (!text.Contains(Escape, StringComparison.Ordinal))
-			return (text, []);
+			return (text.TrimEnd(), []);
 
 		var plain = new StringBuilder(text.Length);
 		var runs = new List<AnsiRun>();
@@ -57,7 +57,15 @@ public static class AnsiText
 		}
 
 		AddRun(runs, runStart, plain.Length, style);
-		return (plain.ToString(), [.. runs]);
+
+		// Only now, as a code may follow the white space (e.g., the reset after a styled line and its break)
+		var trimmed = plain.ToString().TrimEnd();
+
+		return (trimmed, [
+			.. runs
+				.Where(run => run.Start < trimmed.Length)
+				.Select(run => run with { Length = Math.Min(run.Length, trimmed.Length - run.Start) })
+		]);
 	}
 
 	private static void AddRun(List<AnsiRun> runs, int start, int end, AnsiStyle style)

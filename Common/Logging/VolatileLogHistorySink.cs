@@ -30,7 +30,7 @@ public sealed class VolatileLogHistorySink : ILogEventSink
 	public void Emit(LogEvent logEvent)
 	{
 		var (text, styles) = AnsiText.Parse(Format(TextFormatter, logEvent));
-		var entry = new LogEntry(logEvent.Level, Format(MessageFormatter, logEvent), text, styles);
+		var entry = new LogEntry(logEvent.Level, Format(MessageFormatter, logEvent).TrimEnd(), text, styles);
 
 		var isVerbose = logEvent.Level is LogEventLevel.Verbose;
 		var (queue, capacity) = isVerbose ? (VerboseEntries, MaxVerboseEntries) : (Entries, MaxEntries);
@@ -108,6 +108,6 @@ public sealed class VolatileLogHistorySink : ILogEventSink
 		using var writer = new StringWriter();
 		formatter.Format(logEvent, writer);
 
-		return writer.ToString().TrimEnd();
+		return writer.ToString();
 	}
 }

@@ -12,6 +12,7 @@
     <File Path="FodyWeavers.xml"/>
     <File Path="global.json"/>
     <File Path="LICENSE.md"/>
+    <File Path="project.godot"/>
     <File Path="TrimmerRoots.Client.xml"/>
     <File Path="TrimmerRoots.xml"/>
   </Folder>

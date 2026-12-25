@@ -43,7 +43,7 @@ the conventions the codebase follows. For a map of the code, see [**TECHNICAL.md
 
    To try multiplayer locally, the **Host + Client (Side by Side)** run configuration builds once, then hosts a session
    in one window and joins it from another, each filling half of a 2560-pixel-wide screen (adjust the size at the top of
-   `Properties/side-by-side.sh`, or `.cmd` on Windows).
+   `Properties/side-by-side.sh`). On Windows, build the project, then run `Properties/side-by-side.cmd` instead.
 
 ## Building and Testing
 

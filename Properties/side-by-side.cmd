@@ -10,11 +10,11 @@ set "PORT=7777"
 set "WIDTH=1280"
 set "HEIGHT=1380"
 
-start "Host" "%SCRIPT_DIR%launch.cmd" --path "%PROJECT_DIR%" --windowed --resolution %WIDTH%x%HEIGHT% --position 0,0 ^
+start "Host" cmd /k call "%SCRIPT_DIR%launch.cmd" --path "%PROJECT_DIR%" --windowed --resolution %WIDTH%x%HEIGHT% --position 0,0 ^
 	-- --port=%PORT% --name=Host
 
 rem Gives the host a head start, so the client's first attempt finds it listening
 timeout /t 2 /nobreak >nul
 
-start "Client" "%SCRIPT_DIR%launch.cmd" --path "%PROJECT_DIR%" --windowed --resolution %WIDTH%x%HEIGHT% ^
+start "Client" cmd /k call "%SCRIPT_DIR%launch.cmd" --path "%PROJECT_DIR%" --windowed --resolution %WIDTH%x%HEIGHT% ^
 	--position %WIDTH%,0 -- --join=127.0.0.1:%PORT% --name=Client

@@ -185,6 +185,7 @@ public partial class Ui : Control
 			FontFamily = new FontFamily("sans-serif"),
 			FontWeight = FontWeight.Regular,
 			FontSize = 48,
+			Foreground = Brushes.White,
 			HorizontalAlignment = HorizontalAlignment.Center,
 			VerticalAlignment = VerticalAlignment.Center,
 			TextAlignment = TextAlignment.Center

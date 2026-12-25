@@ -267,12 +267,13 @@ public static partial class LuaExecutor
 	private static async Task<CreationSaveData?> LoadCreationAsync(
 		string name, string? password, CancellationToken cancellationToken)
 	{
-		if (GetCreationPath(name) is not { } path)
-			return null;
+		// Any path loads, and one that isn't rooted starts from the saves, as their names do
+		var path = Path.GetFullPath(
+			WithDefaultExtension(name, CreationSaves.BinaryExtension), ProjectSettings.GlobalizePath(CreationsDir));
 
 		if (!File.Exists(path))
 		{
-			Log.Error("No saved creation named {Name} (see {Function}())", name, nameof(dmp_saves));
+			Log.Error("No creation at {Path} (see {Function}() for the saved ones)", path, nameof(dmp_saves));
 			return null;
 		}
 

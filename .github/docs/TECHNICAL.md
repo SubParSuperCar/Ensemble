@@ -690,7 +690,10 @@ yields, and `print` and returned values show what tables hold.
   count and creation date unless it's encrypted. `CreationSaves` (in `Scripts`) owns the files, so the console only
   parses and reports.
   `load_creation("name", "password")` adds a save to the local plot through `AddInstancesAction` batches, so placement
-  rules apply and others see it; `loc_load_creation(plot_id, "name")` adds it directly. Loads skip unknown assets and
+  rules apply and others see it; `loc_load_creation(plot_id, "name")` adds it directly. Both take any path the OS does,
+  resolved from `user://creations/` unless it's rooted: that folder is where the names already count from, while the
+  working directory depends on how the game was launched. Only loading does; saving and removing keep to plain names,
+  which are portable and can't reach a file that isn't a save. Loads skip unknown assets and
   invalid values, and add to what is already there (`clr_insts()` first to replace it). Overwriting a save first copies
   the old file to a backup (`castle.ensb` to `castle.bak.ensb`, one generation), and `rm_creation("name")` moves a save
   to the OS's trash (Recycle Bin, Trash), while `rm_creation("name", true)` deletes it for good after a native Yes / No

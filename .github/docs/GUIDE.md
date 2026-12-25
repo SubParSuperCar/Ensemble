@@ -116,6 +116,10 @@ match. Run `dmp_inp_map()` for the full input map, including gamepad bindings.
   a smaller, checked file), and `load_creation("castle")` adds it to your plot again, even in another session. Saving
   over it keeps the previous version as `castle.bak.ensb`; `rm_creation("castle")` moves it to your Recycle Bin (or
   Trash), and `rm_creation("castle", true)` deletes it for good once you confirm.
+- **Sharing builds:** `load_creation` takes a path, too, so a file someone sent you can load from anywhere:
+  `load_creation("/home/you/Downloads/castle.ensb")`, or `load_creation("C:/Users/You/Downloads/castle.ensb")` on
+  Windows (with `/`, as Lua reads `\` as an escape). A relative one, such as `"../castle"`, starts from the folder your
+  saves are in, which `dmp_saves()` shows.
 - **Settings:** numbers read with your system's decimal separator unless you pick another culture
   (`set_culture("invariant")` for a period), `set_mouse_sens(2)` doubles how fast the mouse turns the camera, and
   `set_ui_accent("#3080FF")` picks an accent color instead of your system's.

@@ -56,12 +56,12 @@ public static partial class LuaExecutor
 		(new LuaFunction(nameof(join_mp), join_mp), "address, {name, password}?", "Joins session at host or host:port"),
 		(new LuaFunction(nameof(kick_occupant), kick_occupant), "player", "Removes player from their plot"),
 		(new LuaFunction(nameof(kick_peer), kick_peer), "player, reason?", "Disconnects player from session"),
-		(new LuaFunction(nameof(load_creation), load_creation), "name, password?",
+		(new LuaFunction(nameof(load_creation), load_creation), "name_or_path, password?",
 			"Adds saved creation to your plot via network"),
 		(new LuaFunction(nameof(loc_add_rand_insts), loc_add_rand_insts), "plot_id, count",
 			"Scatters random instances on plot"),
 		(new LuaFunction(nameof(loc_clr_insts), loc_clr_insts), "plot_id", "Removes all instances from plot"),
-		(new LuaFunction(nameof(loc_load_creation), loc_load_creation), "plot_id, name, password?",
+		(new LuaFunction(nameof(loc_load_creation), loc_load_creation), "plot_id, name_or_path, password?",
 			"Adds saved creation to plot directly"),
 		(new LuaFunction(nameof(loc_stress_test), loc_stress_test), "plot_id, count?, seconds?",
 			"Measures frame times with random instances; returns average and worst (ms)"),
@@ -267,18 +267,14 @@ public static partial class LuaExecutor
 	private static string? GetUserFilePath(string directory, string name, string defaultExtension)
 	{
 		if (
-			name is not { Length: > 0 and <= MaxFileNameLength } || name[0] is '.' || name[^1] is '.' or ' ' ||
-			!name.All(static c => char.IsAsciiLetterOrDigit(c) || c is ' ' or '-' or '_' or '.'))
-		{
-			Log.Error(
-				"Invalid name {Name}: use up to {Max} letters, digits, spaces, '-', '_', and '.'",
-				name, MaxFileNameLength);
+			name is { Length: > 0 and <= MaxFileNameLength } && name[0] is not '.' && name[^1] is not ('.' or ' ') &&
+			name.All(static c => char.IsAsciiLetterOrDigit(c) || c is ' ' or '-' or '_' or '.'))
+			return Path.Join(ProjectSettings.GlobalizePath(directory), WithDefaultExtension(name, defaultExtension));
 
-			return null;
-		}
+		Log.Error(
+			"Invalid name {Name}: use up to {Max} letters, digits, spaces, '-', '_', and '.'", name, MaxFileNameLength);
 
-		var fileName = Path.HasExtension(name) ? name : name + defaultExtension;
-		return Path.Join(ProjectSettings.GlobalizePath(directory), fileName);
+		return null;
 	}
 
 	// A line per file, with its size and modification time
@@ -287,6 +283,9 @@ public static partial class LuaExecutor
 		var info = new DirectoryInfo(ProjectSettings.GlobalizePath(directory));
 		IEnumerable<FileInfo> files =
 			info.Exists ? info.GetFiles(pattern).OrderBy(static file => file.Name, StringComparer.Ordinal) : [];
+
+	private static string WithDefaultExtension(string path, string extension) =>
+		Path.HasExtension(path) ? path : path + extension;
 
 		var lines = files.Select(static file => string.Create(
 			CultureInfo.InvariantCulture,

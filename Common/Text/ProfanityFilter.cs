@@ -28,6 +28,9 @@ public static class ProfanityFilter
 
 	private const char Mask = '#';
 
+	// The only lone character that Normalize throws for
+	private const char Noncharacter = '\uFFFE';
+
 	private const string ListResourceName = "EnsembleRoot.Common.Text.ProfanityList.json.gz";
 	private const string CoreGroup = "core";
 
@@ -188,7 +191,7 @@ public static class ProfanityFilter
 
 			// Compatibility forms (fullwidth letters) decompose to ordinary ones, and accents to marks, which go
 			var parts = LookAlikes.TryGetValue(c, out var latin) ? latin.ToString()
-				: char.IsAscii(c) || char.IsSurrogate(c) ? c.ToString()
+				: char.IsAscii(c) || char.IsSurrogate(c) || c is Noncharacter ? c.ToString()
 				: c.ToString().Normalize(NormalizationForm.FormKD);
 
 			// ReSharper disable once ForeachCanBePartlyConvertedToQueryUsingAnotherGetEnumerator

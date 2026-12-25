@@ -102,9 +102,20 @@ public partial class SessionManager
 			_rateLimitersByPeerId[senderId] = limiter = new TokenBucketRateLimiter(
 				senderId == LocalPeerId ? OutgoingRateLimiterOptions : RateLimiterOptions);
 
+		var lease = AcquireAsync(senderId, limiter, tokens);
+
+		// Refused at once, so it doesn't pile up behind the ones that wait
+		if (lease is { IsCompleted: true, Result: false })
+		{
+			if (onDropped is not null)
+				RunSafely(onDropped);
+
+			return;
+		}
+
 		if (!_pendingRpcsByPeerId.TryGetValue(senderId, out var queue))
 			_pendingRpcsByPeerId[senderId] = queue = [];
 
-		queue.Enqueue((AcquireAsync(senderId, limiter, tokens), action, onDropped));
+		queue.Enqueue((lease, action, onDropped));
 	}
 }

@@ -111,7 +111,7 @@ public sealed class EnetSession(SceneMultiplayer multiplayer, ISessionConfig con
 		{
 			return;
 		}
-		catch (SocketException exception)
+		catch (Exception exception) when (exception is SocketException or ArgumentException)
 		{
 			Failed?.Invoke($"Failed to resolve {join.Address}: {exception.Message}");
 			return;

@@ -22,10 +22,11 @@ public readonly record struct KickOccupantAction(string PlayerId) : INetworkActi
 
 	public ActionValidation Validate(ActionSource source)
 	{
-		if (GPlots.GetOccupant(PlayerId)?.Plot is not { } plot)
+		if (GPlots.GetOccupant(PlayerId) is not { Plot: { } plot, Player.Id: var playerId })
 			return Reject("Player not on a plot.");
 
-		if (string.Equals(PlayerId, source.PlayerId, StringComparison.Ordinal))
+		// The payload's ID may be spelled another way than the player's own
+		if (string.Equals(playerId, source.PlayerId, StringComparison.Ordinal))
 			return Reject("Players can't kick themselves.");
 
 		// The host has authority over every plot
@@ -35,7 +36,7 @@ public readonly record struct KickOccupantAction(string PlayerId) : INetworkActi
 		if (!source.Owns(plot))
 			return Reject("Player not the owner.");
 
-		return GSessionManager.GetPeerByPlayerId(PlayerId) is { IsHost: true }
+		return GSessionManager.GetPeerByPlayerId(playerId) is { IsHost: true }
 			? Reject("Host can't be kicked.")
 			: Accept;
 	}

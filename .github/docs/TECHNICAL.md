@@ -742,8 +742,9 @@ content versions leave room to migrate old saves.
 - **Release builds** are NativeAOT-compiled and fully trimmed per platform: Windows and Linux (`x86_64` and `arm64`) and
   macOS (universal), each with a lean ZIP, and `x86_64` and macOS with a `-debug` ZIP carrying symbols. Each exports on
   its own architecture's runner (Terrain3D's Arm libraries come from the same fork as the others), and Linux on the
-  oldest image, since NativeAOT links against the runner's glibc. `GdIgnore/PatchExport.cs` flattens the export layout
-  at first launch.
+  oldest image, since NativeAOT links against the runner's glibc. NativeAOT looks for native libraries beside the
+  executable, so `GdIgnore/PatchExport.cs` flattens the export layout at first launch, and on macOS, whose signed bundle
+  can't change, `GdIgnore/PatchBundle.cs` points .NET at the bundle's data directory instead.
 - **The JIT build** bundles Windows and Linux (`x86_64`) in one download for testing, with every assembly as a separate
   file.
 - **Dedicated server builds** exist for `x86_64`, macOS, and the JIT build. Exporting with `EnsembleServer=true` in the
@@ -795,7 +796,7 @@ content versions leave room to migrate old saves.
 | `shaders/`              | Highlight, plot grid, forward-indicator, helix, and static-effect shaders                |
 | `assets/`, `resources/` | Meshes, images, audio, materials, and the map's terrain, models, textures, and scripts   |
 | `addons/`               | Third-party Godot addons: Terrain3D, Sky3D, Resonate, and the Rider plugin               |
-| `GdIgnore/`             | Build-only code kept from Godot (`PatchExport`)                                          |
+| `GdIgnore/`             | Build-only code kept from Godot (`PatchBundle`, `PatchExport`)                           |
 | `Properties/`           | Launch settings and the launch / side-by-side scripts                                    |
 | `.github/`              | These docs, screenshots, helper scripts, and the CI workflows                            |
 

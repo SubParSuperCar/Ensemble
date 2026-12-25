@@ -10,7 +10,7 @@ namespace EnsembleRoot;
 /// </summary>
 /// <remarks>
 ///     Excluded from JIT exports, where it would move the .NET runtime out from under the host mid-load,
-///     and skipped on macOS, where the data lives in the signed bundle's <c>Resources</c> directory.
+///     and from macOS, where the data stays in the signed bundle (see <c>PatchBundle</c>).
 /// </remarks>
 internal static class PatchExport
 {

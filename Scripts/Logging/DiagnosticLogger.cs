@@ -151,7 +151,7 @@ public partial class DiagnosticLogger : Node, IAutoload
 
 		hardware.RefreshNetworkAdapterList(false, false);
 		var adapters = hardware.NetworkAdapterList
-			.Where(static adapter => !string.IsNullOrWhiteSpace(adapter.Name) && adapter.Name is not "lo")
+			.Where(static adapter => !string.IsNullOrWhiteSpace(adapter.Name) && adapter.Name is not ("lo" or "lo0"))
 			.OrderBy(static adapter => adapter.Name, StringComparer.OrdinalIgnoreCase);
 
 		foreach (var adapter in adapters)

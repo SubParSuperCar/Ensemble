@@ -6,7 +6,6 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_carbon"]
 albedo_texture = ExtResource("2_weave")
 metallic_specular = 1.0
-roughness = 1.0
 roughness_texture = ExtResource("2_weave")
 uv1_scale = Vector3(8, 8, 8)
 uv1_triplanar = true

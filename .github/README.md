@@ -76,7 +76,7 @@ GitHub. Unzip it and run `Ensemble.exe` (Windows), `Ensemble.x86_64` or `Ensembl
 | `-jit`             | Testing and troubleshooting, not playing: it starts and runs slower      |
 
 On startup, Ensemble asks GitHub for the latest release and offers each newer version once. If Discord is running, it
-also shares your activity (e.g., "In the Main Menu" or "Playing Multi-Player") without names or addresses.
+also shares your version and activity (e.g., "In the Main Menu" or "Playing Multi-Player") without names or addresses.
 
 > [!IMPORTANT]
 > macOS builds need one extra step before they'll open; see

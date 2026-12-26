@@ -10,8 +10,8 @@ using Serilog;
 namespace EnsembleRoot.Scripts.DiscordRichPresence;
 
 /// <remarks>
-///     Shares only the activity (menu, single-player, hosting, or joined) and its elapsed time; never names,
-///     addresses, ports, or player counts.
+///     Shares only the game's version and the activity (menu, single-player, hosting, or joined) with its elapsed time;
+///     never names, addresses, ports, or player counts.
 /// </remarks>
 [GlobalClass]
 #if EXPORT // Only real builds show on Discord, so development runs never pass for playing the game
@@ -164,7 +164,7 @@ public partial class DiscordRpc : Node, IAutoload
 
 		var presence = new RichPresence
 		{
-			Details = "By SubParSuperCar on GitHub",
+			Details = $"v{GameVersion} by SubParSuperCar on GitHub",
 			DetailsUrl = GitHubRepoUrl,
 			State = GetActivity(),
 			Timestamps = manager.IsActive ? new Timestamps(manager.UtcStartedAt.UtcDateTime) : _launchedAt

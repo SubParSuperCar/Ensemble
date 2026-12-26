@@ -5,13 +5,11 @@ namespace EnsembleRoot.Saving.Pipeline;
 
 internal static class SaveCompression
 {
-	public static Stream? CreateCompressorOrNull(Stream target, CompressionType type, int? level) =>
+	public static Stream? CreateCompressorOrNull(Stream target, CompressionType type, int? level, long byteCount) =>
 		type switch
 		{
 			CompressionType.None => null,
-			CompressionType.Zstandard => level is { } value
-				? new CompressionStream(target, value, leaveOpen: true)
-				: new CompressionStream(target, leaveOpen: true),
+			CompressionType.Zstandard => CreateZstandardCompressor(target, level, byteCount),
 			CompressionType.Brotli => new BrotliStream(target, ToBrotliLevel(level), true),
 			_ => throw new ArgumentOutOfRangeException(nameof(type))
 		};
@@ -24,6 +22,15 @@ internal static class SaveCompression
 			CompressionType.Brotli => new BrotliStream(source, CompressionMode.Decompress, true),
 			_ => throw new ArgumentOutOfRangeException(nameof(type))
 		};
+
+	// Without the size, it prepares for the largest payload its level suits, which takes longer than compressing most
+	private static CompressionStream CreateZstandardCompressor(Stream target, int? level, long byteCount)
+	{
+		var compressor = new CompressionStream(target, level ?? Compressor.DefaultCompressionLevel, leaveOpen: true);
+		compressor.SetPledgedSrcSize((ulong)byteCount);
+
+		return compressor;
+	}
 
 	private static CompressionLevel ToBrotliLevel(int? level) =>
 		level switch

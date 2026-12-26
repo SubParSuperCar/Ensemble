@@ -111,10 +111,13 @@ internal static class SaveCodec
 
 	private static void Compress(ISaveSerializer serializer, Stream target, CreationSaveData data, SaveOptions options)
 	{
-		using var compressor =
-			SaveCompression.CreateCompressorOrNull(target, options.Compression, options.CompressionLevel);
+		using var payload = new MemoryStream();
+		serializer.Serialize(payload, data);
 
-		serializer.Serialize(compressor ?? target, data);
+		using var compressor = SaveCompression.CreateCompressorOrNull(
+			target, options.Compression, options.CompressionLevel, payload.Length);
+
+		payload.WriteTo(compressor ?? target);
 	}
 
 	private static Stream Decompress(Stream source, CompressionType compression)

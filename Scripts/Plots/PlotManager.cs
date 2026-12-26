@@ -63,6 +63,7 @@ public partial class PlotManager : Node
 		PlotGrids.Changed += UpdateGrids;
 
 		LocalPlotChanged += OnLocalPlotChanged;
+		GSessionManager.SessionStopping += OnSessionStopping;
 	}
 
 	public override void _ExitTree()
@@ -70,6 +71,7 @@ public partial class PlotManager : Node
 		PlotOutlines.Changed -= UpdateOutlines;
 		PlotGrids.Changed -= UpdateGrids;
 		LocalPlotChanged -= OnLocalPlotChanged;
+		GSessionManager.SessionStopping -= OnSessionStopping;
 
 		if (ReferenceEquals(GPlotManager, this))
 			GPlotManager = null!;
@@ -92,6 +94,13 @@ public partial class PlotManager : Node
 		foreach (var handle in _handlesById.Values)
 			if (handle.Creation is { } creation && creation != except)
 				creation.WakeAssemblies(bounds);
+	}
+
+	// However the session ends, so a lost host or a quit doesn't take the build with it
+	private static void OnSessionStopping()
+	{
+		if (LocalPlot is { } plot)
+			CreationSaves.Autosave(plot);
 	}
 
 	private void OnLocalPlotChanged(GdPlot? _)

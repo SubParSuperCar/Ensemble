@@ -120,6 +120,9 @@ match. Run `dmp_inp_map()` for the full input map, including gamepad bindings.
   a smaller, checked file), and `load_creation("castle")` adds it to your plot again, even in another session. Saving
   over it keeps the previous version as `castle.bak.ensb`; `rm_creation("castle")` moves it to your Recycle Bin (or
   Trash), and `rm_creation("castle", true)` deletes it for good once you confirm.
+- **Getting a build back:** when a session ends, whether you leave, quit, or lose the host, the plot you're on is saved
+  as `autosave`, so `load_creation("autosave")` adds it to your plot in the next one. The one before it stays as
+  `autosave.bak.ensb`. A crash skips this, so save anything you care about under its own name.
 - **Sharing builds:** `load_creation` takes a path, too, so a file someone sent you can load from anywhere:
   `load_creation("/home/you/Downloads/castle.ensb")`, or `load_creation("C:/Users/You/Downloads/castle.ensb")` on
   Windows (with `/`, as Lua reads `\` as an escape). A relative one, such as `"../castle"`, starts from the folder your

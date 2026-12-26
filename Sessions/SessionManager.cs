@@ -47,6 +47,10 @@ public partial class SessionManager : Node
 	[Signal]
 	public delegate void SessionStoppedEventHandler();
 
+	/// <summary>Emitted before a started session's peers are unregistered, while its world is still whole.</summary>
+	[Signal]
+	public delegate void SessionStoppingEventHandler();
+
 	[Signal]
 	public delegate void SnapshotsFinishedEventHandler();
 
@@ -207,6 +211,9 @@ public partial class SessionManager : Node
 	{
 		if (_session is not { } session)
 			return;
+
+		if (IsActive)
+			EmitSignal(SignalName.SessionStopping);
 
 		var mode = Mode;
 		var elapsed = IsActive ? GTimeProvider.GetUtcNow() - UtcStartedAt : TimeSpan.Zero;

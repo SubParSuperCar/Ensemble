@@ -688,7 +688,8 @@ yields, and `print` and returned values show what tables hold.
   the creation's size, and a checksum, and any other option set overrides it. Loading tells the formats apart by their
   content, never the name, and `dmp_saves()` lists each save's format, compression, and protection, with its instance
   count and creation date unless it's encrypted. `CreationSaves` (in `Scripts`) owns the files, so the console only
-  parses and reports.
+  parses and reports. `SessionManager.SessionStopping`, emitted before the players leave their plots, is when
+  `PlotManager` autosaves the local one, on the main thread so quitting can't cut the write short.
   `load_creation("name", "password")` adds a save to the local plot through `AddInstancesAction` batches, so placement
   rules apply and others see it; `loc_load_creation(plot_id, "name")` adds it directly. Both take any path the OS does,
   resolved from `user://creations/` unless it's rooted: that folder is where the names already count from, while the

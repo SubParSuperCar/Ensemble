@@ -142,7 +142,8 @@ snapshots live in `Replication/`, and actions are submitted with `new SetPlotAct
 - [ ] (L) Survive a lost host - when the connection drops, offer to keep playing locally: the session becomes a
   single-player one with the local copy of the world (every plot's instances are already mirrored), instead of
   returning to the menu and losing unsaved creations. `SessionManager` would need to swap transports without tearing
-  down the world, which today ends with the session; autosaving the local plot on disconnect is the smaller first step
+  down the world, which today ends with the session. The smaller first step is done: the local plot is autosaved
+  whenever a session ends
 - [ ] (S) Shared time of day - the host's sky time, broadcast now and then (a day of about 30 minutes, like
   Minecraft's), so everyone sees the same sky; a player can still override their own with `set_sky_time`, as it's
   only rendering

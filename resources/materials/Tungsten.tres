@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ctgp55iclfbsa" path="res://Scripts/Assets/Materials/AssetMaterial.cs" id="1_script"]
 
 [sub_resource type="Gradient" id="Gradient_grain"]
-colors = PackedColorArray(0.3, 0.31, 0.33, 1, 0.45, 0.46, 0.48, 1)
+colors = PackedColorArray(0.5, 0.51, 0.53, 1, 0.75, 0.76, 0.78, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_grain"]
 frequency = 0.05
@@ -17,7 +17,9 @@ seamless = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tungsten"]
 albedo_texture = SubResource("NoiseTexture2D_grain")
-metallic = 1.0
+metallic = 0.75
+metallic_specular = 1.0
+roughness = 0.5
 uv1_triplanar = true
 
 [resource]

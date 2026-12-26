@@ -4,9 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://pfd7rgtj7i1k" path="res://assets/images/carbon_fiber_weave.png" id="2_weave"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_carbon"]
-albedo_color = Color(0.5, 0.5, 0.5, 1)
 albedo_texture = ExtResource("2_weave")
-roughness = 0.25
+metallic_specular = 1.0
+roughness = 1.0
+roughness_texture = ExtResource("2_weave")
 uv1_scale = Vector3(8, 8, 8)
 uv1_triplanar = true
 

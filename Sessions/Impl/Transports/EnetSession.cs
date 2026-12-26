@@ -23,6 +23,9 @@ public sealed class EnetSession(SceneMultiplayer multiplayer, ISessionConfig con
 	private const int CloseTimeoutMs = 500;
 	private const int CloseServiceTimeoutMs = 10;
 
+	private const int MaxBindAttemptCount = 10;
+	private const int BindRetryDelayMs = 10;
+
 	// ENet's own, the unacknowledged resends it allows before its minimum timeout may drop a peer
 	private const int TimeoutLimit = 32;
 
@@ -132,16 +135,16 @@ public sealed class EnetSession(SceneMultiplayer multiplayer, ISessionConfig con
 
 	private void Start(string? address)
 	{
-		var peer = new ENetMultiplayerPeer();
-		var result = config switch
-		{
-			HostConfig host => peer.CreateServer(host.Port, host.MaxClientCount ?? HostConfig.MaxClientLimit),
-			JoinConfig join => peer.CreateClient(address, join.Port),
-			_ => Error.InvalidParameter
-		};
+		var (peer, result) = CreatePeer(address);
 
-		if (result is Error.Ok)
-			result = SetUpDtls(peer.Host, address);
+		for (var attempt = 1; IsServer && result is not Error.Ok && attempt < MaxBindAttemptCount; attempt++)
+		{
+			Log.Debug("Failed to open the port ({Error}). Retrying...", result);
+
+			peer.Dispose();
+			Thread.Sleep(BindRetryDelayMs);
+			(peer, result) = CreatePeer(address);
+		}
 
 		if (result is not Error.Ok)
 		{
@@ -173,6 +176,27 @@ public sealed class EnetSession(SceneMultiplayer multiplayer, ISessionConfig con
 
 		OpenPortMapping();
 		Started?.Invoke();
+	}
+
+	private (ENetMultiplayerPeer Peer, Error Result) CreatePeer(string? address)
+	{
+		var peer = new ENetMultiplayerPeer();
+		var result = config switch
+		{
+			HostConfig host => peer.CreateServer(host.Port, host.MaxClientCount ?? HostConfig.MaxClientLimit),
+			JoinConfig join => peer.CreateClient(address, join.Port),
+			_ => Error.InvalidParameter
+		};
+
+		if (result is Error.Ok)
+			result = SetUpDtls(peer.Host, address);
+
+		// Setting up DTLS closes the port and opens it again, ignoring failure, and a process started in between holds it
+		// for a moment (it inherits every socket until it runs its program). No one could ever join such a host.
+		if (result is Error.Ok && config is HostConfig { Port: var port } && peer.Host.GetLocalPort() != port)
+			result = Error.AlreadyInUse;
+
+		return (peer, result);
 	}
 
 	// Stops eavesdroppers, not a man in the middle, as clients can't verify the host's self-signed certificate yet

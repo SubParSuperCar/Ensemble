@@ -41,6 +41,7 @@ public static class Paints
 			: new StandardMaterial3D { ShadingMode = shading };
 
 		paint.AlbedoColor *= color;
+		paint.Emission *= color;
 
 		if (color.A < 1)
 			paint.Transparency = BaseMaterial3D.TransparencyEnum.Alpha;

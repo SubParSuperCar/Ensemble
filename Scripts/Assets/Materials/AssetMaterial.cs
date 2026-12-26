@@ -20,7 +20,7 @@ public partial class AssetMaterial : Resource
 
 	[Export] public StringName MaterialName { get; set; } = null!;
 
-	/// <summary>Painted geometry uses a copy of it, with the albedo tinted by the instance's color.</summary>
+	/// <summary>Painted geometry uses a copy of it, with the albedo and emission tinted by the instance's color.</summary>
 	[Export]
 	public BaseMaterial3D? Look { get; set; }
 

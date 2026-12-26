@@ -42,8 +42,8 @@ are the same, without Roblox's limits.
 - **Drive and fly** what you build: bind motors, servos, pistons, and hover thrusters to keys, shape wings from wing
   panels that lift and drag in the airflow, and take a seat to take the wheel.
 - **Crash** it: creations collide with the terrain, with characters, and with one another, whoever built them.
-- **Paint** pieces any color, in materials from light carbon fiber to heavy tungsten, one at a time, in sweeps, or by
-  the box, and pick up a piece's paint with the eyedropper.
+- **Paint** pieces any color, in materials from light carbon fiber to heavy tungsten and glowing neon, one at a time, in
+  sweeps, or by the box, and pick up a piece's paint with the eyedropper.
 - **Play together** over the internet or your local network. Hosting can forward its port automatically, so friends
   join with a single code. Sessions can have passwords and player limits, and run on dedicated servers.
 - **Chat** with Roblox-style colored nametags, an optional profanity filter (hosts choose), and an optional mode that

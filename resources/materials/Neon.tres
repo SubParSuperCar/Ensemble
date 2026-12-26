@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AssetMaterial" format=3 uid="uid://bfoyisyspkr4b"]
+
+[ext_resource type="Script" uid="uid://ctgp55iclfbsa" path="res://Scripts/Assets/Materials/AssetMaterial.cs" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_neon"]
+shading_mode = 2
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 4.0
+emission_intensity = 10000.0
+
+[resource]
+script = ExtResource("1_script")
+MaterialId = 6
+MaterialName = &"Neon"
+Look = SubResource("StandardMaterial3D_neon")
+metadata/_custom_type_script = "uid://ctgp55iclfbsa"

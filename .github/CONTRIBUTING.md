@@ -77,5 +77,6 @@ the conventions the codebase follows. For a map of the code, see [**TECHNICAL.md
   [**ASSETS.md**](/.github/docs/ASSETS.md) explains how to make one, and lists the art and audio the game still needs.
 - **Build cleanly and test.** The solution must build without warnings, and the tests must pass. Add tests for real
   behavior and regressions rather than trivial operations.
-- **License your contributions.** By contributing, you agree that your code is licensed under GPL-3.0-or-later and your
-  non-code assets under CC BY-NC-SA 4.0, as described in [**LICENSE.md**](/LICENSE.md).
+- **License your contributions.** By contributing, you agree that your code is licensed under GPL-3.0-or-later with
+  the project's additional terms, and your non-code assets under CC BY-NC-SA 4.0, as described in
+  [**LICENSE.md**](/LICENSE.md).

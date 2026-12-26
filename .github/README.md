@@ -309,7 +309,9 @@ Ensemble uses separate licenses for its code and non-code assets:
 - **Non-code assets:** [**Creative Commons Attribution-NonCommercial-ShareAlike 4.0
   International**](./LICENSE-ASSETS.txt)
 
-See [**LICENSE.md**](../LICENSE.md) for an overview of the project's licensing.
+The code has a few additional terms, as the GPL allows: keep the credits, mark modified versions as modified, and don't
+take the license as trademark rights to the Ensemble name or icon. Forks are welcome; if you publish one, please give it
+its own name and icon. See [**LICENSE.md**](../LICENSE.md) for the terms and an overview of the project's licensing.
 
 ---
 

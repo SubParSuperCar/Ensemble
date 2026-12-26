@@ -12,6 +12,29 @@ Copyright (c) 2026-present Elliot Grimm, also known as SubParSuperCar and Noodle
 
 This software is provided "as is", without warranty of any kind. See the applicable license texts for details.
 
+## Additional Terms for the Code
+
+Section 7 of the GPL lets authors add certain terms to their own code. These apply to all of Ensemble's code, and so to
+every source file in this repository outside the third-party components below:
+
+1. **Keep the credit** (section 7(b)). Preserve this file, the copyright notice above, and the author credits in the
+   source and in the game's interface, such as the one in its watermark. You may add your own beside them.
+2. **Mark your changes** (section 7(c)). Don't misrepresent where the code came from. Modified versions must be clearly
+   marked as different from the original, both where they're distributed and in the game itself, for example:
+   "A modified version of Ensemble by SubParSuperCar".
+3. **No trademark rights** (section 7(e)). The GPL covers the code, not the Ensemble name or icon as marks. You may
+   still use the name to say truthfully what your version is based on.
+
+## Forks and the Ensemble Name
+
+Forks are welcome, and one made only to contribute back needs nothing special. If you publish your own version, please:
+
+- Give it its own name and icon, so players can tell whose game they're running and whom to ask for help.
+- Say that it's based on Ensemble, with a link to https://github.com/SubParSuperCar/Ensemble.
+- Use your own version numbers, and point its links and update check at your own project.
+
+These are requests; the licenses and the terms above are the requirements.
+
 ## Third-Party Components
 
 These are distributed under their own licenses, not the ones above:

@@ -7,11 +7,12 @@ using EnsembleRoot.Ui.Services;
 
 namespace EnsembleRoot.Ui.ViewModels;
 
-public sealed partial class MenuDocFileViewModel(IServiceProvider services, NavigatorService navigator) : ViewModelBase
+public sealed partial class MenuDocFileViewModel(IServiceProvider services, NavigatorService navigator, DocFile file)
+	: ViewModelBase
 {
 	[ObservableProperty]
 	[DisposeOldObservableValueOnChanging]
-	public partial DocFileViewModel? Content { get; private set; } = services.Create<DocFileViewModel>();
+	public partial DocFileViewModel? Content { get; private set; } = services.Create<DocFileViewModel>(file);
 
 	protected override void OnDispose() => Content = null;
 

@@ -22,7 +22,7 @@ public sealed partial class NavigatorService(IServiceProvider services) : Dispos
 	public bool CanGoBack => _history.Count > 0;
 
 	public void GoTo<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TViewModel>(
-		bool shouldExcludeFromHistory = false) where TViewModel : ViewModelBase
+		bool shouldExcludeFromHistory = false, params object[] arguments) where TViewModel : ViewModelBase
 	{
 		if (Current?.GetType() == typeof(TViewModel))
 			return;
@@ -31,7 +31,7 @@ public sealed partial class NavigatorService(IServiceProvider services) : Dispos
 			_history.Push(_createCurrent);
 
 		_shouldExcludeFromHistory = shouldExcludeFromHistory;
-		Show(services.Create<TViewModel>);
+		Show(() => services.Create<TViewModel>(arguments));
 	}
 
 	public void GoBack()

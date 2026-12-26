@@ -37,14 +37,14 @@ public sealed partial class DocFileViewModel : ViewModelBase
 	// Where a link to another document points in it, handed to that document's load
 	private string? _pendingAnchor;
 
-	public DocFileViewModel()
+	public DocFileViewModel(DocFile file)
 	{
-		SelectedFile = Files[0];
+		SelectedFile = file;
 	}
 
 	public IReadOnlyList<DocFile> Files { get; } =
 	[
-		new("README.md", ".github/README.md"),
+		DocFile.Readme,
 		new("GUIDE.md", ".github/docs/GUIDE.md"),
 		new("CONTRIBUTING.md", ".github/CONTRIBUTING.md"),
 		new("ASSETS.md", ".github/docs/ASSETS.md"),
@@ -52,7 +52,7 @@ public sealed partial class DocFileViewModel : ViewModelBase
 		new("LIVE-CREATIONS.md", ".github/docs/LIVE-CREATIONS.md"),
 		new("ROADMAP.md", ".github/docs/ROADMAP.md"),
 		new("OVERVIEW-v0.61.7.md", ".github/docs/OVERVIEW-v0.61.7.md"),
-		new("LICENSE.md", "LICENSE.md"),
+		DocFile.License,
 		new("LICENSE-ASSETS.txt", ".github/LICENSE-ASSETS.txt"),
 		new("LICENSE-CODE.txt", ".github/LICENSE-CODE.txt")
 	];
@@ -289,6 +289,9 @@ public sealed record DocFile(string Name, string Path)
 		HttpsScheme + "raw.githubusercontent.com/" + GitHubRepoPath + "/refs/heads/main/";
 
 	internal const string RepositoryBlobUrl = GitHubRepoUrl + "/blob/main/";
+
+	public static DocFile Readme { get; } = new("README.md", ".github/README.md");
+	public static DocFile License { get; } = new("LICENSE.md", "LICENSE.md");
 
 	public string Uri => RepositoryRawUrl + Path;
 }

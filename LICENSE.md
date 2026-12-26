@@ -10,6 +10,7 @@ Copyright (c) 2026-present Elliot Grimm, also known as SubParSuperCar and Noodle
 - **All non-code assets** are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0). See
   [**LICENSE-ASSETS.txt**](./.github/LICENSE-ASSETS.txt) for the full license text.
 
+You may share and modify Ensemble under these licenses: the code for any purpose, the assets for noncommercial ones.
 This software is provided "as is", without warranty of any kind. See the applicable license texts for details.
 
 ## Additional Terms for the Code

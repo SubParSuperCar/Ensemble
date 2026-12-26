@@ -12,7 +12,7 @@ public sealed class NavigatorServiceTests
 	{
 		var navigator = new NavigatorService(new ServiceCollection().BuildServiceProvider());
 
-		navigator.GoTo<FirstPage>();
+		navigator.GoTo<FirstPage>(arguments: "argument");
 		var first = (FirstPage)navigator.Current!;
 
 		navigator.GoTo<SecondPage>(true);
@@ -20,13 +20,14 @@ public sealed class NavigatorServiceTests
 		navigator.GoBack();
 
 		Assert.True(first.WasDisposed);
-		Assert.IsType<FirstPage>(navigator.Current);
+		Assert.Equal("argument", Assert.IsType<FirstPage>(navigator.Current).Argument);
 		Assert.NotSame(first, navigator.Current);
 		Assert.False(navigator.CanGoBack);
 	}
 
-	public sealed class FirstPage : ViewModelBase
+	public sealed class FirstPage(string argument) : ViewModelBase
 	{
+		public string Argument => argument;
 		public bool WasDisposed => IsDisposed;
 	}
 

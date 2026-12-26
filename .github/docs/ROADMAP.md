@@ -330,7 +330,8 @@ Avalonia + Estragonia. MVVM, NavigatorService, ViewLocatorService in place.
   shader sampling the 3D frame under each widget, at a GPU cost to measure first
 - [ ] (M) Data between widgets - a widget opened by another with a payload (e.g., a Creation Info widget for the plot
   picked in the Plot Selector): `WidgetManagerService.Open` taking an argument the new view model receives, keyed by
-  its type, rather than a shared service every widget polls
+  its type, rather than a shared service every widget polls. Menu pages already get theirs this way, as constructor
+  arguments through `NavigatorService.GoTo`; a widget that's already open still needs a way to receive a new one
 - [ ] (M) Minimize for cacheable widgets - a widget whose descriptor opts in gets a Minimize button beside Maximize
   and Close. Minimizing hides it but keeps its view model and view alive, so reopening it (from the drawer, a tool, or
   a key) brings it back as it was, without a rebuild; Close still disposes it, so widgets stay fresh by default. The

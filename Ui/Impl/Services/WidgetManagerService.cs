@@ -51,7 +51,9 @@ public sealed class WidgetManagerService : DisposableObject, IScopedObject
 		if (_entriesByType.TryGetValue(typeof(TViewModel), out var entry))
 			return entry;
 
-		entry = new WidgetEntry(this, typeof(TViewModel), TViewModel.Descriptor, _services.Create<TViewModel>);
+		entry = new WidgetEntry(
+			this, typeof(TViewModel), TViewModel.Descriptor, () => _services.Create<TViewModel>());
+
 		var index = Entries.Count(other => StringComparer.OrdinalIgnoreCase.Compare(other.Title, entry.Title) < 0);
 
 		_entriesByType.Add(entry.Type, entry);

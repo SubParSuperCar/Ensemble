@@ -591,7 +591,8 @@ device (Vulkan, or native Metal on macOS) and forwards input, focus, clipboard, 
 - **Self-registration.** Services and view models register themselves through marker interfaces (`ITransientObject`,
   `IScopedObject`, `ISingletonObject`); views bind to view models through `IViewFor<TViewModel>` and
   `ViewLocatorService`.
-- **Navigation.** `NavigatorService` handles menu navigation (`GoTo<TViewModel>()`, `GoBack()`).
+- **Navigation.** `NavigatorService` handles menu navigation (`GoTo<TViewModel>()`, `GoBack()`). A page can be opened
+  with arguments for its constructor, such as the document to show, and gets them again when going back to it.
 - **Widgets.** In-game windows (Plot Selector, Asset Selector, Property Editor, Paint Palette, Text Chat, Web Browser,
   Lua Editor, Log Output) are widgets (`IWidget` + `WidgetDescriptor`), registered automatically and opened and closed
   by `WidgetManagerService`; they drag, resize, maximize, and reopen where they were.

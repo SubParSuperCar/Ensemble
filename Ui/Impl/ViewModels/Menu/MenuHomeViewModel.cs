@@ -36,7 +36,10 @@ public sealed partial class MenuHomeViewModel : ViewModelBase
 	private void GoToSession() => _navigator.GoTo<SessionModeSelectorViewModel>();
 
 	[RelayCommand]
-	private void GoToDocFileViewer() => _navigator.GoTo<MenuDocFileViewModel>();
+	private void GoToDocFileViewer() => _navigator.GoTo<MenuDocFileViewModel>(arguments: DocFile.Readme);
+
+	[RelayCommand]
+	private void GoToLicense() => _navigator.GoTo<MenuDocFileViewModel>(arguments: DocFile.License);
 
 	[RelayCommand]
 	private void GoToWebBrowser() => _navigator.GoTo<MenuWebBrowserViewModel>();

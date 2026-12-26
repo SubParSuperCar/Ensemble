@@ -1,31 +1,43 @@
 [gd_resource type="Resource" script_class="AssetMaterial" format=3 uid="uid://ckawon1wsafgf"]
 
-[ext_resource type="Script" uid="uid://ctgp55iclfbsa" path="res://Scripts/Assets/Materials/AssetMaterial.cs" id="1_7rgkm"]
+[ext_resource type="Script" uid="uid://ctgp55iclfbsa" path="res://Scripts/Assets/Materials/AssetMaterial.cs" id="1_script"]
 
-[sub_resource type="Gradient" id="Gradient_teewt"]
-colors = PackedColorArray(0.62352943, 1, 1, 1, 0.8745098, 1, 1, 1)
+[sub_resource type="Gradient" id="Gradient_cracks"]
+offsets = PackedFloat32Array(0, 0.0625, 0.125, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.75, 0.9, 1, 1, 0.625, 0.85, 0.95, 1, 0.5, 0.75, 0.9, 1)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_0mpla"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cracks"]
+noise_type = 2
+frequency = 0.015
+fractal_type = 0
+cellular_return_type = 4
+domain_warp_enabled = true
+domain_warp_amplitude = 40.0
+domain_warp_frequency = 0.02
+domain_warp_fractal_octaves = 3
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_mgcgg"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cracks"]
 width = 256
 height = 256
-noise = SubResource("FastNoiseLite_0mpla")
-color_ramp = SubResource("Gradient_teewt")
+noise = SubResource("FastNoiseLite_cracks")
+color_ramp = SubResource("Gradient_cracks")
 seamless = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dms3b"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ice"]
 transparency = 4
-albedo_color = Color(1, 1, 1, 0.75)
-albedo_texture = SubResource("NoiseTexture2D_mgcgg")
-roughness = 0.25
+albedo_color = Color(1, 1, 1, 0.8125)
+albedo_texture = SubResource("NoiseTexture2D_cracks")
+metallic_specular = 1.0
+roughness = 0.125
+rim_enabled = true
+rim = 0.5
 uv1_triplanar = true
 
 [resource]
-script = ExtResource("1_7rgkm")
+script = ExtResource("1_script")
 MaterialId = 2
 MaterialName = &"Slick Ice"
-Look = SubResource("StandardMaterial3D_dms3b")
+Look = SubResource("StandardMaterial3D_ice")
 Density = 78.125
 Friction = 0.0
 metadata/_custom_type_script = "uid://ctgp55iclfbsa"

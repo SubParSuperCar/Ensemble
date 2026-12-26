@@ -39,6 +39,10 @@ Ending a session others are in, by *Quit Session* or by closing the window, asks
 Choose *Play &rarr; Multi-Player (Online) &rarr; Join (Client)*, then enter the host's address (or host name) and port,
 or a single `<address>:<port>` code. Display names are remembered between sessions.
 
+On macOS, joining a host on your own network needs permission. Allow it when macOS asks, then join again, as the first
+attempt fails while it's asking. You can change it later under *System Settings &rarr; Privacy & Security &rarr; Local
+Network*.
+
 ### Dedicated Servers
 
 Run the executable headless with user arguments after `--`, e.g.,

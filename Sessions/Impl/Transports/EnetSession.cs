@@ -283,7 +283,9 @@ public sealed class EnetSession(SceneMultiplayer multiplayer, ISessionConfig con
 
 		Failed?.Invoke(
 			$"Couldn't reach {new HostEndPoint(join.Address, join.Port)}. The host may be offline or full, the " +
-			"address or port wrong, or the port closed.");
+			"address or port wrong, or the port closed." + (OperatingSystem.IsMacOS()
+				? " On your own network, macOS must also allow Ensemble under Privacy & Security > Local Network."
+				: ""));
 	}
 
 	private void OnServerDisconnected() =>

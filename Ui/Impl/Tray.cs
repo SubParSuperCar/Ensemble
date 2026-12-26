@@ -48,7 +48,12 @@ public static class Tray
 		TrayIcon.SetIcons(Application.Current!, [icon]);
 	}
 
-	public static void Hide() => TrayIcon.SetIcons(Application.Current!, null);
+	public static void Hide()
+	{
+		// None yet if the game quits while it starts
+		if (Application.Current is { } application)
+			TrayIcon.SetIcons(application, null);
+	}
 
 	private static NativeMenuItem CreateItem(string header, string iconKey, Action action)
 	{

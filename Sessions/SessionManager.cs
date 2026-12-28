@@ -59,7 +59,7 @@ public partial class SessionManager : Node
 	private static readonly StringName RestartAction = "debug_session_restart";
 
 	private static readonly TimeSpan RegistrationTimeout = TimeSpan.FromSeconds(10);
-	private static readonly TimeSpan StopTimeout = TimeSpan.FromSeconds(1);
+	private static readonly TimeSpan StopTimeout = TimeSpan.FromSeconds(2);
 
 	private string _displayName = string.Empty;
 	private ISession? _session;

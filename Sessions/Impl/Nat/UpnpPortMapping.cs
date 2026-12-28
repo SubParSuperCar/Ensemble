@@ -12,7 +12,8 @@ namespace EnsembleRoot.Sessions.Nat;
 /// <remarks>
 ///     UPnP calls block, so they run off the main thread, one at a time across all instances (a closing mapping's
 ///     removal can't race a new one for the same port); events are raised on the opener's context. The mapping is
-///     leased and renewed while open, so it expires on its own if the process dies before disposing it.
+///     leased and renewed while open, so it expires on its own if the process dies before disposing it, except on
+///     routers that only support permanent leases, where it stays until it's removed or mapped again.
 /// </remarks>
 public sealed class UpnpPortMapping(int port) : IAsyncDisposable
 {
@@ -42,7 +43,13 @@ public sealed class UpnpPortMapping(int port) : IAsyncDisposable
 	public event Action<string>? Opened;
 	public event Action<string>? Failed;
 
-	public void Open() => _ = OpenAsync(_cts.Token);
+	public void Open()
+	{
+		// Godot sets a class up when it's first created, and warns if discovery's thread is the one to do it
+		new UpnpDevice().Dispose();
+
+		_ = OpenAsync(_cts.Token);
+	}
 
 	private static bool IsPublic(IPAddress address) =>
 		address.AddressFamily is not AddressFamily.InterNetwork ||
@@ -110,8 +117,11 @@ public sealed class UpnpPortMapping(int port) : IAsyncDisposable
 
 		var result = AddMapping();
 
-		if (result is Upnp.UpnpResult.OnlyPermanentLeaseSupported)
+		// Not every router that only supports permanent leases says so; some call the duration an invalid argument
+		if (result is Upnp.UpnpResult.OnlyPermanentLeaseSupported or Upnp.UpnpResult.InvalidArgs)
 		{
+			Log.Debug("The router refused a timed lease ({Result}). Asking for a permanent one...", result);
+
 			_leaseSeconds = 0;
 			result = AddMapping();
 		}

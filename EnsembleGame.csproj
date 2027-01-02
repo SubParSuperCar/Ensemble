@@ -141,7 +141,7 @@
 
   <!-- Shown in the IDE only. Whole folders come first, as a file matching two patterns of one include is listed twice. -->
   <ItemGroup>
-    <None Include="assets/**;Properties/**" Exclude="@(None);**/*.gdignore;**/*.import;**/*.mp3"/>
+    <None Include="assets/**;Properties/**" Exclude="@(None);**/*.gdignore;**/*.import;**/*.uid"/>
     <None
       Include="**/*.gd;**/*.gdshader;**/*.gdshaderinc;**/*.tscn;**/*.scn;**/*LICENSE*"
       Exclude="@(None);.godot/**;bin/**;Estragonia/**;scenes/**"/>

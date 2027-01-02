@@ -277,14 +277,25 @@ public abstract partial class PropertyItem(PropertyKey key) : ObservableObject
 
 public sealed partial class TogglePropertyItem(PropertyKey key) : PropertyItem(key)
 {
-	[ObservableProperty] public partial bool Value { get; set; }
+	[ObservableProperty]
+	[NotifyPropertyChangedFor(nameof(Text))]
+	public partial bool? Value { get; private set; }
+
+	public string Text => Value?.ToString() ?? Placeholder;
 
 	protected override string TypeName => "Toggle";
 
-	// Mixed shows as off, with the row's warning, so one click sets every selected asset on
-	protected override void Load(CoreVariant value) => Value = !value.IsNull && (bool)value;
+	protected override void Load(CoreVariant value) => Value = value.IsNull ? null : (bool)value;
 
-	partial void OnValueChanged(bool value) => Commit(value);
+	partial void OnValueChanged(bool? value)
+	{
+		if (value is { } changed)
+			Commit(changed);
+	}
+
+	// A mixed one turns on
+	[RelayCommand]
+	private void Toggle() => Value = Value is not true;
 }
 
 public sealed partial class IntegerPropertyItem(PropertyKey key) : PropertyItem(key)

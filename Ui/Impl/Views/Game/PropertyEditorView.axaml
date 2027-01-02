@@ -63,6 +63,12 @@
                         <Style Selector="Button.reset:disabled">
                             <Setter Property="Opacity" Value="0" />
                         </Style>
+
+                        <!-- Filled, so the whole row is a target rather than only the box and its text -->
+                        <Style Selector="CheckBox /template/ ContentPresenter#PART_ContentPresenter">
+                            <Setter Property="Background" Value="Transparent" />
+                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                        </Style>
                     </ItemsControl.Styles>
 
                     <ItemsControl.ItemsPanel>
@@ -74,14 +80,13 @@
                     <!-- Each property type gets its own editor -->
                     <ItemsControl.DataTemplates>
                         <DataTemplate DataType="vm:TogglePropertyItem">
-                            <!-- Filled with empty content, so the whole row is a target rather than only the box -->
+                            <!-- Toggled by the command, as a check box itself turns off when mixed -->
                             <CheckBox
-                                IsChecked="{Binding Value}"
+                                Content="{Binding Text}"
+                                IsChecked="{Binding Value, Mode=OneWay}"
+                                Command="{Binding ToggleCommand}"
                                 HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-                                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
-
-                                <Border Background="Transparent" />
-                            </CheckBox>
+                                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
                         </DataTemplate>
 
                         <DataTemplate DataType="vm:IntegerPropertyItem">

@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
+using Avalonia.Media;
 using Avalonia.Threading;
 using AvaloniaEdit.Rendering;
 using AvaloniaEdit.TextMate;
@@ -41,6 +42,7 @@ public sealed partial class LuaEditorView : UserControl, IViewFor<LuaEditorViewM
 				Height = LogoSize,
 				Margin = new Thickness(2, 0, 0, 4),
 				Opacity = 0.75,
+				Effect = (IEffect)Application.Current!.FindResource("StrokeEffect")!,
 				IsHitTestVisible = false
 			},
 			KnownLayer.Background,

@@ -1,5 +1,6 @@
 using System.Globalization;
 using EnsembleRoot.Common.Utils;
+using Godot;
 
 namespace EnsembleRoot.Common.Text;
 
@@ -25,7 +26,11 @@ public static class AppCulture
 	/// <summary>Sets the culture, or goes back to the system's with null, and remembers it.</summary>
 	public static void Set(CultureInfo? culture)
 	{
-		Apply(culture ?? SystemCulture);
+		var applied = culture ?? SystemCulture;
+		Apply(applied);
+
+		// Once more from the main loop, as an async caller's (e.g., a script's) is undone when the call returns
+		Callable.From(() => Apply(applied)).CallDeferred();
 
 		var value = culture is null ? SystemValue : culture.Name is "" ? InvariantValue : culture.Name;
 		UserData.SetValue(Section, CultureKey, value);

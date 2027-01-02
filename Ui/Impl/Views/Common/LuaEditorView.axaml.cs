@@ -2,7 +2,9 @@ using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Layout;
 using Avalonia.Threading;
+using AvaloniaEdit.Rendering;
 using AvaloniaEdit.TextMate;
 using EnsembleRoot.Ui.Abstractions;
 using EnsembleRoot.Ui.Controls;
@@ -19,6 +21,7 @@ public sealed partial class LuaEditorView : UserControl, IViewFor<LuaEditorViewM
 	private const ThemeName SyntaxTheme = ThemeName.OneDark;
 	private const int IndentationSize = 2;
 	private const int RulerPosition = 60;
+	private const double LogoSize = 48d;
 
 	private TextMate.Installation? _textMate;
 
@@ -26,6 +29,22 @@ public sealed partial class LuaEditorView : UserControl, IViewFor<LuaEditorViewM
 	{
 		InitializeComponent();
 		EditorMenu.Apply(Editor);
+
+		// A layer covers only the code, so the logo stays beside the line numbers as they widen. Their ruler adds 2 to
+		// its left margin.
+		Editor.TextArea.TextView.InsertLayer(
+			new LuaLogo
+			{
+				HorizontalAlignment = HorizontalAlignment.Left,
+				VerticalAlignment = VerticalAlignment.Bottom,
+				Width = LogoSize,
+				Height = LogoSize,
+				Margin = new Thickness(2, 0, 0, 4),
+				Opacity = 0.75,
+				IsHitTestVisible = false
+			},
+			KnownLayer.Background,
+			LayerInsertionPosition.Above);
 	}
 
 	protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)

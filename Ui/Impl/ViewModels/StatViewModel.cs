@@ -157,7 +157,7 @@ public sealed partial class StatViewModel : ViewModelBase
 			$"{DisplayServer.WindowGetVsyncMode()} @ {DisplayServer.ScreenGetRefreshRate():F0} Hz");
 
 		return Engine.MaxFps > 0
-			? string.Create(CultureInfo.InvariantCulture, $"{vsync}, capped at {Engine.MaxFps} FPS")
+			? string.Create(CultureInfo.InvariantCulture, $"{vsync}, {Engine.MaxFps} FPS cap")
 			: vsync;
 	}
 

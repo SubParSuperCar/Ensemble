@@ -24,6 +24,7 @@ public sealed partial class TextChatView : UserControl, IViewFor<TextChatViewMod
 	public TextChatView()
 	{
 		InitializeComponent();
+		EditorMenu.Apply(ChatLog);
 
 		ChatLog.Document.UndoStack.SizeLimit = 0;
 		ChatLog.TextArea.TextView.LineTransformers.Add(new NametagColorizer(this));

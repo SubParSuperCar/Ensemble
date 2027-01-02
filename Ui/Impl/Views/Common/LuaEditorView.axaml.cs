@@ -25,6 +25,7 @@ public sealed partial class LuaEditorView : UserControl, IViewFor<LuaEditorViewM
 	public LuaEditorView()
 	{
 		InitializeComponent();
+		EditorMenu.Apply(Editor);
 	}
 
 	protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)

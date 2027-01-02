@@ -10,7 +10,23 @@
         <Setter Property="Height" Value="16" />
     </Style>
 
-    <!-- The text boxes' own menus, by their SimpleTheme headers -->
+    <!-- The text boxes' and editors' menus, by their headers -->
+    <Style Selector="MenuItem[Header=Undo]">
+        <Setter Property="Icon">
+            <Template>
+                <PathIcon Data="{StaticResource UndoIcon}" />
+            </Template>
+        </Setter>
+    </Style>
+
+    <Style Selector="MenuItem[Header=Redo]">
+        <Setter Property="Icon">
+            <Template>
+                <PathIcon Data="{StaticResource RedoIcon}" />
+            </Template>
+        </Setter>
+    </Style>
+
     <Style Selector="MenuItem[Header=Cut]">
         <Setter Property="Icon">
             <Template>
@@ -31,6 +47,14 @@
         <Setter Property="Icon">
             <Template>
                 <PathIcon Data="{StaticResource PasteIcon}" />
+            </Template>
+        </Setter>
+    </Style>
+
+    <Style Selector="MenuItem[Header=Select All]">
+        <Setter Property="Icon">
+            <Template>
+                <PathIcon Data="{StaticResource SelectAllIcon}" />
             </Template>
         </Setter>
     </Style>

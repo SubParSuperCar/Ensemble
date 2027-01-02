@@ -26,6 +26,7 @@ public sealed partial class LogOutputView : UserControl, IViewFor<LogOutputViewM
 	public LogOutputView()
 	{
 		InitializeComponent();
+		EditorMenu.Apply(Output);
 
 		Options.RenderTransform = _slide;
 

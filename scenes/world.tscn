@@ -118,6 +118,44 @@ glow_strength = 1.2
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_1kice"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_lakw3"]
+size = Vector3(768, 1, 1536)
+
+[sub_resource type="Gradient" id="Gradient_lakw3"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.5)
+colors = PackedColorArray(0.5, 0.5, 0.5, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pm21f"]
+gradient = SubResource("Gradient_lakw3")
+width = 2
+height = 2
+fill = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lakw3"]
+transparency = 1
+shading_mode = 2
+albedo_texture = SubResource("GradientTexture2D_pm21f")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_offset = Vector3(0.5, 0, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kpybi"]
+next_pass = SubResource("StandardMaterial3D_lakw3")
+shading_mode = 2
+albedo_texture = SubResource("GradientTexture2D_pm21f")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+distance_fade_max_distance = 1024.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lakw3"]
+material = SubResource("StandardMaterial3D_kpybi")
+size = Vector2(768, 1536)
+
 [node name="World" type="Node3D" unique_id=1840370715]
 script = ExtResource("1_o8fc1")
 
@@ -162,6 +200,13 @@ metadata/_edit_lock_ = true
 transform = Transform3D(-0.702705, -0.061782, 0.708794, -0.141675, 0.988423, -0.054302, -0.697233, -0.138577, -0.703322, 652, 41.25, -932)
 Id = 4
 MaxOccupantCount = 10
+metadata/_edit_lock_ = true
+
+[node name="Flat Plane Plot" parent="Plots" unique_id=958947624 instance=ExtResource("13_munwf")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1536, 0.01, -512)
+Id = 5
+MaxOccupantCount = 5
+MaxTotalInstanceCount = 5000
 metadata/_edit_lock_ = true
 
 [node name="Plots Base" type="StaticBody3D" parent="." unique_id=523232624]
@@ -227,6 +272,21 @@ light_target = NodePath("../../Sky/SunLight")
 
 [node name="Tunnel Lighting" parent="Map/Cave" parent_id_path=PackedInt32Array(125306369, 885369472) index="3" unique_id=1038667405 node_paths=PackedStringArray("sky")]
 sky = NodePath("../../../Sky")
+
+[node name="Flat Plane" type="StaticBody3D" parent="Map" unique_id=1142900874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1536, 0, -512)
+
+[node name="Collider" type="CollisionShape3D" parent="Map/Flat Plane" unique_id=1407089948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_lakw3")
+metadata/_edit_lock_ = true
+
+[node name="Mesh" type="MeshInstance3D" parent="Map/Flat Plane" unique_id=2052118970]
+cast_shadow = 0
+visibility_range_end = 825.0
+visibility_range_end_margin = 75.0
+mesh = SubResource("PlaneMesh_lakw3")
+metadata/_edit_lock_ = true
 
 [editable path="Map"]
 [editable path="Map/Cave/Crystals 2/Crystal 1"]

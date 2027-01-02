@@ -289,6 +289,15 @@ Known hard parts:
 - [ ] (S) Ratcheting camera - the camera doesn't pop in past an obstruction behind it (a pole, a pillar): it stays
   behind it until zoomed in, and zooming back out stops at it, so players place the camera instead of the camera
   jumping
+- [ ] (M) Spawn location selection - the plot's owner picks where its creation spawns (on its plot, as today, or at one
+  of the map's spawn locations: a runway, the water, a test track), from a flyout at the right of the Spawn / Despawn
+  button, marked with a location pin. That button is the owner's alone already, and the choice covers everyone on the
+  plot. What it takes:
+    - Spawn locations are named markers in the map's scene, each with room for a plot's bounds, so a map brings its own
+    - `SetPlotSpawnedAction` carries the chosen one, and the host validates it (it exists, and nothing is in the way),
+      so every peer builds the creation in the same place
+    - Creations spawn in place today, so the move applies to the assemblies before the first tick, and whoever stands
+      on the plot has to come along or be able to reach their seats
 - [ ] (M) Plots of other sizes and shapes - Core's plots have no geometry, so a size is the scene's: a plot's boundary
   and grid come from its node, and placement checks a box. Rectangles of any size fit as they are (a `Size` per plot
   node, used by the grid shader, the outlines, and `PlotPlacement`); irregular shapes would need the boundary as a
@@ -303,6 +312,16 @@ Known hard parts:
   Whatever wins becomes a quality setting between full and `perf_mod()`, picked by measured frame rate rather than by
   GPU name, and never overriding the player's own choice
 - [ ] (L) A real map, built with Unibuilder
+- [ ] (L) Map selection in single-player - choosing the map when starting a single-player session, so players with
+  modest hardware can pick a smaller, lighter one than the main map. Single-player only: in multiplayer, every client
+  would also have to load the host's map before it syncs, and server exports are trimmed around the one map. The menu is
+  the small part, as much assumes a single map:
+    - `world.tscn` instances `map.tscn` beside the sky, the plots, and the plots' base, and `WorldManager` always loads
+      it. The session would name its map instead, and what depends on the map (where the plots and players go, the
+      plots' base, the sea level) would move into the map's scene
+    - The world, the players, and the Lua console reach the terrain and grass by fixed paths, which a map without
+      Terrain3D wouldn't have, so those become optional, or something each map's root offers
+    - Creations are saved relative to their plot, so they should carry over between maps as they are
 - [ ] (L) Speaker asset (and/or a music player widget) - plays audio to nearby players. Open problems: moderating
   inappropriate audio, replicating playback, and storing / fetching the audio in the first place
 
@@ -361,6 +380,15 @@ Avalonia + Estragonia. MVVM, NavigatorService, ViewLocatorService in place.
       assembly, whose state every peer has (proxies replay it), and smoothed, as G-force differentiates velocity; the
       height above ground is one ray down. A HUD element rather than a widget, as it appears and goes with the seat;
       the backend comes first, and the layout waits for the owner
+- [ ] (S) Calculator widget - a plain one, for gear ratios and dimensions while building
+- [ ] (M) Task manager widget - CPU and GPU use, memory (DRAM and VRAM), and the running processes with what each uses,
+  in the spirit of the system terminal and the Web Browser: not every widget has to serve the building, and odd ones are
+  features too. Process lists and counters differ per OS (GPU ones most of all, per vendor too), so what a platform
+  can't tell is left out. Sampled only while the widget is open
+- [ ] (M) US emergency alerts widget - the Emergency Alert System's alerts for the player's area, as Baja Builders had.
+  The National Weather Service's public API lists current and recent alerts by state, zone, or point, without a key;
+  alerts from other agencies come through FEMA's IPAWS archive. Offered only where the system's region is the US, and
+  the player enters their state or county rather than being located by their IP address, which stays private
 - [ ] (S) Main menu personality - community links (e.g., Discord) and randomized flavor text
 - [x] (S) Web browser on WPE WebKit 2.54+ - Avalonia's WPE adapter drives the WPEPlatform API since WebView 12.1.2,
   which the browser accepts alongside the legacy API. It renders on Linux only (other engines need native windows

@@ -9,18 +9,22 @@
     x:Class="EnsembleRoot.Ui.Views.ClockView"
     x:DataType="vm:ClockViewModel">
 
-    <!-- Only the time flips, as the session duration changes every frame -->
-    <Border
+    <Button
+        ToolTip.Tip="Shows a calendar."
         Background="{DynamicResource TranslucentBackgroundBrush}"
         HorizontalAlignment="Center" VerticalAlignment="Center"
-        Padding="2"
-        IsHitTestVisible="False">
+        Padding="1">
 
+        <Button.Flyout>
+            <Flyout Placement="Bottom" VerticalOffset="4" Opening="OnFlyoutOpening" />
+        </Button.Flyout>
+
+        <!-- Only the time flips, as the session duration changes every frame -->
         <StackPanel Orientation="Horizontal">
             <TextBlock Text="{Binding Date}" />
             <c:FlipText Text="{Binding Time}" />
             <TextBlock Text="{Binding Details}" />
         </StackPanel>
-    </Border>
+    </Button>
 
 </UserControl>

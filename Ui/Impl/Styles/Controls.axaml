@@ -22,6 +22,12 @@
         <Setter Property="Foreground" Value="{DynamicResource HighlightBrush}" />
     </Style>
 
+    <!-- SimpleTheme's text color for today doesn't follow the accent behind it -->
+    <Style Selector="CalendarDayButton:today /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Foreground" Value="{DynamicResource HighlightForegroundBrush}" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+
     <!-- The flyouts' gap from what opens them, which SimpleTheme's drop-down lists lack -->
     <Style Selector="ComboBox /template/ Popup#PART_Popup">
         <Setter Property="Placement" Value="Top" />

@@ -16,6 +16,11 @@
             <Setter Property="BaselineAlignment" Value="Superscript" />
             <Setter Property="FontSize" Value="12" />
         </Style>
+
+        <Style Selector="TextBlock.caption">
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="LetterSpacing" Value="0" />
+        </Style>
     </UserControl.Styles>
 
     <Border
@@ -119,17 +124,27 @@
             <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="4">
                 <Button
                     Name="UndoButton"
-                    Content="&lt;-"
                     Command="{Binding UndoCommand}"
                     ToolTip.Tip="Undoes your last tool edit on this plot. (Bound to Ctrl+Z)"
-                    IsEnabled="{Binding IsUndoEnabled}" />
+                    IsEnabled="{Binding IsUndoEnabled}">
+
+                    <StackPanel>
+                        <PathIcon Data="{StaticResource UndoIcon}" Width="16" Height="16" />
+                        <TextBlock Classes="caption" Text="Undo" />
+                    </StackPanel>
+                </Button>
 
                 <Button
                     Name="RedoButton"
-                    Content="-&gt;"
                     Command="{Binding RedoCommand}"
                     ToolTip.Tip="Redoes your last undone tool edit on this plot. (Bound to Ctrl+X or Ctrl+Y)"
-                    IsEnabled="{Binding IsRedoEnabled}" />
+                    IsEnabled="{Binding IsRedoEnabled}">
+
+                    <StackPanel>
+                        <PathIcon Data="{StaticResource RedoIcon}" Width="16" Height="16" />
+                        <TextBlock Classes="caption" Text="Redo" />
+                    </StackPanel>
+                </Button>
             </StackPanel>
 
             <StackPanel

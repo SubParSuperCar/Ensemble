@@ -270,9 +270,13 @@ public class AvaloniaControl : GdControl
 		if (_topLevel is null)
 			return;
 
-		if (TryHandleInput(_topLevel.Impl, @event) || TryHandleAction(@event))
+		if (TryHandleInput(_topLevel.Impl, @event) || TryHandleAction(@event) || IsStoppedGesture(@event))
 			AcceptEvent();
 	}
+
+	// Godot's mouse filter stops the wheel here, even unhandled, but lets trackpad gestures on to the game
+	private bool IsStoppedGesture(InputEvent inputEvent) =>
+		inputEvent is InputEventGesture && MouseFilter is MouseFilterEnum.Stop && !MouseForcePassScrollEvents;
 
 	private bool TryHandleAction(InputEvent inputEvent)
 	{

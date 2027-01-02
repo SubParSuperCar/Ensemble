@@ -602,6 +602,8 @@ device (Vulkan, or native Metal on macOS) and forwards input, focus, clipboard, 
   Panel spacing snaps to whole pixels at the UI's scale, since Avalonia rounds children but not the gaps between them.
   Text that keeps growing (the log output, the chat) lives in AvaloniaEdit documents, which lay out only the lines in
   view; a text block lays out all of its text again on any change.
+- **Input** over the UI stays in it, whether or not a control uses it, and the rest reaches the game. Godot's mouse
+  filter does this for the mouse, its wheel included, but not for trackpad gestures, so the fork accepts those itself.
 - **Theming** follows the OS's light or dark mode and accent color (unless `set_ui_accent` overrides it), adjusting
   colors in the Oklab color space to keep text readable.
 - **Rich tools:** a Markdown document viewer (with Mermaid diagrams) for these docs, a Lua editor with syntax

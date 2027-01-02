@@ -128,6 +128,7 @@
       <HintPath>Estragonia/Lib/Avalonia.Skia.dll</HintPath>
       <Private>true</Private>
     </Reference>
+    <EmbeddedResource Include="Ui/Impl/LuaLogo.gif" LogicalName="EnsembleRoot.Ui.LuaLogo.gif"/>
   </ItemGroup>
 
   <!-- Published beside the executable, for the in-game document viewer -->

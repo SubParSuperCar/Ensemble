@@ -296,8 +296,9 @@ filter uses David Sojevic's [profanity-list](https://github.com/dsojevic/profani
 stored compressed, so its terms aren't readable in the source; see `/.github/scripts/profanity-list.sh`. UI icons are
 from Microsoft's [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (MIT; see
 `/Ui/Impl/Icons.LICENSE.txt`), and the GitHub and itch.io logos from [Simple Icons](https://simpleicons.org/) (CC0); the
-logos are their owners' trademarks. Chat nametag colors use the algorithm from Baja Builders, Ensemble's Roblox
-predecessor.
+logos are their owners' trademarks. The Lua Editor's logo is from [lua.org](https://www.lua.org/): Copyright &copy; 1998
+Lua.org, graphic design by Alexandre Nakonechnyj (see `/Ui/Impl/LuaLogo.LICENSE.txt`). Chat nametag colors use the
+algorithm from Baja Builders, Ensemble's Roblox predecessor.
 
 ---
 

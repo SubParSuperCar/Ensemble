@@ -40,14 +40,15 @@ These are requests; the licenses and the terms above are the requirements.
 
 These are distributed under their own licenses, not the ones above:
 
-| Component      | Location                     | License                                            |
-|----------------|------------------------------|----------------------------------------------------|
-| Estragonia     | `/Estragonia/` (forked)      | [**MIT**](./Estragonia/license.txt)                |
-| Terrain3D      | `/addons/terrain_3d/`        | [**MIT**](./addons/terrain_3d/LICENSE.txt)         |
-| Sky3D          | `/addons/sky_3d/`            | [**MIT**](./addons/sky_3d/LICENSE.txt)             |
-| Resonate       | `/addons/resonate/`          | [**MIT**](./addons/resonate/LICENSE)               |
-| Rider plugin   | `/addons/rider-plugin/`      | [**MIT**](./addons/rider-plugin/LICENCE)           |
-| profanity-list | `/Common/Text/` (compressed) | [**MIT**](./Common/Text/ProfanityList.LICENSE.txt) |
+| Component      | Location                     | License                                              |
+|----------------|------------------------------|------------------------------------------------------|
+| Estragonia     | `/Estragonia/` (forked)      | [**MIT**](./Estragonia/license.txt)                  |
+| Terrain3D      | `/addons/terrain_3d/`        | [**MIT**](./addons/terrain_3d/LICENSE.txt)           |
+| Sky3D          | `/addons/sky_3d/`            | [**MIT**](./addons/sky_3d/LICENSE.txt)               |
+| Resonate       | `/addons/resonate/`          | [**MIT**](./addons/resonate/LICENSE)                 |
+| Rider plugin   | `/addons/rider-plugin/`      | [**MIT**](./addons/rider-plugin/LICENCE)             |
+| profanity-list | `/Common/Text/` (compressed) | [**MIT**](./Common/Text/ProfanityList.LICENSE.txt)   |
+| Lua logo       | `/Ui/Impl/LuaLogo.gif`       | [**Lua.org's terms**](./Ui/Impl/LuaLogo.LICENSE.txt) |
 
 NuGet packages are distributed under their respective licenses. The `OBJ` meshes under `/assets/meshes/`, except
 `plots_base.obj`, were created by "Shrimp Fried Koishi"; see the README's [**Credits**](./.github/README.md#credits).

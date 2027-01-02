@@ -4,6 +4,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="using:EnsembleRoot.Ui.ViewModels"
+    xmlns:c="using:EnsembleRoot.Ui.Controls"
     xmlns:ae="using:AvaloniaEdit"
     mc:Ignorable="d" d:DesignWidth="384" d:DesignHeight="256"
     x:Class="EnsembleRoot.Ui.Views.LuaEditorView"
@@ -16,6 +17,13 @@
                 Color="{DynamicResource ThemeBackgroundColor}"
                 Opacity="0.875" />
         </Grid.Background>
+
+        <!-- Beneath the code, as the editor's background is clear -->
+        <c:LuaLogo
+            HorizontalAlignment="Left" VerticalAlignment="Bottom"
+            Width="32" Height="32"
+            Margin="4"
+            Opacity="0.5" />
 
         <ae:TextEditor
             Name="Editor"

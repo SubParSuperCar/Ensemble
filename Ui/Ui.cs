@@ -169,7 +169,7 @@ public partial class Ui : Control
 	private void SetRenderScale(double scale)
 	{
 		_host.RenderScaling = scale;
-		PanelSpacing.Scale = scale;
+		PixelSnapping.Scale = scale;
 	}
 
 	private void DisableAntialiasing()

@@ -41,7 +41,7 @@ public sealed class App : Application
 	public override void Initialize()
 	{
 		NumberBoxes.Register();
-		PanelSpacing.Register();
+		PixelSnapping.Register();
 		AvaloniaXamlLoader.Load(this);
 	}
 

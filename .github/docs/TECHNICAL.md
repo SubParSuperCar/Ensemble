@@ -599,9 +599,9 @@ device (Vulkan, or native Metal on macOS) and forwards input, focus, clipboard, 
 - **Rendering.** Each UI frame runs Avalonia's queued work (animations, layout) and then redraws only the regions that
   changed, straight into the texture Godot draws, which keeps the rest (Debug builds' render overlays draw through a
   layer instead). A resize starts a new texture, which Godot shows once the UI has drawn to it.
-  Panel spacing snaps to whole pixels at the UI's scale, since Avalonia rounds children but not the gaps between them.
-  Text that keeps growing (the log output, the chat) lives in AvaloniaEdit documents, which lay out only the lines in
-  view; a text block lays out all of its text again on any change.
+  Margins and panel spacing snap to whole pixels at the UI's scale, which Avalonia's own rounding leaves out or gets a
+  pixel wrong. Text that keeps growing (the log output, the chat) lives in AvaloniaEdit documents, which lay out only
+  the lines in view; a text block lays out all of its text again on any change.
 - **Input** over the UI stays in it, whether or not a control uses it, and the rest reaches the game. Godot's mouse
   filter does this for the mouse, its wheel included, but not for trackpad gestures, so the fork accepts those itself.
 - **Theming** follows the OS's light or dark mode and accent color (unless `set_ui_accent` overrides it), adjusting

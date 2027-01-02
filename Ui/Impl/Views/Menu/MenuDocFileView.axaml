@@ -6,7 +6,8 @@
     x:DataType="vm:MenuDocFileViewModel">
 
     <Grid>
-        <ContentControl Content="{Binding Content}" />
+        <!-- Below the clock, which would cover its tabs -->
+        <ContentControl Content="{Binding Content}" Margin="0,36,0,0" />
 
         <Button
             Content="&lt;- Back"

@@ -38,8 +38,21 @@
             HorizontalAlignment="Center" VerticalAlignment="Top"
             Margin="2">
 
-            <Button Content="&lt;-" Command="{Binding GoBackCommand}" ToolTip.Tip="Goes back to the previous page." />
-            <Button Content="-&gt;" Command="{Binding GoForwardCommand}" ToolTip.Tip="Goes forward to the next page." />
+            <Button
+                Command="{Binding GoBackCommand}"
+                ToolTip.Tip="Goes back to the previous page."
+                Width="32" Height="32">
+
+                <PathIcon Data="{StaticResource UndoIcon}" Width="16" Height="16" />
+            </Button>
+
+            <Button
+                Command="{Binding GoForwardCommand}"
+                ToolTip.Tip="Goes forward to the next page."
+                Width="32" Height="32">
+
+                <PathIcon Data="{StaticResource RedoIcon}" Width="16" Height="16" />
+            </Button>
 
             <Button
                 Command="{Binding RefreshOrStopCommand}"

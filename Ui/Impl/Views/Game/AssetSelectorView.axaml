@@ -60,6 +60,11 @@
                     <Style Selector="TreeViewItem.folder" x:DataType="vm:FolderNode">
                         <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
                     </Style>
+
+                    <!-- Odd, as the folder above is the first row -->
+                    <Style Selector="TreeViewItem:not(.folder):nth-child(odd) Border.row">
+                        <Setter Property="Background" Value="{StaticResource AlternateRowBrush}" />
+                    </Style>
                 </TreeView.Styles>
 
                 <TreeView.DataTemplates>
@@ -72,24 +77,25 @@
 
                     <!-- Lighter than the folders' text, so assets stand apart from them at a glance -->
                     <DataTemplate DataType="vm:AssetNode">
-                        <Border
+                        <Panel
                             ToolTip.Tip="{Binding Description}"
                             Background="{DynamicResource TranslucentBackgroundBrush}"
-                            Padding="4,0"
                             TextElement.FontWeight="ExtraLight">
 
-                            <Grid ColumnSpacing="16">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" SharedSizeGroup="AssetId" />
-                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Quota" />
-                                </Grid.ColumnDefinitions>
+                            <Border Classes="row" Padding="4,0">
+                                <Grid ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="AssetId" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Quota" />
+                                    </Grid.ColumnDefinitions>
 
-                                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
-                                <TextBlock Grid.Column="1" Text="{Binding Id}" />
-                                <TextBlock Grid.Column="2" Text="{Binding Quota}" TextAlignment="Right" />
-                            </Grid>
-                        </Border>
+                                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Id}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Quota}" TextAlignment="Right" />
+                                </Grid>
+                            </Border>
+                        </Panel>
                     </DataTemplate>
                 </TreeView.DataTemplates>
             </TreeView>

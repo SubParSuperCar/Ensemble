@@ -39,6 +39,12 @@
                 TemplateApplied="OnListTemplateApplied"
                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
 
+                <ListBox.Styles>
+                    <Style Selector="ListBoxItem:nth-child(even)">
+                        <Setter Property="Background" Value="{StaticResource AlternateRowBrush}" />
+                    </Style>
+                </ListBox.Styles>
+
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Grid

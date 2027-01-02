@@ -66,6 +66,10 @@
 
                     <ItemsControl ItemsSource="{Binding Players}" Padding="4">
                         <ItemsControl.Styles>
+                            <Style Selector="ItemsControl > ContentPresenter:nth-child(even)">
+                                <Setter Property="Background" Value="{StaticResource AlternateRowBrush}" />
+                            </Style>
+
                             <Style Selector="Border.player">
                                 <Setter Property="Background" Value="Transparent" />
                             </Style>

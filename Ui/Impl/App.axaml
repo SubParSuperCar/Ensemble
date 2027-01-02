@@ -27,6 +27,12 @@
                 Color="{DynamicResource ThemeBackgroundColor}"
                 Opacity="0.625" />
 
+            <!-- Every other row of a list, in a gray that shows on both themes' backgrounds -->
+            <SolidColorBrush
+                x:Key="AlternateRowBrush"
+                Color="{DynamicResource ThemeBorderMidColor}"
+                Opacity="0.1875" />
+
             <SolidColorBrush x:Key="PrimaryBrush" Color="#40A0FF" />
             <SolidColorBrush x:Key="DangerBrush" Color="Red" />
 

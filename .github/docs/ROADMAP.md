@@ -53,6 +53,10 @@ The tool suite, in rough intended order of implementation.
       reads them for its ranges, sliders where both ends are set (exponential where a range spans magnitudes, like
       force), tooltips, and dropdowns, and the asset's getters clamp to them; Core never enforces them. Dependent
       limits (e.g., Suspension's `targetLength` within its minimum and `maxLength`) stay in code
+    - [ ] (S) More ways to pick a key - beside pressing it, type its numeric Godot key code, or search the keys by name
+      and choose from the results, for keys a player's keyboard lacks or can't easily produce
+    - [ ] (S) Expandable text fields - a longer string's field expands to edit it over several lines, while the list
+      stays compact by default. Open: how it expands, and how to enter a line break, as Enter commits the edit
 - PaintTool (Paint) - drives the `_colorHex` / `_materialId` asset attributes, which `Paintable` assets follow
   (materials come from the `MaterialBank`: a look plus density, friction, and bounce)
     - [x] (M) The tool - a brush (a color and a material, each applied or not) painted by click, by stroke (every

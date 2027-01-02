@@ -4,19 +4,38 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="using:EnsembleRoot.Ui.ViewModels"
+    xmlns:cm="using:EnsembleRoot.Common"
     xmlns:c="using:EnsembleRoot.Ui.Controls"
     mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
     x:Class="EnsembleRoot.Ui.Views.ClockView"
     x:DataType="vm:ClockViewModel">
 
+    <UserControl.Styles>
+        <Style Selector="FlyoutPresenter.calendar">
+            <Style.Animations>
+                <Animation Duration="{x:Static cm:Constants.AnimationDuration}" Easing="{StaticResource EaseOut}">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0" />
+                        <Setter Property="TranslateTransform.Y" Value="-16" />
+                    </KeyFrame>
+
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1" />
+                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+    </UserControl.Styles>
+
     <Button
         ToolTip.Tip="Shows a calendar."
         Background="{DynamicResource TranslucentBackgroundBrush}"
         HorizontalAlignment="Center" VerticalAlignment="Center"
-        Padding="1">
+        Padding="4,2">
 
         <Button.Flyout>
-            <Flyout Placement="Bottom" VerticalOffset="4" Opening="OnFlyoutOpening" />
+            <Flyout Placement="Bottom" VerticalOffset="4" FlyoutPresenterClasses="calendar" Opening="OnFlyoutOpening" />
         </Button.Flyout>
 
         <!-- Only the time flips, as the session duration changes every frame -->

@@ -19,6 +19,7 @@
 
         <Style Selector="TextBlock.caption">
             <Setter Property="FontSize" Value="10" />
+            <Setter Property="LineHeight" Value="10" />
             <Setter Property="LetterSpacing" Value="0" />
         </Style>
     </UserControl.Styles>
@@ -128,7 +129,7 @@
                     ToolTip.Tip="Undoes your last tool edit on this plot. (Bound to Ctrl+Z)"
                     IsEnabled="{Binding IsUndoEnabled}">
 
-                    <StackPanel>
+                    <StackPanel VerticalAlignment="Center">
                         <PathIcon Data="{StaticResource UndoIcon}" Width="16" Height="16" />
                         <TextBlock Classes="caption" Text="Undo" />
                     </StackPanel>
@@ -140,7 +141,7 @@
                     ToolTip.Tip="Redoes your last undone tool edit on this plot. (Bound to Ctrl+X or Ctrl+Y)"
                     IsEnabled="{Binding IsRedoEnabled}">
 
-                    <StackPanel>
+                    <StackPanel VerticalAlignment="Center">
                         <PathIcon Data="{StaticResource RedoIcon}" Width="16" Height="16" />
                         <TextBlock Classes="caption" Text="Redo" />
                     </StackPanel>

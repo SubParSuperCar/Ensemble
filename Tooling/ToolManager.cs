@@ -212,7 +212,7 @@ public partial class ToolManager : Node, IAutoload
 				tool.Disable();
 	}
 
-	// The tools affirm on submit, so the host's rejection gets its own sound
+	// The tools assent on submit, so the host's rejection gets its own sound
 	private static void OnActionRejected(string actionId, string reason)
 	{
 		if (actionId is nameof(AddInstancesAction) or nameof(RemoveInstancesAction) or nameof(SetPropertiesAction))

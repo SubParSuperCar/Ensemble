@@ -214,7 +214,7 @@ public partial class PaintTool : ToolBase
 			if (GetChanges(instance) is { Count: > 0 } changes)
 				edits.Add((instance, changes));
 
-		ToolCommon.PlaySound(edits.Count > 0 ? ToolCommon.AffirmSound : ToolCommon.DissentSound);
+		ToolCommon.PlaySound(edits.Count > 0 ? ToolCommon.AssentSound : ToolCommon.DissentSound);
 
 		if (edits.Count is 0)
 			return;
@@ -279,7 +279,7 @@ public partial class PaintTool : ToolBase
 			material.Value is long materialId)
 			MaterialId = (int)materialId;
 
-		ToolCommon.PlaySound(ToolCommon.AffirmSound);
+		ToolCommon.PlaySound(ToolCommon.AssentSound);
 		Log.Verbose("Sampled the brush from instance {InstanceId}", id);
 
 		return true;

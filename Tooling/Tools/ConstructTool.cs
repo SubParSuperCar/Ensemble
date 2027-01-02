@@ -227,7 +227,7 @@ public partial class ConstructTool : ToolBase
 		if (CanPlace)
 		{
 			UndoRedo.Add(AssetId, _gridPosition, _rotation);
-			ToolCommon.PlaySound(ToolCommon.AffirmSound);
+			ToolCommon.PlaySound(ToolCommon.AssentSound);
 
 			Log.Verbose(
 				"Submitted placement of asset {AssetId} (Position={Position}, Rotation={Rotation})",

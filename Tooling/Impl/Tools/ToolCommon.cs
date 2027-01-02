@@ -9,7 +9,7 @@ internal readonly record struct ToolRayHit(Vector3 Position, Vector3 Normal, Nod
 
 internal static class ToolCommon
 {
-	public const string AffirmSound = "affirm";
+	public const string AssentSound = "assent";
 	public const string DissentSound = "dissent";
 
 	private const uint SelectableLayers =

@@ -29,7 +29,7 @@ public partial class DestructTool : ToolBase
 			return;
 
 		UndoRedo.Remove(instances);
-		ToolCommon.PlaySound(ToolCommon.AffirmSound);
+		ToolCommon.PlaySound(ToolCommon.AssentSound);
 		_highlights.ClearHover();
 
 		Log.Verbose("Submitted removal of {Count} instance(s)", instances.Length);

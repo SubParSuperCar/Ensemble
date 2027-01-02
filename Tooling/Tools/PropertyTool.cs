@@ -104,7 +104,7 @@ public partial class PropertyTool : ToolBase
 		if (properties.Count > 0)
 			Clipboard.SetAll(properties);
 
-		ToolCommon.PlaySound(properties.Count > 0 ? ToolCommon.AffirmSound : ToolCommon.DissentSound);
+		ToolCommon.PlaySound(properties.Count > 0 ? ToolCommon.AssentSound : ToolCommon.DissentSound);
 		Log.Verbose("Copied {Count} property value(s)", properties.Count);
 
 		Copied?.Invoke();
@@ -149,7 +149,7 @@ public partial class PropertyTool : ToolBase
 	}
 
 	private static void PlayEditSound(bool isEdited) =>
-		ToolCommon.PlaySound(isEdited ? ToolCommon.AffirmSound : ToolCommon.DissentSound);
+		ToolCommon.PlaySound(isEdited ? ToolCommon.AssentSound : ToolCommon.DissentSound);
 
 	private bool IsEditable(string name, CoreVariant value) =>
 		(IsInternalShown || !name.StartsWith('_', StringComparison.Ordinal)) && !value.IsNull;
